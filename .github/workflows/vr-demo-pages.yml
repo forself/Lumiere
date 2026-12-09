@@ -2,6 +2,12 @@ name: Publish VR demonstration
 
 on:
   workflow_dispatch:
+    inputs:
+      include_demo:
+        description: Publish the temporary VR demo (false removes it and preserves existing scenes)
+        type: boolean
+        default: true
+        required: true
   push:
     branches: [main]
     paths: [.github/workflows/vr-demo-pages.yml]
@@ -25,7 +31,14 @@ jobs:
           ref: 59b0c50a42f51892255295b540b183b3bba1ba81
           path: previous-pages
           persist-credentials: false
+      - name: Restore existing Pages content
+        run: |
+          set -euo pipefail
+          mkdir _site
+          git -C previous-pages archive --format=tar HEAD | tar -x -C _site
+          touch _site/.nojekyll
       - name: Download approved demonstration asset
+        if: github.event_name != 'workflow_dispatch' || inputs.include_demo
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -33,11 +46,9 @@ jobs:
           gh api -H 'Accept: application/octet-stream' repos/forself/Lumiere/releases/assets/853414023 > scene.html.gz
           echo '96020ef0177ade00b79bd1cae728c42c20920d9d46070d9aa2bdc3f592bade19  scene.html.gz' | sha256sum -c -
           mkdir -p _site/vr-demo
-          git -C previous-pages archive --format=tar HEAD | tar -x -C _site
           gzip -dc scene.html.gz > _site/vr-demo/index.html
           test "$(wc -c < _site/vr-demo/index.html)" -eq 46202820
           echo 'a373c1d3bb411b9c371c32f4f715f42ee0dbf0f632172bfd29a742149f7e6efd  _site/vr-demo/index.html' | sha256sum -c -
-          touch _site/.nojekyll
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload single-page site
