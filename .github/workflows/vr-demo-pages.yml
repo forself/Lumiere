@@ -1,0 +1,58 @@
+name: Publish VR demonstration
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/vr-demo-pages.yml]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preserve existing public demonstrations
+        uses: actions/checkout@v6
+        with:
+          ref: 59b0c50a42f51892255295b540b183b3bba1ba81
+          path: previous-pages
+          persist-credentials: false
+      - name: Download approved demonstration asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/octet-stream' repos/forself/Lumiere/releases/assets/853414023 > scene.html.gz
+          echo '96020ef0177ade00b79bd1cae728c42c20920d9d46070d9aa2bdc3f592bade19  scene.html.gz' | sha256sum -c -
+          mkdir -p _site/vr-demo
+          git -C previous-pages archive --format=tar HEAD | tar -x -C _site
+          gzip -dc scene.html.gz > _site/vr-demo/index.html
+          test "$(wc -c < _site/vr-demo/index.html)" -eq 46202820
+          echo 'a373c1d3bb411b9c371c32f4f715f42ee0dbf0f632172bfd29a742149f7e6efd  _site/vr-demo/index.html' | sha256sum -c -
+          touch _site/.nojekyll
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload single-page site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
