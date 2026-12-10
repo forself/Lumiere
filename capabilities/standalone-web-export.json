@@ -132,7 +132,7 @@
     "scripts/build-standalone-runtime.mjs": "de69f8a25d04410da8d2906daceba38892d75fa1b61d246f9c620e969e9cdeef",
     "scripts/export-standalone-tour.mjs": "7879896580e1041e527dd877a9a102ad3fe21d1ca3c122d8a6d0729c3e77311a",
     "scripts/preview-standalone.mjs": "88d4210b28ba5cf1249fe0e667ba08d288b7840892df44acf49e8f47921b5bdf",
-    "package.json": "a5667a366fbbaaaff0847ef7a274dbf5aafd9666376f8caaf7bf38d28c3e344a",
+    "package.json": "f0731cd52c6111da7a4b6d8ac89efaa1fa2c6d97283544bff9469964625eb166",
     "src/frontend/tour/TourHeadset.js": "6593b5f130ecdb5c24f11c8e07ae865b6e60090787ecfa232896b128f1d54e4c",
     "src/frontend/designer/standalone-export.js": "e11999fe479563cf7eae789ef5640f0d48587c38ad3904a4063a51ff501857e7",
     "src/frontend/designer/DesignerPage.js": "44bb87da44c87b1fc88d9b657471b56e8aa5f645357bbac26bf3b4556e82e383",

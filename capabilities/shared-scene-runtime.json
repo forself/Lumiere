@@ -189,7 +189,7 @@
     "docs/shared-scene-runtime.md": "b9212d32c38647675abba0d9f16867b630ae586d50ad4ac02fa8a4e870e78d3f",
     "docs/standalone-web-export.md": "e9e510ae4e9c51b20076cea2f53046b8ceee5f0639d3b53b8ea74733b622d55a",
     "docs/tour.md": "94f77bcfdde226b07bcaad9bd3052a48bc53b768b22f415818d267e43c724d26",
-    "package.json": "a5667a366fbbaaaff0847ef7a274dbf5aafd9666376f8caaf7bf38d28c3e344a",
+    "package.json": "f0731cd52c6111da7a4b6d8ac89efaa1fa2c6d97283544bff9469964625eb166",
     "scripts/build-scene-document-runtime.mjs": "bba489911d0738925e95eab7957d648c4610145aa6c1b0465bbe93aca81b9f93",
     "scripts/verify-scene-runtime.mjs": "8a941010b42719e2e9f5f2fb53dcc30d760d59710a9185a4c7ead7aef0b88570",
     "scripts/verify.mjs": "94dc6a65226fffa0a894b2420bd087ba78c72575a64e3873a05f2eace04667bb",

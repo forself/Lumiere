@@ -1,0 +1,14 @@
+{
+  "cutHeight": 1.2,
+  "title": "3D 模型反推平面圖",
+  "architecturalInteractionIds": [
+    "living-balcony-slider", "game-balcony-slider", "master-balcony-slider", "study-balcony-slider",
+    "entry-a", "entry-b", "storage-door", "rear-door", "bath-a-door", "bath-b-door", "child-door", "master-door", "master-bath-door",
+    "child-exterior-a", "child-exterior-b", "master-exterior", "bath-a-window", "master-bath-window",
+    "kitchen-slider", "kitchen-slider-secondary", "game-slider-a", "game-slider-b", "game-side-slider"
+  ],
+  "windowEntityIds": [
+    "opening-child-fixed-window", "opening-living-window", "opening-game-window", "opening-master-window", "opening-kitchen-window", "opening-study-window",
+    "asset-fixture-68", "asset-fixture-70", "asset-fixture-72", "asset-fixture-75"
+  ]
+}

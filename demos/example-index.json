@@ -846,7 +846,15 @@
       "nodeCount": 3031,
       "textureCount": 29,
       "page": "#/scene",
-      "generatedTextureDataRetained": true
+      "generatedTextureDataRetained": true,
+      "supportingFiles": [
+        "residence/source/README.md",
+        "residence/derived-plan.config.json",
+        "residence/generated-floorplan.svg",
+        "residence/generated-floorplan-furnished.svg",
+        "residence/generated-floorplan-furnished.png",
+        "residence/generated-floorplan.json"
+      ]
     },
     {
       "id": "pdf-plan-rebuild-building",
@@ -1297,7 +1305,7 @@
     "excluded": [
       {
         "kind": "original-floorplan-source",
-        "reason": "Original floorplan image/PDF/crop bytes are excluded. A generated vector plan, reconstructed model, component definition or material is retained."
+        "reason": "Original residential/apartment floorplan image/PDF/crop bytes are excluded. Existing station plans are retained under the user's scope. A generated vector plan, reconstructed model, component definition or material is retained."
       },
       {
         "kind": "runtime-and-packaging-cache",
@@ -1307,7 +1315,7 @@
   },
   "textHashNormalization": "UTF-8 bytes after CRLF/CR-to-LF normalization; supports Git checkout line-ending changes",
   "publicationBoundary": {
-    "rule": "Only original floorplan source files/images/PDF/crops are excluded; generated case models/components/materials and non-floorplan photo/reference data are included as nondefault examples.",
+    "rule": "Original residential/apartment floorplan source files/images/PDF/crops are excluded; existing station plans are retained. Generated case models/components/materials and non-floorplan photo/reference data are included as nondefault examples.",
     "originalFloorplanSha256": [
       "8ccfed0adf9c399949c9de2020d6ef8549c1b4a7971b5d2fd905a9bd429bc6d8",
       "22a41a67750c5afe14aa33b6d79c25d78f561ce5da048f38a3c4f900e4fde8f5",

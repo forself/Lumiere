@@ -57,7 +57,7 @@
     "check:phone-vr": "node tests/phone-gaze-move.mjs && node tests/phone-vr.mjs && node tests/scene-phone-vr.mjs && node tests/tour-phone-vr.mjs && node --experimental-vm-modules tests/phone-vr-standalone.mjs",
     "check:camera-hands": "node tests/phone-camera-hands.mjs && node tests/phone-hand-preview.mjs && node tests/phone-hand-navigation.mjs && node tests/phone-camera-integration.mjs && node tests/camera-hands-assets.mjs && node --experimental-vm-modules tests/phone-camera-standalone.mjs",
     "check:navigation": "node tests/scene-collision.mjs && node tests/scene-collision-viewport.mjs && node tests/phone-sensor-heartbeat.mjs && node --experimental-vm-modules tests/navigation-fix-standalone.mjs",
-    "check:examples": "node tests/examples-portability.mjs"
+    "check:examples": "node tests/examples-portability.mjs && node tests/derived-floorplan.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.3.0",
