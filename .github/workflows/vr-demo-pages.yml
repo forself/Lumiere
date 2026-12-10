@@ -43,12 +43,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api -H 'Accept: application/octet-stream' repos/forself/Lumiere/releases/assets/853414023 > scene.html.gz
-          echo '96020ef0177ade00b79bd1cae728c42c20920d9d46070d9aa2bdc3f592bade19  scene.html.gz' | sha256sum -c -
+          gh api -H 'Accept: application/octet-stream' repos/forself/Lumiere/releases/assets/858737827 > scene.html.gz
+          echo '4449ed9d8865d17ca63e66128ead133068f53245c193bd0194d670fc061f272a  scene.html.gz' | sha256sum -c -
           mkdir -p _site/vr-demo
           gzip -dc scene.html.gz > _site/vr-demo/index.html
-          test "$(wc -c < _site/vr-demo/index.html)" -eq 46202820
-          echo 'a373c1d3bb411b9c371c32f4f715f42ee0dbf0f632172bfd29a742149f7e6efd  _site/vr-demo/index.html' | sha256sum -c -
+          test "$(wc -c < _site/vr-demo/index.html)" -eq 46224830
+          echo 'b638e0272fdf0cb5e81fcfe9dcfe9f507540c8f4ae784b1b9de06f443b86fc53  _site/vr-demo/index.html' | sha256sum -c -
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload single-page site
