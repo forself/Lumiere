@@ -4,6 +4,24 @@
   "pathBase": "demos/",
   "examples": [
     {
+      "id": "ntpu-sanxia-gate",
+      "title": "National Taipei University: Sanxia main gate",
+      "path": "ntpu-sanxia-gate/ntpu-gate.building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 125603,
+      "sha256": "e025165edb88da45c465a06208329f267ee4fa99e6f6aaa2864fe42de6dc5a9d",
+      "objectCount": 173,
+      "provenance": {
+        "generator": "src/frontend/sources/ntpu-street.js",
+        "basis": "OpenStreetMap contributors (ODbL); building elevations and facade details are approximations."
+      },
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
+    },
+    {
       "id": "dihua",
       "title": "Dihua Street: latest native reconstruction",
       "path": "dihua/dihua-building.json",

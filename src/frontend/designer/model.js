@@ -212,7 +212,8 @@ export function validateProject(project){
     keys(o,['id','assetId','x','z','rotation','width','depth','height','materialId','elevation','hostId','installation','controls','targets','deviceState','media',...(Object.hasOwn(o,'trace')?['trace']:[]),...(Object.hasOwn(o,'prop')?['prop']:[]),...(Object.hasOwn(o,'surfaceLoad')?['surfaceLoad']:[]),...(Object.hasOwn(o,'annotation')?['annotation']:[]),...(Object.hasOwn(o,'outdoor')?['outdoor']:[]),...(Object.hasOwn(o,'sector')?['sector']:[])],'家具設備');
     if(Object.hasOwn(o,'annotation')&&(typeof o.annotation!=='string'||!o.annotation.trim()||o.annotation.length>64))fail('人工標籤須為 1–64 字。');
     if(!Object.hasOwn(ASSETS,o.assetId))fail('素材未登錄。');material(o.materialId);
-    finite(o.x,-40,40,'家具 X');finite(o.z,-40,40,'家具 Z');finite(o.rotation,-360,360,'旋轉角度');
+    const extent=ASSETS[o.assetId].street?250:40;
+    finite(o.x,-extent,extent,'家具 X');finite(o.z,-extent,extent,'家具 Z');finite(o.rotation,-360,360,'旋轉角度');
     finite(o.elevation,-10,20,'離地高度');
     if(ASSETS[o.assetId].outdoor){keys(o.outdoor,['marking','signal','direction',...(Object.hasOwn(o.outdoor,'lampCount')?['lampCount']:[])],'戶外設定');if(Object.hasOwn(o.outdoor,'lampCount')&&(!ASSETS[o.assetId].shape.includes('signal')||!Number.isInteger(o.outdoor.lampCount)||o.outdoor.lampCount<1||o.outdoor.lampCount>6))fail('號誌燈數須為 1–6 的整數。');if(!Object.hasOwn(ROAD_MARKINGS,o.outdoor.marking)||!Object.hasOwn(SIGNAL_STATES,o.outdoor.signal)||!Object.hasOwn(SIGNAL_DIRECTIONS,o.outdoor.direction))fail('戶外設定未登錄。');if(!ASSETS[o.assetId].markable&&o.outdoor.marking!=='none')fail('此元件不支援附加標線。');}else if(Object.hasOwn(o,'outdoor'))fail('此素材不是戶外元件。');
     if(ASSETS[o.assetId].trace){
@@ -223,7 +224,7 @@ export function validateProject(project){
       if(typeof o.trace.label!=='string'||o.trace.label.length>64)fail('跡證編號最多 64 字。');
     }else if(Object.hasOwn(o,'trace'))fail('此素材不是跡證標記。');
     if(ASSETS[o.assetId].prop){keys(o.prop,['color','pitch','roll','label'],'擺設設定');if(!/^#[0-9a-fA-F]{6}$/.test(o.prop.color))fail('顏色請使用 #RRGGBB。');for(const k of ['pitch','roll'])finite(o.prop[k],-180,180,'擺設傾角');if(typeof o.prop.label!=='string'||o.prop.label.length>64)fail('物品名稱最多 64 字。');}else if(Object.hasOwn(o,'prop'))fail('此素材不支援擺設設定。');
-    for(const key of ['width','depth','height'])finite(o[key],ASSETS[o.assetId].prop?.0001:ASSETS[o.assetId].outdoor?.001:.01,ASSETS[o.assetId].outdoor?60:ASSETS[o.assetId].vehicleType&&key==='depth'?25:8,'家具設備尺寸');
+    for(const key of ['width','depth','height'])finite(o[key],ASSETS[o.assetId].prop?.0001:ASSETS[o.assetId].outdoor?.001:.01,ASSETS[o.assetId].street?250:ASSETS[o.assetId].outdoor?60:ASSETS[o.assetId].vehicleType&&key==='depth'?25:8,'家具設備尺寸');
     if(o.assetId==='chart-sector'){
       keys(o.sector,['startAngle','endAngle'],'扇區角度');for(const key of ['startAngle','endAngle'])finite(o.sector[key],0,360,'扇區角度');
       if(o.sector.endAngle<=o.sector.startAngle)fail('扇區終角必須大於起角，且不得超過 360 度。');

@@ -1,6 +1,7 @@
 import {VEHICLE_ASSETS} from './vehicle-catalog.js';
 import {SCHOOL_ASSETS} from './school-catalog.js';
 import {OUTDOOR_ASSETS} from './outdoor-catalog.js';
+import {CAMPUS_STREET_ASSETS} from './campus-street-catalog.js';
 import {MATERIAL_PRESETS} from './material-library.js';
 export {MATERIAL_CATEGORIES,materialOptions} from './material-library.js';
 // 素材與材質獨立於設計檔；設計只保存穩定 ID，不允許檔案指定任意程式或網址。
@@ -10,6 +11,7 @@ const asset=(id,name,category,shape,width,depth,height,materialId='plaster',extr
 export const ASSETS=Object.freeze(Object.fromEntries([
   ...VEHICLE_ASSETS,
   ...OUTDOOR_ASSETS,
+  ...CAMPUS_STREET_ASSETS,
   ...SCHOOL_ASSETS,
   asset('ac','分離式空調','utilities','appliance',.9,.23,.3,'plaster',{system:'air',elevation:2.1}),
   asset('light','照明燈具','utilities','light',.6,.6,.08,'plaster',{system:'lighting',elevation:2.6}),

@@ -77,8 +77,8 @@
   ],
   "implementationHashes": {
     "src/frontend/designer/bar-chart.js": "4f020c6924af3fd6990d8c057406adbf9d0496a663ae9b27110f67a9c86baee4",
-    "src/frontend/designer/catalog.js": "433561a50d8e7b0ffdd4839c2718b23491c61138e8e30e75a5316e1c139c0873",
-    "src/frontend/designer/asset-geometry.js": "e4420a8e2a48178a96244f99eaf96a91868be445132202e86715cf7ef4867e8f",
+    "src/frontend/designer/catalog.js": "151f69b41eb28d439dee3c6252b48c3ab4bb7e04b47ccceb000ce92bdf429a67",
+    "src/frontend/designer/asset-geometry.js": "2fecf68a025ae6591a8621bd0ee129e2c4023b75b1d870b645fc219cb8213958",
     "src/frontend/designer/geometry.js": "d1450769d8fbb152a9a4aa14d6198a0a95afc4976a471208b0fab7bb5ccd548f",
     "src/frontend/designer/balloon-labels.js": "804aa87cffb40613adfdc8a5e1e3507987ee70684cce1d4b0497c14575901b1f",
     "src/frontend/designer/walk.js": "2f67292858495851db97b567f14caca2e384b8f838d570d566ddd782df67a119",

@@ -1,6 +1,7 @@
 import {buildVehicle} from './vehicle-geometry.js';
 import {buildSchoolAsset} from './school-geometry.js';
 import {buildOutdoorAsset} from './outdoor.js';
+import {buildCampusStreet} from './campus-street-geometry.js';
 import {buildSceneAsset} from './scene-assets.js';
 import {buildDetailedInterior} from '../runtime/interior-assets.js';
 import {MATERIAL_PRESETS} from './material-library.js';
@@ -26,6 +27,7 @@ export function textPanelTexture(text,width,height,{canvasFactory,inkColor='#253
 }
 // 程序配置模型，非廠商施工／產品模型。
 export function buildAsset(root,o,spec,{box,add,mat,metal,glass,service,materials,project}){
+  if(spec.street&&buildCampusStreet(root,o,spec,{box,add,mat,materials}))return;
   if(buildVehicle(root,o,spec,{box,add,mat,materials}))return;
   if(buildSchoolAsset(root,o,spec,{box,add,materials}))return;
   if(buildOutdoorAsset(root,o,spec,{box,add,materials,project}))return;

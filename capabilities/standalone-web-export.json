@@ -127,7 +127,7 @@
     "src/frontend/tour/TourPage.js": "07a3744eb65c675893e2e21004dacbe79eb2072707883ba6a3bbd0a9fa44d6a4",
     "src/frontend/tour/standalone-export.js": "da01756577ea3cb05828bcc939d98d3d524b72c70e5e09d7956177ed6a9a95af",
     "src/frontend/tour/standalone-entry.js": "1184085d25c6e105fca7b92bf923adc99dbd72544c544ffd9312089c740d7acd",
-    "src/frontend/tour/standalone-runtime.json": "b39dd53cfc62faacce3b8b71146e540ca8ae6b4ac20313ae76c098eda4de8707",
+    "src/frontend/tour/standalone-runtime.json": "511a590146db4a71cddd91e7a20a88d3b24945503e4287bfb9136539f3c79ef1",
     "definitions/tour.page.json": "52ac041143cdd2833d1ed1f8b0f9eca030bbd298e80997c0d1724385d03e638e",
     "scripts/build-standalone-runtime.mjs": "de69f8a25d04410da8d2906daceba38892d75fa1b61d246f9c620e969e9cdeef",
     "scripts/export-standalone-tour.mjs": "7879896580e1041e527dd877a9a102ad3fe21d1ca3c122d8a6d0729c3e77311a",

@@ -8,7 +8,7 @@ export function outdoorSurface(o,p,{smooth=false}={}){
  if(['footbridge','underpass'].includes(shape)){const ramp=o.depth*.3,t=Math.max(0,Math.min(1,(o.depth/2-Math.abs(q.z))/ramp)),n=Math.ceil(o.height/.18),rise=smooth?t:Math.ceil(t*n-1e-9)/n;return o.elevation+(shape==='footbridge'?rise:1-rise)*o.height;}
  if(['hedge-island','bus-island'].includes(shape))return o.elevation+.25;
  if(['drain-cover','manhole-cover'].includes(shape)){if(shape==='manhole-cover'&&(q.x/(o.width/2))**2+(q.z/(o.depth/2))**2>1)return null;return o.elevation+o.height;}
- if(['asphalt-road','concrete-paving','steel-paving','dirt-ground','gravel-ground','brick-sidewalk','concrete-sidewalk','green-sidewalk','traffic-island'].includes(shape))return o.elevation+o.height;
+ if(['street-asphalt','street-pavers','street-lawn','asphalt-road','concrete-paving','steel-paving','dirt-ground','gravel-ground','brick-sidewalk','concrete-sidewalk','green-sidewalk','traffic-island'].includes(shape))return o.elevation+o.height;
  return null;
 }
 // Shared normalized layout for 2D markings and 3D geometry.
