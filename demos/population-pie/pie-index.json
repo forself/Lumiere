@@ -1,0 +1,687 @@
+{
+  "format": "lumiere-pie-chart-index",
+  "version": 1,
+  "title": "臺灣各縣市戶籍人口｜圓餅圖",
+  "period": "2026年10月底",
+  "unit": "人",
+  "source": {
+    "name": "內政部戶政司｜縣市人口性比例及人口密度（115年10月）",
+    "url": "https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510"
+  },
+  "total": 23204000,
+  "order": "value-descending",
+  "geometry": {
+    "center": {
+      "x": -5.2,
+      "z": 0
+    },
+    "radius": 3.6,
+    "thickness": 0.32,
+    "elevation": 0.8,
+    "angleUnit": "degrees",
+    "angleOrigin": "+X",
+    "positiveAngleDirection": "toward -Z when viewed from +Y",
+    "closedAngle": 360,
+    "formula": "angle = value / total * 360",
+    "legend": {
+      "columns": 2,
+      "rowsPerColumn": 11,
+      "rowSpacing": 0.64,
+      "width": 4.9,
+      "height": 0.55
+    },
+    "worldTextNormal": "+Y"
+  },
+  "slices": [
+    {
+      "id": "new-taipei",
+      "rank": 1,
+      "name": "新北市",
+      "value": 4033118,
+      "share": 0.17381132563351145,
+      "percentage": 17.381132563351144,
+      "displayPercentage": "17.38%",
+      "objectId": "object-6",
+      "captionId": "object-7",
+      "chipId": "object-8",
+      "color": "#336c9c",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 0,
+      "endAngle": 62.572077228064124,
+      "angleDegrees": 62.572077228064124,
+      "labelAnchor": {
+        "x": -3.148995046948016,
+        "z": -1.246346132724063
+      }
+    },
+    {
+      "id": "taichung",
+      "rank": 2,
+      "name": "臺中市",
+      "value": 2866088,
+      "share": 0.1235169798310636,
+      "percentage": 12.35169798310636,
+      "displayPercentage": "12.35%",
+      "objectId": "object-9",
+      "captionId": "object-10",
+      "chipId": "object-11",
+      "color": "#b56542",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 62.572077228064124,
+      "endAngle": 107.03818996724702,
+      "angleDegrees": 44.4661127391829,
+      "labelAnchor": {
+        "x": -4.982695959032931,
+        "z": -2.3901420363190513
+      }
+    },
+    {
+      "id": "kaohsiung",
+      "rank": 3,
+      "name": "高雄市",
+      "value": 2703895,
+      "share": 0.11652710739527668,
+      "percentage": 11.652710739527668,
+      "displayPercentage": "11.65%",
+      "objectId": "object-12",
+      "captionId": "object-13",
+      "chipId": "object-14",
+      "color": "#49836a",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 107.03818996724702,
+      "endAngle": 148.98794862954662,
+      "angleDegrees": 41.9497586622996,
+      "labelAnchor": {
+        "x": -6.678018895271901,
+        "z": -1.8908887183594993
+      }
+    },
+    {
+      "id": "taipei",
+      "rank": 4,
+      "name": "臺北市",
+      "value": 2418066,
+      "share": 0.10420901568695053,
+      "percentage": 10.420901568695053,
+      "displayPercentage": "10.42%",
+      "objectId": "object-15",
+      "captionId": "object-16",
+      "chipId": "object-17",
+      "color": "#b49a3d",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 148.98794862954662,
+      "endAngle": 186.5031942768488,
+      "angleDegrees": 37.51524564730218,
+      "labelAnchor": {
+        "x": -7.545315289008716,
+        "z": -0.5094076905013943
+      }
+    },
+    {
+      "id": "taoyuan",
+      "rank": 5,
+      "name": "桃園市",
+      "value": 2358720,
+      "share": 0.10165143940699879,
+      "percentage": 10.16514394069988,
+      "displayPercentage": "10.17%",
+      "objectId": "object-18",
+      "captionId": "object-19",
+      "chipId": "object-20",
+      "color": "#80659d",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 186.5031942768488,
+      "endAngle": 223.09771246336837,
+      "angleDegrees": 36.594518186519565,
+      "labelAnchor": {
+        "x": -7.378657982712593,
+        "z": 1.0067022371896766
+      }
+    },
+    {
+      "id": "tainan",
+      "rank": 6,
+      "name": "臺南市",
+      "value": 1844309,
+      "share": 0.07948237372866747,
+      "percentage": 7.948237372866747,
+      "displayPercentage": "7.95%",
+      "objectId": "object-21",
+      "captionId": "object-22",
+      "chipId": "object-23",
+      "color": "#b35c79",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 223.09771246336837,
+      "endAngle": 251.71136700568866,
+      "angleDegrees": 28.61365454232029,
+      "labelAnchor": {
+        "x": -6.492889679247691,
+        "z": 2.0219881990987987
+      }
+    },
+    {
+      "id": "changhua",
+      "rank": 7,
+      "name": "彰化縣",
+      "value": 1199552,
+      "share": 0.05169591449750043,
+      "percentage": 5.169591449750043,
+      "displayPercentage": "5.17%",
+      "objectId": "object-24",
+      "captionId": "object-25",
+      "chipId": "object-26",
+      "color": "#4a9399",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 251.71136700568866,
+      "endAngle": 270.3218962247888,
+      "angleDegrees": 18.610529219100158,
+      "labelAnchor": {
+        "x": -5.5747546139020825,
+        "z": 2.370560899736411
+      }
+    },
+    {
+      "id": "pingtung",
+      "rank": 8,
+      "name": "屏東縣",
+      "value": 776465,
+      "share": 0.033462549560420614,
+      "percentage": 3.3462549560420616,
+      "displayPercentage": "3.35%",
+      "objectId": "object-27",
+      "captionId": "object-28",
+      "chipId": "object-29",
+      "color": "#8c7848",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 270.3218962247888,
+      "endAngle": 282.36841406654025,
+      "angleDegrees": 12.046517841751438,
+      "labelAnchor": {
+        "x": -4.934757703623064,
+        "z": 2.3852979948452333
+      }
+    },
+    {
+      "id": "yunlin",
+      "rank": 9,
+      "name": "雲林縣",
+      "value": 645308,
+      "share": 0.027810205137045338,
+      "percentage": 2.781020513704534,
+      "displayPercentage": "2.78%",
+      "objectId": "object-30",
+      "captionId": "object-31",
+      "chipId": "object-32",
+      "color": "#668c49",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 282.36841406654025,
+      "endAngle": 292.3800879158766,
+      "angleDegrees": 10.011673849336319,
+      "labelAnchor": {
+        "x": -4.483331387885235,
+        "z": 2.290499094173472
+      }
+    },
+    {
+      "id": "hsinchu-county",
+      "rank": 10,
+      "name": "新竹縣",
+      "value": 598017,
+      "share": 0.025772151353214964,
+      "percentage": 2.5772151353214965,
+      "displayPercentage": "2.58%",
+      "objectId": "object-33",
+      "captionId": "object-34",
+      "chipId": "object-35",
+      "color": "#b87396",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 292.3800879158766,
+      "endAngle": 301.65806240303397,
+      "angleDegrees": 9.277974487157394,
+      "labelAnchor": {
+        "x": -4.109710930404875,
+        "z": 2.1380527927816457
+      }
+    },
+    {
+      "id": "miaoli",
+      "rank": 11,
+      "name": "苗栗縣",
+      "value": 528706,
+      "share": 0.022785123254611274,
+      "percentage": 2.2785123254611275,
+      "displayPercentage": "2.28%",
+      "objectId": "object-36",
+      "captionId": "object-37",
+      "chipId": "object-38",
+      "color": "#7a819c",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 301.65806240303397,
+      "endAngle": 309.86070677469405,
+      "angleDegrees": 8.202644371660085,
+      "labelAnchor": {
+        "x": -3.797481790948411,
+        "z": 1.9475478616143749
+      }
+    },
+    {
+      "id": "chiayi-county",
+      "rank": 12,
+      "name": "嘉義縣",
+      "value": 468402,
+      "share": 0.02018626098948457,
+      "percentage": 2.0186260989484572,
+      "displayPercentage": "2.02%",
+      "objectId": "object-39",
+      "captionId": "object-40",
+      "chipId": "object-41",
+      "color": "#bc715a",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 309.86070677469405,
+      "endAngle": 317.1277607309085,
+      "angleDegrees": 7.267053956214454,
+      "labelAnchor": {
+        "x": -3.5481242307235323,
+        "z": 1.7410647440222544
+      }
+    },
+    {
+      "id": "nantou",
+      "rank": 13,
+      "name": "南投縣",
+      "value": 465596,
+      "share": 0.020065333563178762,
+      "percentage": 2.006533356317876,
+      "displayPercentage": "2.01%",
+      "objectId": "object-42",
+      "captionId": "object-43",
+      "chipId": "object-44",
+      "color": "#397b70",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 317.1277607309085,
+      "endAngle": 324.35128081365286,
+      "angleDegrees": 7.223520082744358,
+      "labelAnchor": {
+        "x": -3.341735413102751,
+        "z": 1.518832685019517
+      }
+    },
+    {
+      "id": "hsinchu-city",
+      "rank": 14,
+      "name": "新竹市",
+      "value": 456038,
+      "share": 0.01965342182382348,
+      "percentage": 1.9653421823823478,
+      "displayPercentage": "1.97%",
+      "objectId": "object-45",
+      "captionId": "object-46",
+      "chipId": "object-47",
+      "color": "#a89258",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 324.35128081365286,
+      "endAngle": 331.42651267022933,
+      "angleDegrees": 7.075231856576465,
+      "labelAnchor": {
+        "x": -3.1671545761836284,
+        "z": 1.2757505566798062
+      }
+    },
+    {
+      "id": "yilan",
+      "rank": 15,
+      "name": "宜蘭縣",
+      "value": 447613,
+      "share": 0.019290337872780554,
+      "percentage": 1.9290337872780554,
+      "displayPercentage": "1.93%",
+      "objectId": "object-48",
+      "captionId": "object-49",
+      "chipId": "object-50",
+      "color": "#6f6390",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 331.42651267022933,
+      "endAngle": 338.37103430443034,
+      "angleDegrees": 6.94452163420101,
+      "labelAnchor": {
+        "x": -3.02665667655884,
+        "z": 1.0181251388968513
+      }
+    },
+    {
+      "id": "keelung",
+      "rank": 16,
+      "name": "基隆市",
+      "value": 357271,
+      "share": 0.015396957421134286,
+      "percentage": 1.5396957421134287,
+      "displayPercentage": "1.54%",
+      "objectId": "object-51",
+      "captionId": "object-52",
+      "chipId": "object-53",
+      "color": "#ad6370",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 338.37103430443034,
+      "endAngle": 343.9139389760387,
+      "angleDegrees": 5.542904671608369,
+      "labelAnchor": {
+        "x": -2.9288192950068397,
+        "z": 0.7757178644757188
+      }
+    },
+    {
+      "id": "hualien",
+      "rank": 17,
+      "name": "花蓮縣",
+      "value": 310443,
+      "share": 0.01337885709360455,
+      "percentage": 1.337885709360455,
+      "displayPercentage": "1.34%",
+      "objectId": "object-54",
+      "captionId": "object-55",
+      "chipId": "object-56",
+      "color": "#5b8aab",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 343.9139389760387,
+      "endAngle": 348.73032752973637,
+      "angleDegrees": 4.816388553697664,
+      "labelAnchor": {
+        "x": -2.8680627096648017,
+        "z": 0.5675107698926352
+      }
+    },
+    {
+      "id": "chiayi-city",
+      "rank": 18,
+      "name": "嘉義市",
+      "value": 261477,
+      "share": 0.011268617479744872,
+      "percentage": 1.1268617479744871,
+      "displayPercentage": "1.13%",
+      "objectId": "object-57",
+      "captionId": "object-58",
+      "chipId": "object-59",
+      "color": "#958653",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 348.73032752973637,
+      "endAngle": 352.78702982244454,
+      "angleDegrees": 4.056702292708167,
+      "labelAnchor": {
+        "x": -2.831150312438525,
+        "z": 0.3854233487217686
+      }
+    },
+    {
+      "id": "taitung",
+      "rank": 19,
+      "name": "臺東縣",
+      "value": 207321,
+      "share": 0.008934709532839166,
+      "percentage": 0.8934709532839166,
+      "displayPercentage": "0.89%",
+      "objectId": "object-60",
+      "captionId": "object-61",
+      "chipId": "object-62",
+      "color": "#8a9b5b",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 352.78702982244454,
+      "endAngle": 356.00352525426666,
+      "angleDegrees": 3.216495431822125,
+      "labelAnchor": {
+        "x": -2.8114735514216247,
+        "z": 0.23439582854985805
+      }
+    },
+    {
+      "id": "kinmen",
+      "rank": 20,
+      "name": "金門縣",
+      "value": 137255,
+      "share": 0.005915143940699879,
+      "percentage": 0.591514394069988,
+      "displayPercentage": "0.59%",
+      "objectId": "object-63",
+      "captionId": "object-64",
+      "chipId": "object-65",
+      "color": "#a7749f",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 356.00352525426666,
+      "endAngle": 358.1329770729186,
+      "angleDegrees": 2.129451818651944,
+      "labelAnchor": {
+        "x": -2.8031411938975337,
+        "z": 0.12275122650735247
+      }
+    },
+    {
+      "id": "penghu",
+      "rank": 21,
+      "name": "澎湖縣",
+      "value": 106701,
+      "share": 0.0045983882089294945,
+      "percentage": 0.4598388208929495,
+      "displayPercentage": "0.46%",
+      "objectId": "object-66",
+      "captionId": "object-67",
+      "chipId": "object-68",
+      "color": "#6d8e8a",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 358.1329770729186,
+      "endAngle": 359.7883968281332,
+      "angleDegrees": 1.6554197552146093,
+      "labelAnchor": {
+        "x": -2.800394836081722,
+        "z": 0.04353225581948569
+      }
+    },
+    {
+      "id": "lienchiang",
+      "rank": 22,
+      "name": "連江縣",
+      "value": 13639,
+      "share": 0.0005877865885192209,
+      "percentage": 0.058778658851922086,
+      "displayPercentage": "0.06%",
+      "objectId": "object-69",
+      "captionId": "object-70",
+      "chipId": "object-71",
+      "color": "#ac8662",
+      "materialId": "plaster",
+      "center": {
+        "x": -5.2,
+        "z": 0
+      },
+      "radius": 3.6,
+      "thickness": 0.32,
+      "elevation": 0.8,
+      "startAngle": 359.7883968281332,
+      "endAngle": 360,
+      "angleDegrees": 0.21160317186678412,
+      "labelAnchor": {
+        "x": -2.8000040918547895,
+        "z": 0.004431803949432903
+      }
+    }
+  ],
+  "titleIds": [
+    "object-1",
+    "object-2"
+  ],
+  "footerIds": [
+    "object-3",
+    "object-4",
+    "object-5"
+  ],
+  "notes": [
+    "角度與面積依原始數值占比產生；沒有放大最小扇區或改變任一區的厚度、半徑。",
+    "最後一個正值區的終點精確封合至360度；顯示百分比四捨五入，不用顯示值反算幾何。",
+    "零值保留圖例與色票，但不生成假造的非零扇區。",
+    "圖例與標題為朝上的原生世界文字，可用俯視準確比較，環繞檢視厚度。",
+    "同一不透明材質的受控色票只用於辨識類別，不表示額外資料維度。"
+  ],
+  "datasetPeriod": "2026-10",
+  "nationalTotal": 23204000,
+  "statisticalBasis": "2026年10月底戶籍人口",
+  "provenance": {
+    "name": "內政部戶政司｜縣市人口性比例及人口密度（115年10月）",
+    "url": "https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510",
+    "landingUrl": "https://www.ris.gov.tw/info-popudata/app/awFastDownload/toMain_panel",
+    "retrievedAt": "2026-11-10T13:15:02.373143Z",
+    "statisticalBasis": "2026年10月底戶籍人口",
+    "sha256": "84f6ee9f75d6ab630db08d7cbaedaa123249a17a533f591d2f25c48ee8e8b2ad",
+    "contentType": "application/vnd.oasis.opendocument.spreadsheet",
+    "originalFile": "source/ris-county-population-11510.ods",
+    "extractedRowsFile": "source/ris-county-population-11510-extracted.json",
+    "sheet": "02-縣市別",
+    "populationColumn": "G（人口數／總計，office:value）",
+    "idConvention": "本專案明確對照的本機英文字串 slug；不是官方縣市代碼",
+    "inputSha256": "947928d08b0eae404c88a7c05d6b1459b1b95cc3894706de3ff1d474a9d9d8e2"
+  }
+}

@@ -1,0 +1,982 @@
+{
+  "format": "lumiere-procedural-texture-manifest",
+  "version": 1,
+  "generator": "lumiere-procedural-materials-v1",
+  "colorSpace": {
+    "color": "sRGB",
+    "normal": "linear/OpenGL",
+    "roughness": "linear",
+    "metalness": "linear"
+  },
+  "maps": [
+    {
+      "materialId": "paint-white-matte",
+      "channel": "color",
+      "file": "textures/paint-white-matte/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "651f758c08427238b42f57febbf8f0c1e07eb00c2121a64ca1db25dc4680c0f9"
+    },
+    {
+      "materialId": "paint-white-matte",
+      "channel": "normal",
+      "file": "textures/paint-white-matte/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "6a1023a697b1677494ea4e87bdb74325b7eb6ca9b8c46af61e95184ea29bfdcc"
+    },
+    {
+      "materialId": "paint-white-matte",
+      "channel": "roughness",
+      "file": "textures/paint-white-matte/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "0f018368365b81f25d3b6ee1a9e562c5bd2af4beee8994dbabe599a7a1adde71"
+    },
+    {
+      "materialId": "paint-white-matte",
+      "channel": "metalness",
+      "file": "textures/paint-white-matte/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "paint-cream-matte",
+      "channel": "color",
+      "file": "textures/paint-cream-matte/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bff8d62dfaeff05bd3170d62eb443bfd41bae507dd8ad94e099540652d2d8400"
+    },
+    {
+      "materialId": "paint-cream-matte",
+      "channel": "normal",
+      "file": "textures/paint-cream-matte/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "1fcb0975871bcc3f6b3aa351ee630f52984fed76ae8f5f18e8e8713b6268e70c"
+    },
+    {
+      "materialId": "paint-cream-matte",
+      "channel": "roughness",
+      "file": "textures/paint-cream-matte/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "2dbb7636e51c81822e260c112a10085f22d8f9a34483b1b458209795290f48b4"
+    },
+    {
+      "materialId": "paint-cream-matte",
+      "channel": "metalness",
+      "file": "textures/paint-cream-matte/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "paint-gray-satin",
+      "channel": "color",
+      "file": "textures/paint-gray-satin/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "58efad77252300735ddf2790f105451c1aeacb415d76eca9d0e89577ecdf8e20"
+    },
+    {
+      "materialId": "paint-gray-satin",
+      "channel": "normal",
+      "file": "textures/paint-gray-satin/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "81b8db0a8e98426e2ea255bed636b79d718718b888db629895adf0ecdbccf266"
+    },
+    {
+      "materialId": "paint-gray-satin",
+      "channel": "roughness",
+      "file": "textures/paint-gray-satin/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b66a270444db28b94b7523a972c368335663275abcc0a460a91e7106dce08f46"
+    },
+    {
+      "materialId": "paint-gray-satin",
+      "channel": "metalness",
+      "file": "textures/paint-gray-satin/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "stucco-rough",
+      "channel": "color",
+      "file": "textures/stucco-rough/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "e934dca901beeafeaa8f538948655e2bc278e4352c8bc9e9966521d7a714d1b1"
+    },
+    {
+      "materialId": "stucco-rough",
+      "channel": "normal",
+      "file": "textures/stucco-rough/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "e75f487de48e104e8199b47f2f8320e0d20ddf7545aa3ff45fe2f444771bb02b"
+    },
+    {
+      "materialId": "stucco-rough",
+      "channel": "roughness",
+      "file": "textures/stucco-rough/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "4e4293d7d6c367024abc52701307334ac91689fc9770d0c5de85b7b97c3f7c58"
+    },
+    {
+      "materialId": "stucco-rough",
+      "channel": "metalness",
+      "file": "textures/stucco-rough/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "concrete-raw",
+      "channel": "color",
+      "file": "textures/concrete-raw/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "a42ebeb2c01535bb3ac84cb984f502e714f54f64f397e7cacf6d1c7e9408066a"
+    },
+    {
+      "materialId": "concrete-raw",
+      "channel": "normal",
+      "file": "textures/concrete-raw/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "f9a4d680b5c65046b913f31bac08b8b8443aadfb7d2ed6ec5cdcb8d8cd698d09"
+    },
+    {
+      "materialId": "concrete-raw",
+      "channel": "roughness",
+      "file": "textures/concrete-raw/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "0b0b9b746a03b1c9cb7727b5c1abf188d30d67728e94f799a19c23181920f845"
+    },
+    {
+      "materialId": "concrete-raw",
+      "channel": "metalness",
+      "file": "textures/concrete-raw/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "concrete-polished",
+      "channel": "color",
+      "file": "textures/concrete-polished/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "2ea8c5ed5990abdda5874e21c7323f388ae4b3250e1cc533a5efe6161e017562"
+    },
+    {
+      "materialId": "concrete-polished",
+      "channel": "normal",
+      "file": "textures/concrete-polished/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "ced48dade2f5cbf5d94249cbbbc64775906ef786ba6c66a448728e9f3832b758"
+    },
+    {
+      "materialId": "concrete-polished",
+      "channel": "roughness",
+      "file": "textures/concrete-polished/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "d9fefee7d2aac1ea02339e0fff707bfa9320f3cce1da081ef9eb6b851e99435b"
+    },
+    {
+      "materialId": "concrete-polished",
+      "channel": "metalness",
+      "file": "textures/concrete-polished/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "brick-red",
+      "channel": "color",
+      "file": "textures/brick-red/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "c6fbb342b32a79cab143ee51642dd080c55425cb38a1a9fbee58c75c6cd8fda6"
+    },
+    {
+      "materialId": "brick-red",
+      "channel": "normal",
+      "file": "textures/brick-red/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bdb1d0e820d701a70c1fee606a565f653ae41449b2147290ed7583afdc3af1d2"
+    },
+    {
+      "materialId": "brick-red",
+      "channel": "roughness",
+      "file": "textures/brick-red/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "29eae8feaa1e91eb656f88dc35220c418e8de0f90b8249c0b836d35fc3fadb87"
+    },
+    {
+      "materialId": "brick-red",
+      "channel": "metalness",
+      "file": "textures/brick-red/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "ceramic-white-gloss",
+      "channel": "color",
+      "file": "textures/ceramic-white-gloss/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "2a626d9cb2e82d189722b76a40dff62b57fb8d9049b99bfc86672dfa129260d9"
+    },
+    {
+      "materialId": "ceramic-white-gloss",
+      "channel": "normal",
+      "file": "textures/ceramic-white-gloss/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "84c4f8c86e697241e31a8e45fce99e284a98a6d5529f27dafb5aefa774e35a29"
+    },
+    {
+      "materialId": "ceramic-white-gloss",
+      "channel": "roughness",
+      "file": "textures/ceramic-white-gloss/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "9c5bdb3596062a08eab738fb6bd4a584ce582313b80798cbc32f180bf9760828"
+    },
+    {
+      "materialId": "ceramic-white-gloss",
+      "channel": "metalness",
+      "file": "textures/ceramic-white-gloss/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "fabric-linen-beige",
+      "channel": "color",
+      "file": "textures/fabric-linen-beige/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7edf1bcfe2c44c82eb40fd3afe16d9d2ae0d1345fb84c762d2afa00626cead30"
+    },
+    {
+      "materialId": "fabric-linen-beige",
+      "channel": "normal",
+      "file": "textures/fabric-linen-beige/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "c263b2352027ec9ad1b02862e07e9c88ff98d299328b06178193f117ad39f9c0"
+    },
+    {
+      "materialId": "fabric-linen-beige",
+      "channel": "roughness",
+      "file": "textures/fabric-linen-beige/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "255637413e586d3384bbc3de1f78712076634db72c8ae3c910da3d37891791c5"
+    },
+    {
+      "materialId": "fabric-linen-beige",
+      "channel": "metalness",
+      "file": "textures/fabric-linen-beige/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "fabric-cotton-blue",
+      "channel": "color",
+      "file": "textures/fabric-cotton-blue/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "055e138bdde8b23c37cb67b97941a426ec539d1a6f7f92a5daed4960e58763b3"
+    },
+    {
+      "materialId": "fabric-cotton-blue",
+      "channel": "normal",
+      "file": "textures/fabric-cotton-blue/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "4388d0daf098d9d27587543bd72b15b1b474b7c0829aa2709cfc5a2d88e98d05"
+    },
+    {
+      "materialId": "fabric-cotton-blue",
+      "channel": "roughness",
+      "file": "textures/fabric-cotton-blue/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "09637ae059a4d73574b0cd31fc15d6ac11e721b64453d223a70e3468a5fe682f"
+    },
+    {
+      "materialId": "fabric-cotton-blue",
+      "channel": "metalness",
+      "file": "textures/fabric-cotton-blue/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "fabric-velvet-green",
+      "channel": "color",
+      "file": "textures/fabric-velvet-green/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "1cc42cdd3c54d64ec79ddf49b0e1a813c61afd2c91d2d70911653dc3a76b7fa2"
+    },
+    {
+      "materialId": "fabric-velvet-green",
+      "channel": "normal",
+      "file": "textures/fabric-velvet-green/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7279765bb8ccb7647fee91f6fa40797f7a43b3763696c8f8295d166965d1103e"
+    },
+    {
+      "materialId": "fabric-velvet-green",
+      "channel": "roughness",
+      "file": "textures/fabric-velvet-green/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "a9c48ef023a10a169dd6612315ba18fec974c2b54bdfa272255a83ce4fb22193"
+    },
+    {
+      "materialId": "fabric-velvet-green",
+      "channel": "metalness",
+      "file": "textures/fabric-velvet-green/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "leather-brown",
+      "channel": "color",
+      "file": "textures/leather-brown/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "253903101953b5e3ce1aee0c5e8f59a720a8e5d77519eb330a9f6eed3331269c"
+    },
+    {
+      "materialId": "leather-brown",
+      "channel": "normal",
+      "file": "textures/leather-brown/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3394a098a57f5b0b0259290dd24a56d25f21d80ec452e318a2cacafed5613377"
+    },
+    {
+      "materialId": "leather-brown",
+      "channel": "roughness",
+      "file": "textures/leather-brown/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "5ad5cc0f61dd369e71e747b4c61c866c47248ca8df7740d70672417823c0a0b8"
+    },
+    {
+      "materialId": "leather-brown",
+      "channel": "metalness",
+      "file": "textures/leather-brown/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "leather-black",
+      "channel": "color",
+      "file": "textures/leather-black/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "0024199e6a0f8b65bb96664f28da85bfedbfb96771b2c422ec05c12087d2f23e"
+    },
+    {
+      "materialId": "leather-black",
+      "channel": "normal",
+      "file": "textures/leather-black/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "5f09ef31823cb911ae2b81666c15960df71f9dd9790b098f988256ef63b30312"
+    },
+    {
+      "materialId": "leather-black",
+      "channel": "roughness",
+      "file": "textures/leather-black/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3ea287838a5c8552b707825ecf5708a6e15953b71e6a5e45a1854ba760b55c46"
+    },
+    {
+      "materialId": "leather-black",
+      "channel": "metalness",
+      "file": "textures/leather-black/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "metal-stainless-polished",
+      "channel": "color",
+      "file": "textures/metal-stainless-polished/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3abf513e5d5eebf9590bf337f4f126b58c12daab3dde15fea4451a6242dacd35"
+    },
+    {
+      "materialId": "metal-stainless-polished",
+      "channel": "normal",
+      "file": "textures/metal-stainless-polished/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "metal-stainless-polished",
+      "channel": "roughness",
+      "file": "textures/metal-stainless-polished/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "e7275d67e6e85ce9164cc9d3b033dcfb1e7deee44f6a4eb37a840489b28d9221"
+    },
+    {
+      "materialId": "metal-stainless-polished",
+      "channel": "metalness",
+      "file": "textures/metal-stainless-polished/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bb8cf56f63e14fda15ae18e1477e4a9c9ccd638d051f4ff6a8e4fbb2746f2e3a"
+    },
+    {
+      "materialId": "metal-stainless-brushed",
+      "channel": "color",
+      "file": "textures/metal-stainless-brushed/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b2150ebbdfb4eb97d3a8e3118c69f21ef23556a4d54b87658a9891c8ca7087a4"
+    },
+    {
+      "materialId": "metal-stainless-brushed",
+      "channel": "normal",
+      "file": "textures/metal-stainless-brushed/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "a524bcb3418c4b1eb512c6d230d637493410268df6589350912b146e0f657af9"
+    },
+    {
+      "materialId": "metal-stainless-brushed",
+      "channel": "roughness",
+      "file": "textures/metal-stainless-brushed/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "f10b84b6303af92969c904592e551f29fed6d4a77a15be80269395546d06f3d3"
+    },
+    {
+      "materialId": "metal-stainless-brushed",
+      "channel": "metalness",
+      "file": "textures/metal-stainless-brushed/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bb8cf56f63e14fda15ae18e1477e4a9c9ccd638d051f4ff6a8e4fbb2746f2e3a"
+    },
+    {
+      "materialId": "metal-steel-matte",
+      "channel": "color",
+      "file": "textures/metal-steel-matte/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "8d7fe848dbc6430529e485123b08f8c9c24c6c0038ddb7a42162ada86e4e30fd"
+    },
+    {
+      "materialId": "metal-steel-matte",
+      "channel": "normal",
+      "file": "textures/metal-steel-matte/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7806fd73e8f08784a1529ba80b7a5354747d8c3444e72dd495e3558af7a9ce8c"
+    },
+    {
+      "materialId": "metal-steel-matte",
+      "channel": "roughness",
+      "file": "textures/metal-steel-matte/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "a344e3b6a00ae6e65d0a12b4f4be2c8666c5b890aa853fbca8d0176034593401"
+    },
+    {
+      "materialId": "metal-steel-matte",
+      "channel": "metalness",
+      "file": "textures/metal-steel-matte/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bb8cf56f63e14fda15ae18e1477e4a9c9ccd638d051f4ff6a8e4fbb2746f2e3a"
+    },
+    {
+      "materialId": "metal-aluminum-brushed",
+      "channel": "color",
+      "file": "textures/metal-aluminum-brushed/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7d61ffd6f8f37ca57506fec8820c3ad97bb47706927ed81c8da1774e4e4e42a7"
+    },
+    {
+      "materialId": "metal-aluminum-brushed",
+      "channel": "normal",
+      "file": "textures/metal-aluminum-brushed/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7b4fc55b06ec04f59d3d2b999ac8de7f4ce0bb8a02b6fc1bd039ac1d7ff31084"
+    },
+    {
+      "materialId": "metal-aluminum-brushed",
+      "channel": "roughness",
+      "file": "textures/metal-aluminum-brushed/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7ce8796823561387464525208e6dbf1179ffd57656adb847a96891ff327c858e"
+    },
+    {
+      "materialId": "metal-aluminum-brushed",
+      "channel": "metalness",
+      "file": "textures/metal-aluminum-brushed/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bb8cf56f63e14fda15ae18e1477e4a9c9ccd638d051f4ff6a8e4fbb2746f2e3a"
+    },
+    {
+      "materialId": "metal-brass-polished",
+      "channel": "color",
+      "file": "textures/metal-brass-polished/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "550d3db0cbe843ea4556fa663b420b7ce73a9162983ac56c0a92bf44e8657ccb"
+    },
+    {
+      "materialId": "metal-brass-polished",
+      "channel": "normal",
+      "file": "textures/metal-brass-polished/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "metal-brass-polished",
+      "channel": "roughness",
+      "file": "textures/metal-brass-polished/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "d7d10a3f33858fc56b73aa964b5d2a46d5df1d2bd5f49aa795217d5e1b2c8537"
+    },
+    {
+      "materialId": "metal-brass-polished",
+      "channel": "metalness",
+      "file": "textures/metal-brass-polished/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bb8cf56f63e14fda15ae18e1477e4a9c9ccd638d051f4ff6a8e4fbb2746f2e3a"
+    },
+    {
+      "materialId": "metal-brass-matte",
+      "channel": "color",
+      "file": "textures/metal-brass-matte/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "1da3d9f65b9338272688e21ae8d0891a07345dbf4b26c85860d0db753da34c02"
+    },
+    {
+      "materialId": "metal-brass-matte",
+      "channel": "normal",
+      "file": "textures/metal-brass-matte/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "ec8c5f29543ca43f8137726308f3ceac5961e692f7dafb99fa0b539a3362c726"
+    },
+    {
+      "materialId": "metal-brass-matte",
+      "channel": "roughness",
+      "file": "textures/metal-brass-matte/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bd85c0aa3eb4c0edc32553ea9d6f3e4f4660804ce411b6a4062e9111f3549911"
+    },
+    {
+      "materialId": "metal-brass-matte",
+      "channel": "metalness",
+      "file": "textures/metal-brass-matte/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "bb8cf56f63e14fda15ae18e1477e4a9c9ccd638d051f4ff6a8e4fbb2746f2e3a"
+    },
+    {
+      "materialId": "glass-clear-gloss",
+      "channel": "color",
+      "file": "textures/glass-clear-gloss/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "5aa41d1761a0c59d875b1321903d12e3ec6be132896713a4563da8d98fe77afa"
+    },
+    {
+      "materialId": "glass-clear-gloss",
+      "channel": "normal",
+      "file": "textures/glass-clear-gloss/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "glass-clear-gloss",
+      "channel": "roughness",
+      "file": "textures/glass-clear-gloss/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "ddb6d3f705cf9050412b13cb681b2115f18d419a9e6a9afef0a511999909bde8"
+    },
+    {
+      "materialId": "glass-clear-gloss",
+      "channel": "metalness",
+      "file": "textures/glass-clear-gloss/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "glass-frosted-matte",
+      "channel": "color",
+      "file": "textures/glass-frosted-matte/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "e5ecc9603aeb96391777c52a49bc2bdb015229accc3b4e08fe88f62118b910ae"
+    },
+    {
+      "materialId": "glass-frosted-matte",
+      "channel": "normal",
+      "file": "textures/glass-frosted-matte/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "6ef70fc693d2915be6676e5966f964330cf1dc6c2e2248050811e98d35ee9ff1"
+    },
+    {
+      "materialId": "glass-frosted-matte",
+      "channel": "roughness",
+      "file": "textures/glass-frosted-matte/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "66112266ee3e817b63d044438e14496e3699cc2be4c02964996839a77d20ca63"
+    },
+    {
+      "materialId": "glass-frosted-matte",
+      "channel": "metalness",
+      "file": "textures/glass-frosted-matte/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "glass-smoked-gray",
+      "channel": "color",
+      "file": "textures/glass-smoked-gray/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "4f733ac183b00013799fcb27a45d47d354d70ba3969daa7bd73fc7dd48ee6c2e"
+    },
+    {
+      "materialId": "glass-smoked-gray",
+      "channel": "normal",
+      "file": "textures/glass-smoked-gray/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "glass-smoked-gray",
+      "channel": "roughness",
+      "file": "textures/glass-smoked-gray/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b737f3b365c5a484e376138c31752a76678fd48f14c86890ae8f0a7cfb0c3b49"
+    },
+    {
+      "materialId": "glass-smoked-gray",
+      "channel": "metalness",
+      "file": "textures/glass-smoked-gray/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "glass-translucent-milky",
+      "channel": "color",
+      "file": "textures/glass-translucent-milky/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "20fa77f66aa6e89716f0044adc98d0d2ed0865134098afe41c9695c5e9c11df6"
+    },
+    {
+      "materialId": "glass-translucent-milky",
+      "channel": "normal",
+      "file": "textures/glass-translucent-milky/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "8622f20f4820b10621b6c76fd423cba777494aec0046d2c59258ec0eea80ff19"
+    },
+    {
+      "materialId": "glass-translucent-milky",
+      "channel": "roughness",
+      "file": "textures/glass-translucent-milky/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "fd5c14acbfeb17c8369e2f8846c89b86f617ed5b49437ec24810a30999ddac4e"
+    },
+    {
+      "materialId": "glass-translucent-milky",
+      "channel": "metalness",
+      "file": "textures/glass-translucent-milky/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "plastic-clear-gloss",
+      "channel": "color",
+      "file": "textures/plastic-clear-gloss/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "e2e1bdf68eb2ce9e0ab57618e69bd3eb63cdf8aa1e62c540eb0b865bde3652f8"
+    },
+    {
+      "materialId": "plastic-clear-gloss",
+      "channel": "normal",
+      "file": "textures/plastic-clear-gloss/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "plastic-clear-gloss",
+      "channel": "roughness",
+      "file": "textures/plastic-clear-gloss/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b737f3b365c5a484e376138c31752a76678fd48f14c86890ae8f0a7cfb0c3b49"
+    },
+    {
+      "materialId": "plastic-clear-gloss",
+      "channel": "metalness",
+      "file": "textures/plastic-clear-gloss/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "plastic-frosted",
+      "channel": "color",
+      "file": "textures/plastic-frosted/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "8ef23e7065403c288ad074817912cc30519ff6dc28b0abbc264a91226810b415"
+    },
+    {
+      "materialId": "plastic-frosted",
+      "channel": "normal",
+      "file": "textures/plastic-frosted/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "cdc1edd013a19da45e26c9d845661723828b47bd9a891f363368536e28dddf0d"
+    },
+    {
+      "materialId": "plastic-frosted",
+      "channel": "roughness",
+      "file": "textures/plastic-frosted/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "0eddf77b737088f331c1e7ae780d0244cfbe85498738a95cda7c3efe452e5220"
+    },
+    {
+      "materialId": "plastic-frosted",
+      "channel": "metalness",
+      "file": "textures/plastic-frosted/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "plastic-translucent-white",
+      "channel": "color",
+      "file": "textures/plastic-translucent-white/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "5180c01e6dd38e3b9b7fcfd93cb377d779a18aae2a2a232c60fdafd64b49f464"
+    },
+    {
+      "materialId": "plastic-translucent-white",
+      "channel": "normal",
+      "file": "textures/plastic-translucent-white/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "plastic-translucent-white",
+      "channel": "roughness",
+      "file": "textures/plastic-translucent-white/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "fcc2997bbb76d71bbe4f9ab35861f646ce15aa5f02ca3abd41e5e3c421dae78f"
+    },
+    {
+      "materialId": "plastic-translucent-white",
+      "channel": "metalness",
+      "file": "textures/plastic-translucent-white/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "plastic-white-gloss",
+      "channel": "color",
+      "file": "textures/plastic-white-gloss/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "235785d967dadbf11a1853d55953e1accb513c8f375de2ca3f7433ca17b5ced8"
+    },
+    {
+      "materialId": "plastic-white-gloss",
+      "channel": "normal",
+      "file": "textures/plastic-white-gloss/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "3a178f739ed3841560b6c743e7606da64ecc3f3c0b7552728dc2a99dad844ab1"
+    },
+    {
+      "materialId": "plastic-white-gloss",
+      "channel": "roughness",
+      "file": "textures/plastic-white-gloss/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "f88a2092ddc328a9ca1ac172dc19594b5712561ed4436f80eeda81fbaffa5400"
+    },
+    {
+      "materialId": "plastic-white-gloss",
+      "channel": "metalness",
+      "file": "textures/plastic-white-gloss/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    },
+    {
+      "materialId": "plastic-black-matte",
+      "channel": "color",
+      "file": "textures/plastic-black-matte/color.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "ef60c3fa5081903423ade0d82a254eb9f7042e048ca96dcfdde4cde7c399eb1a"
+    },
+    {
+      "materialId": "plastic-black-matte",
+      "channel": "normal",
+      "file": "textures/plastic-black-matte/normal.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "7bff3dfeb530f6d5a56ab841a265ee5204a2294944fe8f2aa00d2d9325947926"
+    },
+    {
+      "materialId": "plastic-black-matte",
+      "channel": "roughness",
+      "file": "textures/plastic-black-matte/roughness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "73739644934601c2adee28f8b664decfaa89ff1252af329baa4fbc030efb6e98"
+    },
+    {
+      "materialId": "plastic-black-matte",
+      "channel": "metalness",
+      "file": "textures/plastic-black-matte/metalness.png",
+      "width": 256,
+      "height": 256,
+      "sha256": "b98eaf3258c490ab5a57a815ae817168b0a8f9cc1b14d025f88a2dc14e9b2193"
+    }
+  ],
+  "importableMaterialPacks": [
+    "packs/wall-1.json",
+    "packs/wall-2.json",
+    "packs/fabric-1.json",
+    "packs/fabric-2.json",
+    "packs/metal-1.json",
+    "packs/metal-2.json",
+    "packs/glass-1.json",
+    "packs/plastic-1.json",
+    "packs/plastic-2.json"
+  ],
+  "categoryScenes": [
+    {
+      "category": "wall",
+      "file": "scenes/wall.json",
+      "materials": [
+        "plaster",
+        "paint-white-matte",
+        "paint-cream-matte",
+        "paint-gray-satin",
+        "stucco-rough",
+        "concrete-raw",
+        "concrete-polished",
+        "brick-red",
+        "ceramic-white-gloss"
+      ]
+    },
+    {
+      "category": "fabric",
+      "file": "scenes/fabric.json",
+      "materials": [
+        "fabric-linen-beige",
+        "fabric-cotton-blue",
+        "fabric-velvet-green",
+        "leather-brown",
+        "leather-black"
+      ]
+    },
+    {
+      "category": "metal",
+      "file": "scenes/metal.json",
+      "materials": [
+        "metal-stainless-polished",
+        "metal-stainless-brushed",
+        "metal-steel-matte",
+        "metal-aluminum-brushed",
+        "metal-brass-polished",
+        "metal-brass-matte"
+      ]
+    },
+    {
+      "category": "glass",
+      "file": "scenes/glass.json",
+      "materials": [
+        "glass-clear-gloss",
+        "glass-frosted-matte",
+        "glass-smoked-gray",
+        "glass-translucent-milky"
+      ]
+    },
+    {
+      "category": "plastic",
+      "file": "scenes/plastic.json",
+      "materials": [
+        "plastic-clear-gloss",
+        "plastic-frosted",
+        "plastic-translucent-white",
+        "plastic-white-gloss",
+        "plastic-black-matte"
+      ]
+    }
+  ],
+  "note": "原有四種材質保留既有畫布圖樣；本包輸出新增材質的四通道 PNG。"
+}

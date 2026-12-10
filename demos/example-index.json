@@ -1,0 +1,774 @@
+{
+  "format": "lumiere-example-index",
+  "version": 1,
+  "pathBase": "demos/",
+  "examples": [
+    {
+      "id": "dihua",
+      "title": "Dihua Street: latest native reconstruction",
+      "path": "dihua/dihua-building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 206514,
+      "sha256": "10df150b43153386398111b4b4cd606a13bc35400affedcf9cd21e78d7f97ef4",
+      "objectCount": 317,
+      "provenance": {
+        "artifact": "google-streetview-dihua/revision-1/design.json",
+        "generator": "generate-dihua-revision-1.mjs",
+        "basis": "AI interpretation of the Dihua Street Google Street View observation, panorama `GMmOD4pRR42o48uaXEPdMg`. [Source observation](https://www.google.com/maps/@?api=1&map_action=pano&pano=GMmOD4pRR42o48uaXEPdMg)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "ntu-palm-boulevard",
+      "title": "NTU Palm Boulevard: native reconstruction",
+      "path": "ntu-palm-boulevard/ntu-palm-building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 178676,
+      "sha256": "ddfd011a39af447f75d0b0abc5f8cf247c1f26e6568c447815a3163b46bbe4f9",
+      "objectCount": 271,
+      "provenance": {
+        "artifact": "ntu-palm-boulevard/design.json",
+        "generator": "generate-ntu-palm-test.mjs",
+        "basis": "AI interpretation of Google Street View panorama `pVdiBsxzN4IrxnDw1yAfag`. [Source observation](https://www.google.com/maps/@?api=1&map_action=pano&pano=pVdiBsxzN4IrxnDw1yAfag)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "ntub-gate",
+      "title": "NTUB gate: native reconstruction",
+      "path": "ntub-gate/ntub-gate.building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 331158,
+      "sha256": "197534029bbc353044f9739550e9baa04a89cea167a56803797e4013b4f40f6a",
+      "objectCount": 490,
+      "provenance": {
+        "artifact": "ntub-gate-20261118/ntub-gate.building.json",
+        "generator": "generate-ntub-gate.mjs",
+        "basis": "Google Street View panorama `W0Nme-NsWZYno8To2eAY0Q` (displayed capture date May 2025), and [OpenStreetMap gate node 9269162349](https://www.openstreetmap.org/node/9269162349). Map-derived geometry: (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "haishan-exit1",
+      "title": "Haishan Station Exit 1: native reconstruction",
+      "path": "haishan-exit1/haishan-exit1.building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 407402,
+      "sha256": "b022f12729aed868ca76931b8d31b602e48e9dbb7b8152aa82d741628758f6b3",
+      "objectCount": 593,
+      "provenance": {
+        "artifact": "haishan-exit1-20261119/haishan-exit1.building.json",
+        "generator": "generate-haishan-exit1.mjs",
+        "basis": "Google Maps contributor panorama `CIHM0ogKEICAgICK0MvElwE` (March 2021), [station exit information](https://web.metro.taipei/pages2026/WebStation/079/1), and [OpenStreetMap Exit 1 node 2820050058](https://www.openstreetmap.org/node/2820050058). Map-derived geometry: (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "web-apartment",
+      "title": "Apartment 1A: native floorplan interpretation",
+      "path": "web-apartment/apartment-1a.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 25863,
+      "sha256": "28432592607ca15b6ec9cb0720fc03de90033bc94c51c482647fd4201ea23499",
+      "objectCount": 11,
+      "provenance": {
+        "artifact": "web-apartment-20261112/apartment-1a.json",
+        "generator": "generate-web-apartment.mjs",
+        "basis": "Crest Nicholson Upper Longcross Apartment 1A / Type A1 marketing brochure, page 6. [Source brochure](https://www.crestnicholson.com/uploads/pdf/media/brochures/20959-development-brochure.pdf)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "fuyang-alley",
+      "title": "Fuyang Street Lane 152: native reconstruction",
+      "path": "fuyang-alley/fuyang-alley.building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 477781,
+      "sha256": "9befc6f3c6959ebf815099812872f7cdbd24a5316b931028bdea04e046fbdc24",
+      "objectCount": 725,
+      "provenance": {
+        "artifact": "urban-alley-20261118/fuyang-alley.building.json",
+        "generator": "generate-urban-alley.mjs",
+        "basis": "Visual interpretation of [FuYang Street Lane 152, Taipei](https://commons.wikimedia.org/wiki/File:FuYang_Street_Lane_152,_Taipei.jpg), Kiyoteru Awaji, January 24 2021, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the photograph itself is omitted. Centerline source: [OpenStreetMap way 50212679](https://www.openstreetmap.org/way/50212679), (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "population-bars",
+      "title": "Taiwan county population: 3D bars",
+      "path": "population-bars/population-3d.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 57277,
+      "sha256": "0fa1e506eb50ae96bc22767acd16e8188f1fe5119b171402236362fe493cfb4e",
+      "objectCount": 82,
+      "provenance": {
+        "artifact": "population-chart-20261110/population-3d.json",
+        "generator": "generate-population-chart.mjs",
+        "basis": "Ministry of the Interior household-registration population, end of October 2026, 22 counties/cities. [Official source](https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "population-pie",
+      "title": "Taiwan county population: 3D pie",
+      "path": "population-pie/population-pie.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 52625,
+      "sha256": "19372e4175fc195e9a2dcc39a32e3225bb743d9911451f5df6957a578d0df357",
+      "objectCount": 71,
+      "provenance": {
+        "artifact": "population-pie-20261110/population-pie.json",
+        "generator": "generate-population-pie.mjs",
+        "basis": "The same end-of-October-2026 Ministry of the Interior population snapshot as the bar example. [Official source](https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510)."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "vehicle-showroom",
+      "title": "Vehicles: all 17 types",
+      "path": "vehicles/showroom.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 11644,
+      "sha256": "716f6c15bcc5ade11f5e71b75f70c41b1664296c9f2ff9bc1faa5c452995048c",
+      "objectCount": 17,
+      "provenance": {
+        "artifact": "vehicles/showroom.json",
+        "generator": "catalog-based vehicle showroom generation",
+        "basis": "Project-owned parametric vehicle catalog; no external mesh or photograph."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "heavy-vehicles",
+      "title": "Vehicles: six heavy types",
+      "path": "vehicles/heavy-showroom.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 4613,
+      "sha256": "2373775cc313ddd596acebdae124dbf3cf0601c9d8087a3e0622107fed3e4d9f",
+      "objectCount": 6,
+      "provenance": {
+        "artifact": "vehicles/heavy-showroom.json",
+        "generator": "catalog-based vehicle showroom generation",
+        "basis": "Project-owned parametric vehicle catalog; no external mesh or photograph."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "motorcycles",
+      "title": "Vehicles: scooter and motorcycle",
+      "path": "vehicles/motorcycles.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 2067,
+      "sha256": "3eee378f038d162fff0af3cab4b29b7186746816f298e3503748dd7a1d1d1cce",
+      "objectCount": 2,
+      "provenance": {
+        "artifact": "vehicles/motorcycles.json",
+        "generator": "catalog-based vehicle showroom generation",
+        "basis": "Project-owned parametric vehicle catalog; no external mesh or photograph."
+      },
+      "attachmentsIncluded": false
+    },
+    {
+      "id": "material-samples",
+      "title": "All built-in material samples",
+      "path": "material-library/material-samples.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 33458,
+      "sha256": "e795a086f0059767bbc004ffeb582544fff1bbb66a5c24fcc9d772295515fd5d",
+      "attachmentsIncluded": false,
+      "provenance": {
+        "artifact": "material-library-20261110/material-samples.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-scenes-fabric",
+      "title": "Procedural materials: fabric",
+      "path": "material-library/scenes/fabric.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 5463,
+      "sha256": "4cf1704f2d3b63a21a36b848c260ac16f2bbd5a5aa4f9047e10a6dde4146c2cb",
+      "provenance": {
+        "artifact": "material-library-20261110/scenes/fabric.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-scenes-glass",
+      "title": "Procedural materials: glass",
+      "path": "material-library/scenes/glass.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 10660,
+      "sha256": "78e5b6f1becc4d1ed1c155da9fb0ebaf86269857cc3be4dee9083975efa48437",
+      "provenance": {
+        "artifact": "material-library-20261110/scenes/glass.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-scenes-metal",
+      "title": "Procedural materials: metal",
+      "path": "material-library/scenes/metal.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 6814,
+      "sha256": "575b563b68f6a950f88955106d354484d6f7dba302ed1eaca4671b23bf7168de",
+      "provenance": {
+        "artifact": "material-library-20261110/scenes/metal.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-scenes-plastic",
+      "title": "Procedural materials: plastic",
+      "path": "material-library/scenes/plastic.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 12693,
+      "sha256": "77a31e913c3a3278a238132be92c1e257c70e46584c48c99641142feea14acac",
+      "provenance": {
+        "artifact": "material-library-20261110/scenes/plastic.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-scenes-wall",
+      "title": "Procedural materials: wall",
+      "path": "material-library/scenes/wall.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 7608,
+      "sha256": "a9e8e905823b8adfcc66221ca1149a2982287cd818fa6eb3fff68a992640f30f",
+      "provenance": {
+        "artifact": "material-library-20261110/scenes/wall.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-fabric-1",
+      "title": "Procedural materials: fabric-1",
+      "path": "material-library/packs/fabric-1.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 641093,
+      "sha256": "b6bf8ec3a4f963799c5b8b14d5d94f1d0b6ac4042f3f072b5b6075c201b886d0",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/fabric-1.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-fabric-2",
+      "title": "Procedural materials: fabric-2",
+      "path": "material-library/packs/fabric-2.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 179498,
+      "sha256": "73af652b5a299f5e60c7eb88c3e05cd6b70660652579e25844f765d2525da78b",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/fabric-2.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-glass-1",
+      "title": "Procedural materials: glass-1",
+      "path": "material-library/packs/glass-1.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 330249,
+      "sha256": "c389fc3348261313321f169bdf62a163eaf48c85c0e4ce04925b8fa21eae4ca5",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/glass-1.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-metal-1",
+      "title": "Procedural materials: metal-1",
+      "path": "material-library/packs/metal-1.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 340453,
+      "sha256": "c6510f3a4670a416460f90bd93153a8c7917f4a4782d9cea336bb162b7e58efa",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/metal-1.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-metal-2",
+      "title": "Procedural materials: metal-2",
+      "path": "material-library/packs/metal-2.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 200163,
+      "sha256": "680a6429c519dbdec6209edf8d16ac2ef48c9e05f797d5857c47034087f7ab42",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/metal-2.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-plastic-1",
+      "title": "Procedural materials: plastic-1",
+      "path": "material-library/packs/plastic-1.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 172529,
+      "sha256": "3826703e2f200ec6a966563e50b300d76aa431d937b9dad4b554601b2dce8250",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/plastic-1.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-plastic-2",
+      "title": "Procedural materials: plastic-2",
+      "path": "material-library/packs/plastic-2.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 122958,
+      "sha256": "f14994803e3c95457298ec17ee518ca25b0d189552d334e0843ff7aa6f24dd62",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/plastic-2.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-wall-1",
+      "title": "Procedural materials: wall-1",
+      "path": "material-library/packs/wall-1.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 529381,
+      "sha256": "2d3b22606ff16a7240f98fd3f0b6f7f8241442bd45ec50af191e6bdf40cf57da",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/wall-1.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "material-packs-wall-2",
+      "title": "Procedural materials: wall-2",
+      "path": "material-library/packs/wall-2.json",
+      "loadType": "material-pack",
+      "format": "lumiere-materials",
+      "formatVersion": 2,
+      "buildingVersion": null,
+      "bytes": 385753,
+      "sha256": "4e973034af5f766255d480459e1b7343a89584f38c34aadf5cd466bb03ddc2fd",
+      "provenance": {
+        "artifact": "material-library-20261110/packs/wall-2.json",
+        "generator": "scripts/generate-material-library-demo.mjs",
+        "basis": "Fixed project-owned procedural material generator"
+      }
+    },
+    {
+      "id": "ntub-direct",
+      "title": "NTUB gate: direct Three.js components",
+      "path": "ntub-direct/index.html",
+      "loadType": "direct-three",
+      "format": "three-es-modules",
+      "formatVersion": null,
+      "buildingVersion": null,
+      "bytes": 1373,
+      "sha256": "d6a526952a8f1632c7c64de9f600c43e6df1f18008f4ec022a47de1c182201bd",
+      "dependency": {
+        "name": "three",
+        "version": "0.187.0",
+        "source": "shared root package/lockfile and byte-identical application import map"
+      },
+      "components": [
+        "ntub-direct/geometry.mjs"
+      ],
+      "materials": "Own geometry modules contain material/texture-generation functions",
+      "requiredData": [
+        "ntub-direct/map-geometry.json"
+      ],
+      "sourceImagesIncluded": false,
+      "provenance": {
+        "artifactCollection": "ntub-direct-20261119",
+        "geometryCopiedWithoutReconstruction": true,
+        "viewerChanges": "Removed photo/map-image overlays; uses byte-identical application import map and existing pinned npm dependencies"
+      }
+    },
+    {
+      "id": "fuzhong-direct",
+      "title": "Fuzhong Station Exit 3: direct Three.js components",
+      "path": "fuzhong-direct/index.html",
+      "loadType": "direct-three",
+      "format": "three-es-modules",
+      "formatVersion": null,
+      "buildingVersion": null,
+      "bytes": 1418,
+      "sha256": "0769b346e01b08c99039e46d575ec4702495d7a8acd98d52a1bd80415a499f5a",
+      "dependency": {
+        "name": "three",
+        "version": "0.187.0",
+        "source": "shared root package/lockfile and byte-identical application import map"
+      },
+      "components": [
+        "fuzhong-direct/geometry.mjs",
+        "fuzhong-direct/context-buildings.mjs"
+      ],
+      "materials": "Own geometry modules contain material/texture-generation functions",
+      "requiredData": [
+        "fuzhong-direct/map-geometry.json"
+      ],
+      "sourceImagesIncluded": false,
+      "provenance": {
+        "artifactCollection": "newtaipei-metro-20261119",
+        "geometryCopiedWithoutReconstruction": true,
+        "viewerChanges": "Removed photo/map-image overlays; uses byte-identical application import map and existing pinned npm dependencies"
+      }
+    },
+    {
+      "id": "street-visual-inference",
+      "title": "Street photographs: editable inferred street",
+      "path": "street-visual-inference/street-design.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 159536,
+      "sha256": "f0603b381dd2be7d4549a316b9c2a520ed7f3ed34fd79d9839b666bc1abee642",
+      "objectCount": 244,
+      "attachmentsIncluded": false,
+      "provenance": {
+        "artifact": "street-visual-inference/street-design.json",
+        "generator": "generate-street-visual-inference.mjs",
+        "basis": "Four user-provided street photographs informed this historical scene; those photographs and their capture/review records are not included."
+      }
+    },
+    {
+      "id": "taipei-street-photo",
+      "title": "Taipei street photo: editable visual interpretation",
+      "path": "taipei-street-photo/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 48330,
+      "sha256": "34568b08abe7de0635a95b4e403716ee003b7ced35958204c13583cb5ba617b0",
+      "objectCount": 71,
+      "attachmentsIncluded": false,
+      "provenance": {
+        "artifact": "street-photo-vr-20261109/building.json",
+        "generator": "generate-street-photo-vr.mjs",
+        "basis": "Photograph: Holly Cheng, [Taipei street scene.jpg on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Taipei_street_scene.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The source photograph and SAM masks/overlays are not included."
+      },
+      "derivedVisualArtifactLicense": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "existingCollections": [
+    "bl18",
+    "east-plaza-2",
+    "larkin",
+    "east-mall-editable"
+  ],
+  "historicalArtifactRoot": "local generation output; provenance only, never a runtime dependency",
+  "directJavaScriptExperiments": [
+    {
+      "id": "ntub-direct",
+      "status": "included-portable-source",
+      "path": "ntub-direct/index.html",
+      "loadType": "direct-three",
+      "nativeConversionPerformed": false
+    },
+    {
+      "id": "fuzhong-direct",
+      "status": "included-portable-source",
+      "path": "fuzhong-direct/index.html",
+      "loadType": "direct-three",
+      "nativeConversionPerformed": false
+    }
+  ],
+  "coverage": {
+    "included": [
+      {
+        "collection": "dihua",
+        "status": "included-native-data",
+        "publishedDirectory": "dihua/",
+        "historicalArtifacts": [
+          "google-streetview-dihua/revision-1/design.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "ntu-palm-boulevard",
+        "status": "included-native-data",
+        "publishedDirectory": "ntu-palm-boulevard/",
+        "historicalArtifacts": [
+          "ntu-palm-boulevard/design.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "ntub-gate",
+        "status": "included-native-data",
+        "publishedDirectory": "ntub-gate/",
+        "historicalArtifacts": [
+          "ntub-gate-20261118/ntub-gate.building.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "haishan-exit1",
+        "status": "included-native-data",
+        "publishedDirectory": "haishan-exit1/",
+        "historicalArtifacts": [
+          "haishan-exit1-20261119/haishan-exit1.building.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "web-apartment",
+        "status": "included-native-data",
+        "publishedDirectory": "web-apartment/",
+        "historicalArtifacts": [
+          "web-apartment-20261112/apartment-1a.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "fuyang-alley",
+        "status": "included-native-data",
+        "publishedDirectory": "fuyang-alley/",
+        "historicalArtifacts": [
+          "urban-alley-20261118/fuyang-alley.building.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "population-bars",
+        "status": "included-native-data",
+        "publishedDirectory": "population-bars/",
+        "historicalArtifacts": [
+          "population-chart-20261110/population-3d.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "population-pie",
+        "status": "included-native-data",
+        "publishedDirectory": "population-pie/",
+        "historicalArtifacts": [
+          "population-pie-20261110/population-pie.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "vehicles",
+        "status": "included-native-data",
+        "publishedDirectory": "vehicles/",
+        "historicalArtifacts": [
+          "vehicles/heavy-showroom.json",
+          "vehicles/motorcycles.json",
+          "vehicles/showroom.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "material-library",
+        "status": "included-procedural-data",
+        "publishedDirectory": "material-library/",
+        "historicalArtifacts": [
+          "material-library-20261110/material-samples.json",
+          "material-library-20261110/packs/fabric-1.json",
+          "material-library-20261110/packs/fabric-2.json",
+          "material-library-20261110/packs/glass-1.json",
+          "material-library-20261110/packs/metal-1.json",
+          "material-library-20261110/packs/metal-2.json",
+          "material-library-20261110/packs/plastic-1.json",
+          "material-library-20261110/packs/plastic-2.json",
+          "material-library-20261110/packs/wall-1.json",
+          "material-library-20261110/packs/wall-2.json",
+          "material-library-20261110/scenes/fabric.json",
+          "material-library-20261110/scenes/glass.json",
+          "material-library-20261110/scenes/metal.json",
+          "material-library-20261110/scenes/plastic.json",
+          "material-library-20261110/scenes/wall.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "ntub-direct",
+        "status": "included-direct-source",
+        "publishedDirectory": "ntub-direct/",
+        "historicalArtifacts": [
+          "ntub-direct-20261119"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "fuzhong-direct",
+        "status": "included-direct-source",
+        "publishedDirectory": "fuzhong-direct/",
+        "historicalArtifacts": [
+          "newtaipei-metro-20261119"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "street-visual-inference",
+        "status": "included-native-data",
+        "publishedDirectory": "street-visual-inference/",
+        "historicalArtifacts": [
+          "street-visual-inference/street-design.json"
+        ],
+        "sourceImagesIncluded": false
+      },
+      {
+        "collection": "taipei-street-photo",
+        "status": "included-native-data",
+        "publishedDirectory": "taipei-street-photo/",
+        "historicalArtifacts": [
+          "street-photo-vr-20261109/building.json"
+        ],
+        "sourceImagesIncluded": false
+      }
+    ],
+    "previouslyCommitted": [
+      {
+        "collection": "bl18",
+        "status": "already-in-repository",
+        "publishedDirectory": "bl18/"
+      },
+      {
+        "collection": "east-plaza-2",
+        "status": "already-in-repository",
+        "publishedDirectory": "east-plaza-2/"
+      },
+      {
+        "collection": "larkin",
+        "status": "already-in-repository",
+        "publishedDirectory": "larkin/"
+      },
+      {
+        "collection": "east-mall-editable",
+        "status": "already-in-repository",
+        "publishedDirectory": "east-mall-editable/"
+      }
+    ],
+    "excluded": [
+      {
+        "collection": "google-streetview-dihua initial design",
+        "status": "superseded",
+        "reason": "Latest revision-1 native model is included; the earlier duplicate is omitted."
+      },
+      {
+        "collection": "street-capture-20261108 and supplement",
+        "status": "superseded-capture-process",
+        "representedBy": "street-visual-inference/",
+        "reason": "The final native street design is included. Source photographs, feature/matching results, capture/calibration workspaces, and intermediate estimates are excluded."
+      },
+      {
+        "collection": "street-photo-vr-20261109 intermediate/final reviews",
+        "status": "duplicate-or-photo-attachment",
+        "representedBy": "taipei-street-photo/",
+        "reason": "Final native building is included. Older iterations, source JPEG, masks, and comparison/review images are not copied."
+      },
+      {
+        "collection": "agent-workbench-demo / interior-reconstruction-v2",
+        "status": "excluded-residential-case-data",
+        "reason": "Saved workspaces and derived scene refer to an interior source image without established public provenance. Generic capture/workbench/component implementations remain in tracked application source; no private case payload or source image is published."
+      },
+      {
+        "collection": "tour-hud-20261110 edited/returned models",
+        "status": "excluded-private-case-derived",
+        "reason": "Regression output was derived from a private residential PDF-plan project; bare JSON does not remove the private floorplan content."
+      },
+      {
+        "collection": "private residential PDF-plan, unified-scenes, scene-document case captures, corridor/VR/phone revisions",
+        "status": "excluded-private-case-or-test-cache",
+        "reason": "Private residence geometry, source plans/photos, generated case exports, large duplicate runtimes, device/review captures, and cache artifacts remain local."
+      },
+      {
+        "collection": "source attachments across all new examples",
+        "status": "excluded-source-media",
+        "reason": "Original photographs, Google screenshots, map images, marketing floorplan/PDF crops, raw source ODS/PDF/OSM downloads, capture/review image packages, ZIP backups, and debug logs are not included. Procedural PNG textures and required OSM-derived vector geometry are included with their own provenance."
+      }
+    ]
+  },
+  "textHashNormalization": "UTF-8 bytes after CRLF/CR-to-LF normalization; supports Git checkout line-ending changes"
+}

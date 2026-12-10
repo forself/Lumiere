@@ -35,7 +35,7 @@
   ],
   "implementationHashes": {
     "src/frontend/designer/FrameViewport.js": "1d480c4bb6a1028d02ccefedf1d942df75bd6d4a70a359973446b12a912a214c",
-    "src/frontend/designer/FrameEditor.js": "5ee330d99fc0be1f520f2be3a63404b2544d19319ae8dde005fbc665c7d80da8",
+    "src/frontend/designer/FrameEditor.js": "bf330b14b70fa42109f5e7fb71a2a821fd3e624b8a1081629783e44c2c6eeb02",
     "src/frontend/designer/frame-analysis.js": "a5e0e48e795e64180a4d4935078064340c00e86250a2c267232d9e4792f6d4cd"
   }
 }

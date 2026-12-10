@@ -18,6 +18,9 @@ import {WalkController} from './walk.js';
 import {stairOutline,stairWorld,stairPath,stairContains} from './stairs.js';
 import {downloadBlob} from './design-export.js';
 import {MediaRuntime} from './media-runtime.js';
+import {SceneAudio} from '../runtime/SceneAudio.js';
+import {configureRenderer,createDefaultLighting,createDesktopPipeline,prepareGeometryShadows,RENDER_PROFILE} from '../runtime/SceneRenderCore.js';
+import {EnvironmentController} from '../runtime/SceneEnvironment.js';
 import * as THREE from '../../../node_modules/three/build/three.module.js';
 import {OrbitControls} from '../../../node_modules/three/examples/jsm/controls/OrbitControls.js';
 import {wallFrame,entity,snap,insidePolygon,polygonArea,objectPose,chartSectorContains} from './model.js';
@@ -75,13 +78,15 @@ export class DesignViewport{
     this.element=document.createElement('div');this.element.className='design-viewport';
     this.canvas=document.createElement('canvas');this.canvas.tabIndex=0;this.canvas.setAttribute('aria-label',this.mode==='plan'?'2D 平面設計畫布':'3D 空間設計畫布');this.element.appendChild(this.canvas);container.appendChild(this.element);
     if(this.mode==='scene'){
-      this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,alpha:false,powerPreference:'default'});this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));this.renderer.transmissionResolutionScale=.5;this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;
-      this.scene=new THREE.Scene();this.scene.background=new THREE.Color('#e8e9e2');
-      this.scene.add(new THREE.HemisphereLight(0xffffff,0x9c9d8d,2.3));const sun=new THREE.DirectionalLight(0xfff5df,2.6);sun.position.set(-3,9,5);this.scene.add(sun);this.sun=sun;
+      this.renderer=configureRenderer(new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,alpha:false,powerPreference:'default'}));
+      this.scene=new THREE.Scene();this.scene.background=new THREE.Color(RENDER_PROFILE.background);
+      this.sceneLighting=createDefaultLighting(this.scene);this.sun=this.sceneLighting.sun;
       this.grid=new THREE.GridHelper(80,160,0xb4bbb0,0xd2d6cc);this.grid.position.y=-.015;this.scene.add(this.grid);
       this.camera=new THREE.PerspectiveCamera(45,1,.1,200);this.camera.position.set(9,10,12);
       this.controls=new OrbitControls(this.camera,this.canvas);this.controls.enableDamping=true;this.controls.maxPolarAngle=Math.PI*.48;this.controls.minDistance=3;this.controls.maxDistance=80;this.controls.target.set(0,0,0);this.controls.update();
-      this.controls.addEventListener('change',()=>this.invalidate());this.textures=createMaterialTextures();this.media=new MediaRuntime(this);this.walk=new WalkController(this);
+      this.controls.addEventListener('change',()=>this.invalidate());this.textures=createMaterialTextures();this.media=new MediaRuntime(this);this.walk=new WalkController(this);this.audio=new SceneAudio(this);
+      this.desktopPipeline=createDesktopPipeline(this.renderer,this.scene,this.camera,{ambientOcclusion:!globalThis.matchMedia?.('(pointer: coarse)').matches});
+      this.environmentController=new EnvironmentController({scene:this.scene,renderer:this.renderer,weather:this.options.weather,timeOfDay:this.options.timeOfDay});this.lightingMode='day';this.applyEnvironmentLighting();
     }else this.context=this.canvas.getContext('2d');
     this.labelCanvas=document.createElement('canvas');this.labelCanvas.setAttribute('aria-hidden','true');this.labelCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';this.element.appendChild(this.labelCanvas);this.labelContext=this.labelCanvas.getContext('2d');
     if(this.mode==='plan'){this.positionCanvas=document.createElement('canvas');this.positionCanvas.className='design-walk-position';this.positionCanvas.setAttribute('aria-hidden','true');this.positionCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';this.element.appendChild(this.positionCanvas);this.positionContext=this.positionCanvas.getContext('2d');this.canvas.title='選取模式下，左鍵雙擊地坪移至該處；閃爍紅點代表巡覽位置。';}
@@ -109,7 +114,7 @@ export class DesignViewport{
   }
   resize(){
     const rect=this.element.getBoundingClientRect();this.width=Math.max(1,rect.width);this.height=Math.max(1,rect.height);
-    if(this.renderer){this.renderer.setSize(this.width,this.height,false);this.camera.aspect=this.width/this.height;this.camera.updateProjectionMatrix();}
+    if(this.renderer){if(this.desktopPipeline)this.desktopPipeline.resize(this.width,this.height);else this.renderer.setSize(this.width,this.height,false);this.camera.aspect=this.width/this.height;this.camera.updateProjectionMatrix();}
     else{const ratio=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.round(this.width*ratio);this.canvas.height=Math.round(this.height*ratio);this.context.setTransform(ratio,0,0,ratio,0,0);}
     if(this.labelCanvas){const ratio=Math.min(devicePixelRatio||1,2);this.labelCanvas.width=Math.round(this.width*ratio);this.labelCanvas.height=Math.round(this.height*ratio);this.labelContext.setTransform(ratio,0,0,ratio,0,0);}
     if(this.positionCanvas){const ratio=Math.min(devicePixelRatio||1,2);this.positionCanvas.width=Math.round(this.width*ratio);this.positionCanvas.height=Math.round(this.height*ratio);this.positionContext.setTransform(ratio,0,0,ratio,0,0);this.drawWalkPosition();}
@@ -125,14 +130,28 @@ export class DesignViewport{
     this.invalidate();
   }
   invalidate(){if(!this.disposed&&this.frameId==null)this.frameId=requestAnimationFrame(now=>this.frame(now));}
+  syncRuntimeScene(project,{full=false}={}){
+    if(!project||!this.renderer||!this.scene||this.disposed)return false;
+    if(this.building&&!full&&this.interiorMode!=='full'){
+      if(this.interiorBuilding!==this.building){this.interiorBuilding=this.building;this.interiorIndex=createInteriorIndex(this.building);this.interiorActive=new Set();this.interiorKey=null;}
+      const observer={x:this.camera.position.x,y:this.camera.position.y+(this.allFloors?0:floorElevation(this.building,this.building.activeLevelId)),z:this.camera.position.z},state=interiorState(this.interiorIndex,observer,{onlyLevelId:this.allFloors?null:this.building.activeLevelId,selectedId:this.walk.active?null:this.selection,selectionLevelId:this.building.activeLevelId,previous:this.interiorActive,passengers:this.liftPassengers});
+      if(this.interiorKey!==state.key){this.interiorKey=state.key;}this.interiorActive=state.active;this.visibleObjects=state.allowed;
+    }else{if(this.visibleObjects){this.interiorKey=null;}this.visibleObjects=null;}
+    const streetOptions={textures:this.textures,importedAssets:this.renderAssets||this.importedAssets,selectedRoomIds:this.zoneRoomIds,selectedId:this.walk.active?null:this.selection,onlyLevelId:this.allFloors?null:this.building?.activeLevelId,roof:!!this.roof,liftLevelId:this.liftLevelId,liftPassengers:this.liftPassengers,visibleObjects:this.visibleObjects,streetMode:full?'full':this.streetMode||'auto',observer:{x:this.camera.position.x,y:this.camera.position.y+(this.allFloors||!this.building?0:floorElevation(this.building,this.building.activeLevelId)),z:this.camera.position.z}};
+    if(this.rebuild){let renderAssets=this.importedAssets;try{if(this.building)checkAssetBudget(this.building,renderAssets);}catch(e){renderAssets=new Map();this.options.onMessage?.(e.message+'；目前先顯示內建外觀。');}this.renderAssets=renderAssets;streetOptions.importedAssets=renderAssets;if(this.design){this.scene.remove(this.design.group);this.design.dispose();}this.design=this.building?createStreetScene(this.building,streetOptions):buildDesign(project,{selectedId:this.selection,textures:this.textures,importedAssets:renderAssets});this.scene.add(this.design.group);this.rebuild=false;}else this.design?.update?.(streetOptions);
+    if(!this.allFloors&&!this.walk.active)for(const [id,root] of this.design.byId)root.visible=!this.hiddenIds?.has(id);
+    const shadowGraph=this.design.group.children.map(child=>child.uuid).join('|');
+    if(this.shadowGraph!==shadowGraph){this.shadowGraph=shadowGraph;prepareGeometryShadows(this.design.group);const bounds=new THREE.Box3().setFromObject(this.design.group);this.sceneLighting?.fit(bounds);if(!bounds.isEmpty()){const levels=this.building?this.building.levels.filter(level=>this.allFloors||level.id===this.building.activeLevelId):[{design:project}],exclusions=[];for(const {design} of levels)for(const room of design.rooms||[])if(room.type!=='balcony'&&room.boundaryMode!=='area'){const points=room.vertexIds.map(id=>design.vertices.find(vertex=>vertex.id===id)).filter(Boolean);if(points.length)exclusions.push({minX:Math.min(...points.map(p=>p.x)),maxX:Math.max(...points.map(p=>p.x)),minZ:Math.min(...points.map(p=>p.z)),maxZ:Math.max(...points.map(p=>p.z))});}this.environmentController?.setBounds({minX:bounds.min.x,maxX:bounds.max.x,minY:bounds.min.y,maxY:bounds.max.y,minZ:bounds.min.z,maxZ:bounds.max.z},undefined,exclusions);this.environmentBounds=bounds;}this.applyEnvironmentLighting();this.desktopPipeline?.markShadowsDirty();}
+    return true;
+  }
+  prepareSceneForXR(now=performance.now()){const ready=this.syncRuntimeScene(this.preview||this.project,{full:true});this.updateSky(now);return ready;}
   frame(now){
     this.frameId=null;if(this.disposed||document.hidden||this.exporting&&!this.rebuild)return;
     if(now-this.lastRender<1000/30-.5){this.invalidate();return;}this.lastRender=now;
     const project=this.preview||this.project;if(!project)return;
     if(this.renderer){
-      this.syncDesign(project);
-      if(!this.allFloors&&!this.walk.active)for(const [id,root] of this.design.byId)root.visible=!this.hiddenIds?.has(id);
-      if(this.walk.active)this.walk.update(now);else this.controls.update();if(!this.allFloors)this.media.update(project,this.camera,now);if(this.referenceCamera)applyReferenceProjection(this.camera,this.referenceCamera,this.width,this.height);this.renderer.render(this.scene,this.camera);if(this.media.playing)this.invalidate();
+      this.syncRuntimeScene(project);
+      if(this.walk.active)this.walk.update(now);else this.controls.update();this.audio?.update(now);this.updateSky(now);if(!this.allFloors)this.media.update(project,this.camera,now);if(this.referenceCamera)applyReferenceProjection(this.camera,this.referenceCamera,this.width,this.height);if(this.desktopPipeline)this.desktopPipeline.render({camera:this.camera,now});else this.renderer.render(this.scene,this.camera);if(this.media.playing||this.environmentController?.active)this.invalidate();
     }else this.drawPlan(project);
     this.drawBalloons(project);if(this.mode==='scene'){this.options.onLabelFrame?.();this.options.onWalkPosition?.(this.walk.active?this.walk.body||this.camera.position:null);}
   }
@@ -269,7 +288,7 @@ export class DesignViewport{
     if(this.controls)this.controls.enabled=false;this.canvas.setPointerCapture(e.pointerId);
   }
   pointerMove(e){
-    if(this.lookDrag&&this.walk?.active){this.walk.yaw-=(e.clientX-this.lookDrag.x)*.005;this.walk.pitch=Math.max(-1.3,Math.min(1.3,this.walk.pitch-(e.clientY-this.lookDrag.y)*.005));this.lookDrag={x:e.clientX,y:e.clientY};this.walk.look();this.invalidate();return;}
+    if(this.lookDrag&&this.walk?.active){this.walk.yaw+=(e.clientX-this.lookDrag.x)*.005;this.walk.pitch=Math.max(-1.3,Math.min(1.3,this.walk.pitch+(e.clientY-this.lookDrag.y)*.005));this.lookDrag={x:e.clientX,y:e.clientY};this.walk.look();this.invalidate();return;}
     const drag=this.drag;if(!drag)return;
     if(drag.type==='pan'){this.center={x:drag.center.x-(e.clientX-drag.start.x)/this.zoom,z:drag.center.z-(e.clientY-drag.start.y)/this.zoom};this.invalidate();return;}
     if(this.planPress&&drag.type!=='marquee'){if(!drag.moved&&Math.hypot(e.clientX-this.planPress.x,e.clientY-this.planPress.y)<4)return;drag.moved=true;this.lastPlanDragAt=e.timeStamp;}
@@ -367,9 +386,14 @@ export class DesignViewport{
     if(this.drag?.type==='marquee'){const a=this.screen(this.drag.start),b=this.screen(this.drag.end);c.save();c.setLineDash([5,4]);c.strokeStyle='#c87535';c.fillStyle='#c8753522';c.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);c.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);c.restore();}
     c.textAlign='left';c.fillStyle='#7b8477';c.font='11px Segoe UI, Microsoft JhengHei';c.fillText(this.planHint||'選取模式雙擊巡覽 · 滾輪縮放 · 右鍵空白平移',16,this.height-16);this.drawWalkPosition();
   }
-  updateEnvironment(){const needed=materialEnvironmentNeeded(this.building,this.project,this.materialEntries||[],this.importedAssets);if(!needed){this.scene.environment=null;this.environmentTarget?.dispose();this.environmentTarget=null;return;}if(this.environmentTarget)return;const room=new RoomEnvironment(),generator=new THREE.PMREMGenerator(this.renderer);try{this.environmentTarget=generator.fromScene(room,.04,.1,100,{size:256});this.scene.environment=this.environmentTarget.texture;this.scene.environmentIntensity=.45;}finally{room.dispose();generator.dispose();}}
+  updateEnvironment(){if(this.desktopPipeline?.environmentTarget)return;const needed=materialEnvironmentNeeded(this.building,this.project,this.materialEntries||[],this.importedAssets);if(!needed){this.scene.environment=null;this.environmentTarget?.dispose();this.environmentTarget=null;return;}if(this.environmentTarget)return;const room=new RoomEnvironment(),generator=new THREE.PMREMGenerator(this.renderer);try{this.environmentTarget=generator.fromScene(room,.04,.1,100,{size:256});this.scene.environment=this.environmentTarget.texture;this.scene.environmentIntensity=RENDER_PROFILE.environmentIntensity;}finally{room.dispose();generator.dispose();}}
   setImportedAsset(id,entry){this.traceAbort?.abort();this.importedAssets??=new Map();disposeImportedAsset(this.importedAssets.get(id));if(entry)this.importedAssets.set(id,entry);else this.importedAssets.delete(id);this.updateEnvironment();this.rebuild=true;this.invalidate();}
-  setLighting(value){const settings={day:[2.6,'#fff5df',[-3,9,5],1],warm:[1.8,'#ffcf94',[6,3,2],1.1],soft:[.8,'#ffffff',[-3,9,5],1.15]};const s=settings[value];if(!s)return;this.sun.intensity=s[0];this.sun.color.set(s[1]);this.sun.position.set(...s[2]);this.renderer.toneMappingExposure=s[3];this.invalidate();}
+  applyEnvironmentLighting(){if(!this.sun||!this.renderer)return;const settings={day:[1.7,'#fff3df',1.06],warm:[1.8,'#ffcf94',1.1],soft:[.8,'#ffffff',1.15]},s=settings[this.lightingMode||'day'],environment=this.environmentController?.getLighting();this.sun.intensity=s[0]*(environment?.directMultiplier??1);this.sun.color.set(environment&&this.lightingMode!=='warm'?environment.directColor:s[1]);this.renderer.toneMappingExposure=s[2]*(environment?.exposure??1);if(environment){const hemi=this.sceneLighting?.hemi;if(hemi){hemi.intensity=.85*environment.daylightMultiplier;hemi.color.set(environment.skyColor);hemi.groundColor.set(environment.groundColor);}const center=this.environmentBounds?.getCenter(new THREE.Vector3())||this.sun.target.position,distance=Math.max(25,(this.environmentBounds?.getSize(new THREE.Vector3()).length()||20)*1.5);this.sun.position.copy(center).addScaledVector(new THREE.Vector3(...environment.direction),distance);this.scene.environmentIntensity=RENDER_PROFILE.environmentIntensity*Math.max(.035,environment.daylightMultiplier);}this.desktopPipeline?.markShadowsDirty();}
+  updateSky(now){if(!this.environmentController)return;const dt=this.lastEnvironmentFrame==null?0:Math.min(.06,Math.max(0,(now-this.lastEnvironmentFrame)/1000));this.lastEnvironmentFrame=now;this.environmentController.update(dt);}
+  setLighting(value){if(!['day','warm','soft'].includes(value))return false;this.lightingMode=value;this.applyEnvironmentLighting();this.invalidate();return true;}
+  setWeather(value){if(!this.environmentController?.setWeather(value))return false;this.applyEnvironmentLighting();this.invalidate();this.options.onEnvironmentChange?.(this.environmentController.getState());return true;}
+  setTimeOfDay(value){if(!this.environmentController?.setTimeOfDay(value))return false;this.applyEnvironmentLighting();this.invalidate();this.options.onEnvironmentChange?.(this.environmentController.getState());return true;}
+  getState(){return {mode:this.mode,lighting:this.lightingMode||'day',...(this.environmentController?.getState()||{weather:'clear',timeOfDay:'noon'})};}
   setMaterials(entries,merge=false){this.traceAbort?.abort();
     const incoming=new Set(entries.map(m=>m.id+':'+m.channel)),retained=merge?(this.materialEntries||[]).filter(m=>!incoming.has(m.id+':'+m.channel)):[];
     for(const m of this.materialEntries||[])if(!retained.includes(m))m.image.close();
@@ -392,13 +416,13 @@ export class DesignViewport{
     if(!['perspective','front','side','section-x','section-z'].includes(mode)||![1920,3840].includes(width)||!Number.isFinite(cut)||Math.abs(cut)>40)throw new Error('渲染輸出設定錯誤。');
     if(this.exporting)throw new Error('正在輸出渲染圖。');this.exporting=true;
     if(this.rebuild)this.frame(performance.now()+100);const oldWidth=this.width,oldHeight=this.height,ratio=this.renderer.getPixelRatio(),aspect=this.camera.aspect,grid=this.grid.visible,planes=this.renderer.clippingPlanes,helpers=[];this.design.group.traverse(o=>{if(o.type==='BoxHelper'||['vertex','opening-marker'].includes(o.userData.kind)){helpers.push([o,o.visible]);o.visible=false;}});
-    try{this.grid.visible=false;const height=width*9/16;this.renderer.setPixelRatio(1);this.renderer.setSize(width,height,false);let camera=this.camera;
+    try{this.grid.visible=false;const height=width*9/16;this.renderer.setPixelRatio(1);if(this.desktopPipeline)this.desktopPipeline.resize(width,height);else this.renderer.setSize(width,height,false);let camera=this.camera;
       if(mode==='perspective'){camera.aspect=16/9;camera.updateProjectionMatrix();}else{const bounds=new THREE.Box3().setFromObject(this.design.group);if(bounds.isEmpty())throw new Error('模型沒有可輸出的幾何。');const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3()),axis=mode==='side'||mode==='section-x'?'x':'z',span=Math.max(size.y,(axis==='x'?size.z:size.x)*9/16,1)*1.15;camera=new THREE.OrthographicCamera(-span*8/9,span*8/9,span/2,-span/2,.01,500);camera.position.copy(center);camera.position[axis]+=Math.max(size.length(),10)+10;camera.lookAt(center);camera.updateMatrixWorld(true);if(mode.startsWith('section'))this.renderer.clippingPlanes=[new THREE.Plane(axis==='x'?new THREE.Vector3(-1,0,0):new THREE.Vector3(0,0,-1),cut)];}
-      this.renderer.render(this.scene,camera);const blob=await new Promise(resolve=>this.canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('渲染圖輸出失敗。');downloadBlob(blob,'lumiere-'+mode+'.png');
-    }finally{for(const [o,visible] of helpers)o.visible=visible;this.renderer.clippingPlanes=planes;this.renderer.setPixelRatio(ratio);this.renderer.setSize(oldWidth,oldHeight,false);this.camera.aspect=aspect;this.camera.updateProjectionMatrix();this.grid.visible=grid;this.exporting=false;this.invalidate();}
+      if(this.desktopPipeline)this.desktopPipeline.render({camera,forceShadows:true,ambientOcclusion:!mode.startsWith('section')});else this.renderer.render(this.scene,camera);const blob=await new Promise(resolve=>this.canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('渲染圖輸出失敗。');downloadBlob(blob,'lumiere-'+mode+'.png');
+    }finally{for(const [o,visible] of helpers)o.visible=visible;this.renderer.clippingPlanes=planes;this.renderer.setPixelRatio(ratio);if(this.desktopPipeline)this.desktopPipeline.resize(oldWidth,oldHeight);else this.renderer.setSize(oldWidth,oldHeight,false);this.camera.aspect=aspect;this.camera.updateProjectionMatrix();this.grid.visible=grid;this.exporting=false;this.invalidate();}
   }
   preset(value){this.walk.stop();if(!['front','side','top'].includes(value)){this.fit();return;}if(this.rebuild&&this.renderer)this.frame(performance.now()+100);if(!framePresetCamera(this.camera,this.controls,presetViewBounds(this.design?.group),value))this.fit();this.invalidate();}
   destroy(){
-    if(this.disposed)return;this.disposed=true;clearTimeout(this.positionTimer);this.positionTimer=null;this.traceAbort?.abort();disposeIfcReference(this.ifcReference);cancelAnimationFrame(this.frameId);this.observer?.disconnect();this.listeners.forEach(fn=>fn());this.media?.destroy();this.controls?.dispose();this.design?.dispose();this.grid?.geometry.dispose();this.grid?.material.dispose();disposeMaterialTextures(this.textures);this.environmentTarget?.dispose();this.renderer?.dispose();this.importedAssets?.forEach(disposeImportedAsset);this.renderer?.forceContextLoss();this.materialEntries?.forEach(m=>m.image.close());this.element?.remove();
+    if(this.disposed)return;this.disposed=true;clearTimeout(this.positionTimer);this.positionTimer=null;this.traceAbort?.abort();disposeIfcReference(this.ifcReference);cancelAnimationFrame(this.frameId);this.observer?.disconnect();this.listeners.forEach(fn=>fn());this.audio?.destroy();this.media?.destroy();this.controls?.dispose();this.design?.dispose();this.grid?.geometry.dispose();this.grid?.material.dispose();disposeMaterialTextures(this.textures);this.environmentController?.dispose();this.desktopPipeline?.dispose();this.sceneLighting?.dispose();this.environmentTarget?.dispose();this.renderer?.dispose();this.importedAssets?.forEach(disposeImportedAsset);this.renderer?.forceContextLoss();this.materialEntries?.forEach(m=>m.image.close());this.element?.remove();
   }
 }

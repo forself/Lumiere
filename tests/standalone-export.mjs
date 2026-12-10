@@ -35,7 +35,8 @@ const importText=scripts.find(s=>s[1].includes('importmap'))[2],imports=JSON.par
 check(Object.keys(imports).length===1&&imports[STANDALONE_ENTRY].startsWith('data:text/javascript;base64,'),'模組來自內嵌資料，沒有連回原站');
 check(Buffer.from(imports[STANDALONE_ENTRY].split(',')[1],'base64').toString('utf8')===source,'程式中的結束標記以 base64 內嵌，不改變可信程式');
 const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1].replaceAll('&#39;',"'").replaceAll('&amp;','&');
-check(!/unsafe-eval|unsafe-inline|https?:|\blocalhost\b|127\.0\.0\.1/.test(csp),'獨立網頁不放寬為動態執行或外部網路');
+check(!/'unsafe-eval'|'unsafe-inline'|https?:|\blocalhost\b|127\.0\.0\.1/.test(csp),'獨立網頁仍禁止 JavaScript eval、inline 及外部網路');
+check(csp.includes("'wasm-unsafe-eval'")&&csp.includes('worker-src blob:'),'僅允許本機 WASM 編譯與 blob 推論 worker');
 check(csp.includes("default-src 'none'")&&csp.includes('connect-src blob: data:')&&csp.includes("frame-src 'none'")&&csp.includes("object-src 'none'")&&csp.includes("base-uri 'none'")&&csp.includes("form-action 'none'"),'預設封鎖外部要求、框架、物件、表單與 base');
 const executable=scripts.find(s=>s[1].includes('type="module"'))[2],style=html.match(/<style>([\s\S]*?)<\/style>/)[1];
 for(const value of [executable,importText,style])check(csp.includes("'sha256-"+createHash('sha256').update(value).digest('base64')+"'"),'CSP 雜湊必須吻合實際輸出的每一段程式與樣式');

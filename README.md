@@ -6,7 +6,7 @@ Lumiere 是以 AI 代理操作為優先、保留人類調整能力的 2D／3D �
 
 ## 從 Git 倉庫啟動
 
-本倉庫不包含 `lib/`、`node_modules/`、本機視覺模型權重或使用者素材。第一次 clone 後，須還原固定版本的 B4A 三個執行庫，再安裝鎖定的 npm 依賴。不要直接使用目前 B4A 主分支取代本案釘版。
+本倉庫不包含 `lib/`、`node_modules/`、使用者素材、SAM 等私用視覺模型權重或本機憑證。手機手勢隨附釘版 Hand Landmarker `.task`、模型卡與第三方 `LICENSE`／`NOTICE`，來源及雜湊見[手勢素材說明](src/frontend/assets/phone-hands/README.md)；這是公開模型素材的明確例外。第一次 clone 後，須還原固定版本的 B4A 三個執行庫，再以 `npm ci` 安裝鎖定依賴，包括手勢所用的 JavaScript／WebAssembly。不要直接使用目前 B4A 主分支取代本案釘版。
 
 先 clone 本倉庫，再還原固定的 B4A 來源。若同層已有 `Bricks4Agent`，確認其 commit／tree 相符後可略過對它的 clone。
 
@@ -28,7 +28,7 @@ npm run dev
 
 `npm run dev` 會先建立獨立網頁執行包，再啟動預覽服務；只執行 `scripts/serve.mjs` 不會重建執行包。環境設定、跨平台指令與版本核對見 [倉庫安裝說明](docs/repository-setup.md)。
 
-3D 導覽的載入、編輯、頭顯操作與驗收步驟見[導覽手冊](docs/tour.md)。
+3D 導覽的載入、編輯、頭顯操作與驗收步驟見[導覽手冊](docs/tour.md)。完整 `lumiere-scene` JSON 可在[完整場景頁](http://127.0.0.1:8137/src/frontend/index.html#/scene)直接編輯與巡覽；同一份精細幾何、材質、互動與照明配置也可匯出單一網頁，見[共用場景說明](docs/shared-scene-runtime.md)。
 
 ## 忠孝復興站與東區地下街工坊
 
@@ -46,7 +46,7 @@ npm run dev
 
 ## 頭顯 VR 巡覽
 
-在支援沉浸式 WebXR 的頭顯瀏覽器，以受信任的 HTTPS 網址開啟 3D 導覽並載入場景，或開啟新匯出的獨立 HTML。按「進入 VR」，允許使用頭顯的空間追蹤；畫面會從目前走動位置或所選樓層的可站立處開始。使用頭顯系統選單、握壓控制器側鍵，或按頁面上的「退出 VR」可返回原來的桌面視角。
+在支援沉浸式 WebXR 的頭顯瀏覽器，以受信任的 HTTPS 網址開啟 3D 導覽並載入場景，或開啟新匯出的獨立 HTML。按「進入 VR」，允許使用頭顯的空間追蹤；畫面會從目前走動位置或所選樓層的可站立處開始。左搖桿移動、右搖桿分段轉向、扳機操作物件，握壓控制器側鍵回到起點。使用頭顯系統選單或頁面的「退出 VR」可返回原來的桌面視角。
 
 本機預覽預設綁定開發電腦的 loopback。跨裝置展示時，以頭顯可存取且信任的 HTTPS 網站提供導覽或獨立 HTML。直接開啟本機檔案能否啟用 XR 取決於頭顯瀏覽器。舊 HTML 內嵌舊版程式，需要重新匯出。配戴體驗與效能仍待實體頭顯驗收。
 
@@ -60,6 +60,10 @@ npm run dev
 人物、家具、設備、車輛及戶外設施主要為參數化元件或示意資產。立面、尺寸或不可見處若缺來源，須保留推估狀態；模型與檢查結果不能直接視為施工或法規簽證。
 
 ## 驗證
+
+範例模型、元件配置與素材集中於 [demos/](demos/README.md)，載入類型及檔案雜湊見[範例索引](demos/example-index.json)。其中包含 19 份可編輯建築 JSON、9 個自足的材質包、112 張可單獨調整的程序材質貼圖，以及北商與府中兩個直接以 Three.js 建立的街景範例。既有車站、街區與 Larkin 範例亦予保留。這些重建範例保留來源與推估說明，原始來源照片及私人圖面不作為預設素材。
+
+執行 `npm run check:examples` 可重新驗證範例格式、元件引用、貼圖雜湊與獨立貼圖／材質包的一致性。
 
 依變更範圍執行相關檢查；以下是可由倉庫重跑的主要入口：
 
@@ -85,6 +89,6 @@ npm run check:standalone
 
 ## 依賴與授權
 
-`package-lock.json` 固定 Three.js、three-gpu-pathtracer、three-mesh-bvh、web-ifc 與 xatlas-web 的安裝版本；MIT／MPL-2.0 等第三方授權應各自保留。B4A 依上游來源與既有註記使用，本倉庫不替它新增授權條件。
+`package-lock.json` 固定 Three.js、three-gpu-pathtracer、three-mesh-bvh、web-ifc、xatlas-web 與 `@mediapipe/tasks-vision` 的安裝版本；MIT／MPL-2.0／Apache-2.0 等第三方授權應各自保留。手勢素材目錄保留 MediaPipe 完整上游 [LICENSE](src/frontend/assets/phone-hands/LICENSE)、[NOTICE](src/frontend/assets/phone-hands/NOTICE) 及模型卡；它們的授權範圍依各第三方元件處理。B4A 依上游來源與既有註記使用，本倉庫不替它新增授權條件。
 
-本次建立公開倉庫沒有替 Lumiere 新增整體軟體授權條款；公開可讀不等於已授予任意再授權。原始圖面、使用者照片、Google 街景及其他素材的權利與程式碼分開處理，公開倉庫不附本機重建素材或模型權重。
+本次建立公開倉庫沒有替 Lumiere 新增整體軟體授權條款；公開可讀不等於已授予任意再授權。原始圖面、使用者照片、Google 街景及其他素材的權利與程式碼分開處理，公開倉庫不附使用者重建素材或 SAM 等私用權重。上述手勢模型及其授權檔案不會替 Lumiere 全部程式、B4A 或其他素材授予新授權。

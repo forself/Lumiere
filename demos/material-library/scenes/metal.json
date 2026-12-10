@@ -1,0 +1,265 @@
+{
+  "format": "lumiere-building",
+  "version": 10,
+  "stairs": [],
+  "elevators": [],
+  "shafts": [],
+  "activeLevelId": "floor-1",
+  "levels": [
+    {
+      "id": "floor-1",
+      "name": "材質分類樣本：metal",
+      "height": 3.2,
+      "design": {
+        "format": "lumiere-design",
+        "version": 8,
+        "units": "m",
+        "level": {
+          "id": "level-1",
+          "name": "一樓",
+          "elevation": 0
+        },
+        "vertices": [
+          {
+            "id": "vertex-1",
+            "x": -6.2,
+            "z": -3
+          },
+          {
+            "id": "vertex-2",
+            "x": 6.2,
+            "z": -3
+          },
+          {
+            "id": "vertex-3",
+            "x": 6.2,
+            "z": 6.199999999999999
+          },
+          {
+            "id": "vertex-4",
+            "x": -6.2,
+            "z": 6.199999999999999
+          }
+        ],
+        "walls": [
+          {
+            "id": "wall-1",
+            "startId": "vertex-1",
+            "endId": "vertex-2",
+            "height": 2.8,
+            "thickness": 0.15,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical"
+          },
+          {
+            "id": "wall-2",
+            "startId": "vertex-2",
+            "endId": "vertex-3",
+            "height": 2.8,
+            "thickness": 0.15,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical"
+          },
+          {
+            "id": "wall-3",
+            "startId": "vertex-3",
+            "endId": "vertex-4",
+            "height": 2.8,
+            "thickness": 0.15,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical"
+          },
+          {
+            "id": "wall-4",
+            "startId": "vertex-4",
+            "endId": "vertex-1",
+            "height": 2.8,
+            "thickness": 0.15,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical"
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room-1",
+            "name": "空間 1",
+            "vertexIds": [
+              "vertex-1",
+              "vertex-2",
+              "vertex-3",
+              "vertex-4"
+            ],
+            "wallIds": [
+              "wall-1",
+              "wall-2",
+              "wall-3",
+              "wall-4"
+            ],
+            "materialId": "oak",
+            "type": "room"
+          }
+        ],
+        "openings": [],
+        "objects": [
+          {
+            "id": "object-1",
+            "assetId": "placeholder-rounded",
+            "x": -3.9000000000000004,
+            "z": 0,
+            "rotation": 0,
+            "width": 1.1,
+            "depth": 0.7,
+            "height": 1.1,
+            "materialId": "metal-stainless-polished",
+            "prop": {
+              "color": "#c9b99a",
+              "pitch": 0,
+              "roll": 0,
+              "label": "鏡面不鏽鋼"
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-2",
+            "assetId": "placeholder-rounded",
+            "x": -1.3,
+            "z": 0,
+            "rotation": 0,
+            "width": 1.1,
+            "depth": 0.7,
+            "height": 1.1,
+            "materialId": "metal-stainless-brushed",
+            "prop": {
+              "color": "#c9b99a",
+              "pitch": 0,
+              "roll": 0,
+              "label": "拉絲不鏽鋼"
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-3",
+            "assetId": "placeholder-rounded",
+            "x": 1.3,
+            "z": 0,
+            "rotation": 0,
+            "width": 1.1,
+            "depth": 0.7,
+            "height": 1.1,
+            "materialId": "metal-steel-matte",
+            "prop": {
+              "color": "#c9b99a",
+              "pitch": 0,
+              "roll": 0,
+              "label": "霧面鋼材"
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-4",
+            "assetId": "placeholder-rounded",
+            "x": 3.9000000000000004,
+            "z": 0,
+            "rotation": 0,
+            "width": 1.1,
+            "depth": 0.7,
+            "height": 1.1,
+            "materialId": "metal-aluminum-brushed",
+            "prop": {
+              "color": "#c9b99a",
+              "pitch": 0,
+              "roll": 0,
+              "label": "霧面拉絲鋁"
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-5",
+            "assetId": "placeholder-rounded",
+            "x": -3.9000000000000004,
+            "z": 2.6,
+            "rotation": 0,
+            "width": 1.1,
+            "depth": 0.7,
+            "height": 1.1,
+            "materialId": "metal-brass-polished",
+            "prop": {
+              "color": "#c9b99a",
+              "pitch": 0,
+              "roll": 0,
+              "label": "亮面黃銅"
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-6",
+            "assetId": "placeholder-rounded",
+            "x": -1.3,
+            "z": 2.6,
+            "rotation": 0,
+            "width": 1.1,
+            "depth": 0.7,
+            "height": 1.1,
+            "materialId": "metal-brass-matte",
+            "prop": {
+              "color": "#c9b99a",
+              "pitch": 0,
+              "roll": 0,
+              "label": "霧面黃銅"
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          }
+        ]
+      },
+      "zones": [],
+      "templateId": null,
+      "elements": [],
+      "groups": [],
+      "editor": {
+        "locked": [],
+        "hidden": []
+      },
+      "constraints": []
+    }
+  ]
+}

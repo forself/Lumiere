@@ -9,6 +9,9 @@ export function restoreStandaloneView(page,view){
  if(!page.building.levels.some(l=>l.id===view.levelId))throw new Error('保存視角的樓層不存在。');
  page.roof=view.roof;page.showPlan=view.showPlan;page.showLabels=view.showLabels;page.detail=view.detail;page.syncViews();
  const scene=page.scene;
+ // Preserve the preference, while a new page still requires explicit audio enable.
+ scene.audio?.setVolume(view.soundVolume??.45);
+ scene.setWeather?.(view.weather??'clear');scene.setTimeOfDay?.(view.timeOfDay??'noon');
  if(view.mode==='walk'){
   try{scene.walk.teleportTo(view.position[0],view.position[2],view.levelId);scene.walk.yaw=view.yaw;scene.walk.pitch=view.pitch;scene.walk.look();page.observe(scene.walk.body);}
   catch{page.startWalk();page.message('原視點目前無法站立，已改用場景中的可用起點。');}

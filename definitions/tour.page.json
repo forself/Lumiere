@@ -317,6 +317,32 @@
         "children": [
           {
             "type": "component",
+            "id": "tour-phone-enter",
+            "component": "BasicButton",
+            "options": {
+              "type": "custom",
+              "customLabel": "手機 VR",
+              "showIcon": false,
+              "size": "small",
+              "variant": "plain"
+            },
+            "events": {"onClick": "phone.enter"}
+          },
+          {
+            "type": "component",
+            "id": "tour-phone-exit",
+            "component": "BasicButton",
+            "options": {
+              "type": "custom",
+              "customLabel": "退出手機 VR",
+              "showIcon": false,
+              "size": "small",
+              "variant": "plain"
+            },
+            "events": {"onClick": "phone.exit"}
+          },
+          {
+            "type": "component",
             "id": "tour-vr-enter",
             "component": "BasicButton",
             "options": {
@@ -347,6 +373,24 @@
           },
           {
             "type": "component",
+            "id": "tour-sound-toggle",
+            "component": "BasicButton",
+            "options": {
+              "type": "custom",
+              "customLabel": "開啟音效",
+              "showIcon": false,
+              "size": "small",
+              "variant": "plain"
+            },
+            "bindings": {
+              "customLabel": "tourSoundLabel"
+            },
+            "events": {
+              "onClick": "sound.toggle"
+            }
+          },
+          {
+            "type": "component",
             "id": "tour-editor",
             "component": "BasicButton",
             "options": {
@@ -358,6 +402,21 @@
             },
             "events": {
               "onClick": "go.design"
+            }
+          },
+          {
+            "type": "component",
+            "id": "tour-export-quick",
+            "component": "BasicButton",
+            "options": {
+              "type": "custom",
+              "customLabel": "匯出單一網頁",
+              "showIcon": false,
+              "size": "small",
+              "variant": "plain"
+            },
+            "events": {
+              "onClick": "source.export.html"
             }
           },
           {
@@ -465,6 +524,13 @@
                       },
                       {
                         "type": "component",
+                        "id": "tour-scene-json",
+                        "component": "BasicButton",
+                        "options": {"type":"custom","customLabel":"完整場景 JSON","showIcon":false,"size":"small","variant":"plain"},
+                        "events": {"onClick":"go.scene"}
+                      },
+                      {
+                        "type": "component",
                         "id": "tour-file-label",
                         "component": "Text",
                         "options": {
@@ -516,6 +582,79 @@
               "tour-controls"
             ],
             "children": [
+              {
+                "type": "group",
+                "id": "tour-sound-control",
+                "class_names": [
+                  "tour-control"
+                ],
+                "children": [
+                  {
+                    "type": "component",
+                    "id": "tour-sound-label",
+                    "component": "Text",
+                    "options": {
+                      "text": "空間音效",
+                      "variant": "caption"
+                    }
+                  },
+                  {
+                    "type": "component",
+                    "id": "tour-sound-volume",
+                    "component": "Dropdown",
+                    "options": {
+                      "items": [
+                        {
+                          "value": "0.2",
+                          "label": "音量低"
+                        },
+                        {
+                          "value": "0.45",
+                          "label": "音量中"
+                        },
+                        {
+                          "value": "0.75",
+                          "label": "音量高"
+                        }
+                      ],
+                      "value": "0.45",
+                      "clearable": false,
+                      "size": "small"
+                    },
+                    "events": {
+                      "onChange": "sound.volume"
+                    }
+                  },
+                  {
+                    "type": "component",
+                    "id": "tour-sound-status",
+                    "component": "Text",
+                    "options": {
+                      "text": "點選「開啟音效」後播放空間音效。",
+                      "variant": "caption"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "id": "tour-weather-control",
+                "class_names": ["tour-control"],
+                "children": [
+                  {"type":"component","id":"tour-weather-label","component":"Text","options":{"text":"天氣情境","variant":"caption"}},
+                  {"type":"component","id":"tour-weather","component":"Dropdown","options":{"items":[{"value":"clear","label":"晴天"},{"value":"cloudy","label":"多雲"},{"value":"overcast","label":"陰天"},{"value":"rain","label":"下雨"}],"value":"clear","clearable":false,"size":"small"},"events":{"onChange":"weather.choose"}}
+                ]
+              },
+              {
+                "type": "group",
+                "id": "tour-time-control",
+                "class_names": ["tour-control"],
+                "children": [
+                  {"type":"component","id":"tour-time-label","component":"Text","options":{"text":"時段情境","variant":"caption"}},
+                  {"type":"component","id":"tour-time","component":"Dropdown","options":{"items":[{"value":"dawn","label":"黎明"},{"value":"noon","label":"白天"},{"value":"dusk","label":"黃昏"},{"value":"fullmoon","label":"滿月夜"},{"value":"newmoon","label":"新月夜"},{"value":"stars","label":"星空"}],"value":"noon","clearable":false,"size":"small"},"events":{"onChange":"time.choose"}},
+                  {"type":"component","id":"tour-environment-note","component":"Text","options":{"text":"視覺採光情境，非指定日期與地點的日照計算。","variant":"caption"}}
+                ]
+              },
               {
                 "type": "group",
                 "id": "tour-mode-controls",

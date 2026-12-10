@@ -41,6 +41,8 @@ import {materialApplicationReason,LEGACY_MATERIAL_IDS} from './material-applicat
 import {objectPose} from './model.js';
 import {stageTourHandoff,consumeTourEditorReturn} from '../tour/tour-handoff.js';
 import {prepareBundle,disposePrepared} from './project-bundle.js';
+import {exportDesignerStandaloneHtml,cancelDesignerStandaloneHtml,syncDesignerHtmlExportControls} from './standalone-export.js';
+import {setSceneDocumentSession,getSceneDocumentSession} from '../runtime/scene-document-session.js';
 
 export const STORAGE_KEY='lumiere.designer.project.v1';
 export const WORKBENCH_PANELS=Object.freeze({assets:'素材與標籤',school:'校園設備',semi:'半戶外空間',batch:'群組與對齊',floors:'樓層管理',scene:'檢視與定位',render:'出圖與交換',materials:'材質與模型'});
@@ -56,7 +58,7 @@ export class DesignerPage{
       return new Component(name==='DesignViewport'?{...options,onWalkTarget:p=>this.teleportFromPlan(p),onWalkPosition:p=>this.updateWalkPosition(p),onLabelFrame:()=>this.refreshLabelMetrics(),onLabelGroup:(items,point)=>this.showLabels(items,point),onCalibrationPoint:p=>this.calibrationPoint(p),onContext:(hit,point)=>this.openContext(hit,point),onDismissContext:()=>this.closeContext(),onCoreSelect:hit=>this.selectCore(hit),previewBuilding:command=>this.checkedPreview(command),onPreviewBuilding:building=>this.previewBuilding(building),onSelect:(id,additive)=>this.select(id,additive),onMultiSelect:ids=>this.selectMany(ids),onMessage:message=>this.message(message),onCommand:command=>command.type==='stair.place'?this.stairCommand(command):this.execute(command),preview:command=>{const b=this.checkedPreview(command);return b.levels.find(l=>l.id===b.activeLevelId).design;},onPreview:(project,source)=>this.preview(project,source)}:options);
     }};
     const commands=new Map([
-      ['workbench.panel',(_,value)=>this.chooseWorkbench(value)],['workbench.toggle',()=>{this.workbenchOpen=!this.workbenchOpen;this.sync();}],['workbench.controls',()=>this.toggleWorkbenchControls()],['go.viewer',()=>this.openViewer()],['go.urban',()=>window.open(new URL('../urban/index.html',import.meta.url),'_blank','noopener')],
+      ['workbench.panel',(_,value)=>this.chooseWorkbench(value)],['workbench.toggle',()=>{this.workbenchOpen=!this.workbenchOpen;this.sync();}],['workbench.controls',()=>this.toggleWorkbenchControls()],['go.viewer',()=>this.openViewer()],['go.urban',()=>window.open(new URL('../urban/index.html',import.meta.url),'_blank','noopener')],['go.scene',()=>this.openSceneDocument()],
       ['reference.review',()=>this.reference.review()],['reference.review-template',()=>this.reference.reviewTemplate()],['reference.review-job',(_,files)=>this.reference.review(files?.[0])],['reference.camera',(_,files)=>this.reference.loadCamera(files?.[0])],['reference.open',()=>{this.structurePanel='reference';this.sync();}],['reference.file',(_,files)=>this.reference.load(files?.[0])],['reference.apply',()=>this.reference.apply()],['reference.photo',()=>this.reference.setMode('photo')],['reference.scene',()=>this.reference.setMode('scene')],['reference.overlay',()=>this.reference.setMode('overlay')],['reference.toggle',()=>this.reference.toggle()],['reference.reset',()=>this.reference.reset()],['reference.clear',()=>this.reference.clear()],['reference.save-view',()=>this.reference.saveView()],['reference.restore-view',()=>this.reference.restoreView()]
       ,['go.capture',()=>this.returnToCapture()],
       ['element.choose',(_,value)=>{this.elementId=value;this.sync();}],['element.kind',(_,kind)=>{const h=this.store.building.levels.find(l=>l.id===this.store.building.activeLevelId).height,values=kind==='column'?[.35,.35,h-.15,0]:kind==='beam'?[.35,4,.35,h-.5]:kind==='slab'?[4,4,.15,h]:kind==='canopy'?[4,2,.15,h-.15]:[1,1,.15,0];['width','depth','height','elevation'].forEach((k,i)=>this.control('element-'+k).setValue(values[i]));this.control('element-height').setDisabled(kind==='opening');this.syncElementMaterial(kind);}],
@@ -82,6 +84,7 @@ export class DesignerPage{
       ...Object.keys(toolLabels).map(tool=>['tool.'+tool,()=>this.setTool(tool)]),
       ['go.tour',()=>this.leave()],['history.undo',()=>{this.store.undo();this.message('已復原。');}],['history.redo',()=>{this.store.redo();this.message('已重做。');}],
       ['file.save',()=>this.saveDraft()],['file.load',()=>this.loadDraft()],['file.export',()=>this.exportFile()],['file.import',(_,files)=>this.importFiles(files)],
+      ['file.export.html',()=>this.exportHtml()],['file.export.html-cancel',()=>cancelDesignerStandaloneHtml(this)],
       ['file.new',()=>{this.captureContext=null;this.selection=null;this.multiIds=[];this.clearUnderlays();this.editPrefs.clear();this.store.replace(emptyProject());this.setTool('room');this.message('空白設計已建立；可用復原回到上一份設計。');}],
       ['zone.select',(_,value)=>{this.zoneId=value;this.sync();}],
       ['zone.assign',()=>{if(this.execute({type:'zone.assign',id:this.zoneId||'new',roomId:this.selection,name:this.control('zone-name').getValue(),kind:this.control('zone-kind').getValue()})){this.zoneId=this.store.building.levels.find(l=>l.id===this.store.building.activeLevelId).zones.find(z=>z.roomIds.includes(this.selection))?.id;this.sync();}}],
@@ -195,8 +198,13 @@ export class DesignerPage{
   }
   returnToCapture(){try{if(this.captureContext){const capture=JSON.stringify(this.captureContext.scene)===JSON.stringify(this.store.building)?this.captureContext:replaceCaptureScene(this.captureContext,this.store.building);stageCaptureReturn(capture);this.captureContext=capture;}location.hash='/capture';}catch(e){this.message('無法交回採集工作台：'+e.message);}}
   async openViewer(){
-    if(this.viewerBusy)return;this.viewerBusy=true;this.control('design-viewer')?.setDisabled(true);
-    try{const stamp=this.projectBundle.stamp(),pack=await this.projectBundle.capture();if(this.destroyed||stamp!==this.projectBundle.stamp())throw new Error('準備導覽期間專案已變更，請重新開啟。');stageTourHandoff(pack,{editorState:this.captureTourEditorState()});location.hash='/tour';}catch(e){if(!this.destroyed)this.message('無法開啟場景導覽：'+e.message);}finally{this.viewerBusy=false;if(!this.destroyed)this.control('design-viewer')?.setDisabled(false);}
+    if(this.viewerBusy||this.htmlExportBusy)return;this.viewerBusy=true;this.control('design-viewer')?.setDisabled(true);
+    try{const stamp=this.projectBundle.stamp(),pack=await this.projectBundle.capture();if(this.destroyed||stamp!==this.projectBundle.stamp())throw new Error('準備導覽期間專案已變更，請重新開啟。');stageTourHandoff(pack,{editorState:this.captureTourEditorState()});location.hash='/tour';}catch(e){if(!this.destroyed)this.message('無法開啟場景導覽：'+e.message);}finally{this.viewerBusy=false;if(!this.destroyed)syncDesignerHtmlExportControls(this);}
+  }
+  async exportHtml(){return exportDesignerStandaloneHtml(this);}
+  openSceneDocument(value=null){
+    if(this.destroyed)return false;const session=value?{document:value,editing:true,view:value.metadata?.savedView??null}:getSceneDocumentSession();
+    if(session)setSceneDocumentSession({...session,editing:true});location.hash='/scene';return true;
   }
   captureTourEditorState(){return structuredClone({past:this.store.past,future:this.store.future,saved:this.saved,frameSaved:this.frameEditor.saved,frameHistory:this.frameEditor.history,extrasDirty:this.projectBundle.dirty,previousBundle:this.projectBundle.previous,editPrefs:[...this.editPrefs],clipboard:this.clipboard,selection:this.selection,multiIds:this.multiIds,tool:this.tool,assetCategory:this.assetCategory,assetChoice:this.assetChoice,structurePanel:this.structurePanel||'props',workbenchPanel:this.workbenchPanel,workbenchOpen:this.workbenchOpen,compactControlsOpen:this.compactControlsOpen,allFloors:!!this.allFloors,captureViewId:this.captureViewId});}
   restoreTourEditorState(state){
@@ -332,6 +340,7 @@ export class DesignerPage{
   applyProp(useRatio){const fields={};for(const k of ['label','color','x','z','elevation','width','depth','height','rotation','pitch','roll'])fields[k]=this.control('prop-'+k).getValue();if(useRatio)fields.depth=fields.width/this.control('prop-ratio').getValue();this.execute({type:'prop.configure',id:this.selection,...fields});}
   sync(){
     if(!this.renderer)return;
+    syncDesignerHtmlExportControls(this);
     this.outputExpanded=!!this.workbenchOpen&&['render','materials'].includes(this.workbenchPanel);
     for(const id of ['batch-dx','batch-dz','batch-move','batch-align-mode','batch-align','batch-distribute-x','batch-distribute-z'])this.control(id).element.hidden=!this.batchExpanded;
     const building=this.store.building,level=building.levels.find(l=>l.id===building.activeLevelId);
@@ -463,12 +472,12 @@ export class DesignerPage{
   saveDraft(){try{const text=this.store.serialize();localStorage.setItem(STORAGE_KEY,text);this.saved=text;this.sync();this.message('已儲存建築草稿；素材、底圖、IFC 與圖紙請用「另存完整專案」一起保存。');}catch{this.message('此瀏覽器無法儲存草稿，請使用匯出 JSON。');}}
   loadDraft(){try{const text=localStorage.getItem(STORAGE_KEY);if(!text)throw new Error('尚未儲存草稿。');this.clearUnderlays();this.editPrefs.clear();this.multiIds=[];const next=parseProject(text);this.captureContext=null;this.store.replace(next);this.saved=this.store.serialize();this.selection=null;this.sync();this.views.forEach(v=>v.fit());this.message('已載入草稿；原設計仍可復原。');}catch(error){this.message(error.message);}}
   async importFiles(files){
-    const file=files?.[0];if(!file)return;const revision=this.store.revision;
-    try{if(file.size>LIMITS.fileBytes)throw new Error('設計檔最多 10 MB。');const text=await file.text();if(this.destroyed)return;if(this.store.revision!==revision)throw new Error('讀檔期間設計已變更，請重新開啟檔案。');const project=parseProject(text);this.clearUnderlays();this.editPrefs.clear();this.multiIds=[];this.captureContext=null;this.store.replace(project);this.saved=this.store.serialize();this.selection=null;this.sync();this.views.forEach(v=>v.fit());this.message('本機 JSON 已開啟，沒有上傳到伺服器。');}catch(error){if(!this.destroyed)this.message(`讀取失敗：${error.message}`);}
+    const file=files?.[0];if(!file)return;const revision=this.store.revision,token={};this.documentImport=token;
+    try{if(file.size>LIMITS.fileBytes)throw new Error('設計檔最多 10 MB。');const text=await file.text();if(this.destroyed||this.documentImport!==token)return;if(this.store.revision!==revision)throw new Error('讀檔期間設計已變更，請重新開啟檔案。');const value=JSON.parse(text);if(value?.format==='lumiere-scene'){this.openSceneDocument(value);return;}const project=parseProject(text);this.clearUnderlays();this.editPrefs.clear();this.multiIds=[];this.captureContext=null;this.store.replace(project);this.saved=this.store.serialize();this.selection=null;this.sync();this.views.forEach(v=>v.fit());this.message('本機 JSON 已開啟，沒有上傳到伺服器。');}catch(error){if(!this.destroyed&&this.documentImport===token)this.message(`讀取失敗：${error.message}`);}
   }
   exportFile(){
     const text=this.store.serialize(),blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='lumiere-design.json';document.body.appendChild(anchor);anchor.click();anchor.remove();
     const timer=setTimeout(()=>{URL.revokeObjectURL(url);this.urls.delete(url);},30000);this.urls.set(url,timer);this.message('已匯出設計 JSON，請查看下載項目。');
   }
-  destroy(){if(this.destroyed)return;this.destroyed=true;this.reference.destroy();this.projectBundle.destroy();this.ifcAbort?.abort();this.leaveModal?.destroy();this.underlays.forEach(u=>u.image.close());this.underlays.clear();this.unsubscribe?.();this.listeners.forEach(fn=>fn());this.urls.forEach((timer,url)=>{clearTimeout(timer);URL.revokeObjectURL(url);});this.urls.clear();this.pageRenderer?.destroy();}
+  destroy(){if(this.destroyed)return;this.destroyed=true;this.htmlExportAbort?.abort();this.reference.destroy();this.projectBundle.destroy();this.ifcAbort?.abort();this.leaveModal?.destroy();this.underlays.forEach(u=>u.image.close());this.underlays.clear();this.unsubscribe?.();this.listeners.forEach(fn=>fn());this.urls.forEach((timer,url)=>{clearTimeout(timer);URL.revokeObjectURL(url);});this.urls.clear();this.pageRenderer?.destroy();}
 }

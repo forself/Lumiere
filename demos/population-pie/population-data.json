@@ -1,0 +1,169 @@
+{
+  "title": "臺灣各縣市戶籍人口",
+  "period": "2026-10",
+  "unit": "人",
+  "source": {
+    "name": "內政部戶政司｜縣市人口性比例及人口密度（115年10月）",
+    "url": "https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510",
+    "landingUrl": "https://www.ris.gov.tw/info-popudata/app/awFastDownload/toMain_panel",
+    "retrievedAt": "2026-11-10T13:15:02.373143Z",
+    "statisticalBasis": "2026年10月底戶籍人口",
+    "sha256": "84f6ee9f75d6ab630db08d7cbaedaa123249a17a533f591d2f25c48ee8e8b2ad",
+    "contentType": "application/vnd.oasis.opendocument.spreadsheet",
+    "sheet": "02-縣市別",
+    "populationColumn": "G（人口數／總計，office:value）",
+    "idConvention": "本專案明確對照的本機英文字串 slug；不是官方縣市代碼"
+  },
+  "nationalTotal": 23204000,
+  "data": [
+    {
+      "id": "new-taipei",
+      "name": "新北市",
+      "value": 4033118,
+      "sourceRow": 6
+    },
+    {
+      "id": "taipei",
+      "name": "臺北市",
+      "value": 2418066,
+      "sourceRow": 7
+    },
+    {
+      "id": "taoyuan",
+      "name": "桃園市",
+      "value": 2358720,
+      "sourceRow": 8
+    },
+    {
+      "id": "taichung",
+      "name": "臺中市",
+      "value": 2866088,
+      "sourceRow": 9
+    },
+    {
+      "id": "tainan",
+      "name": "臺南市",
+      "value": 1844309,
+      "sourceRow": 10
+    },
+    {
+      "id": "kaohsiung",
+      "name": "高雄市",
+      "value": 2703895,
+      "sourceRow": 11
+    },
+    {
+      "id": "yilan",
+      "name": "宜蘭縣",
+      "value": 447613,
+      "sourceRow": 13
+    },
+    {
+      "id": "hsinchu-county",
+      "name": "新竹縣",
+      "value": 598017,
+      "sourceRow": 14
+    },
+    {
+      "id": "miaoli",
+      "name": "苗栗縣",
+      "value": 528706,
+      "sourceRow": 15
+    },
+    {
+      "id": "changhua",
+      "name": "彰化縣",
+      "value": 1199552,
+      "sourceRow": 16
+    },
+    {
+      "id": "nantou",
+      "name": "南投縣",
+      "value": 465596,
+      "sourceRow": 17
+    },
+    {
+      "id": "yunlin",
+      "name": "雲林縣",
+      "value": 645308,
+      "sourceRow": 18
+    },
+    {
+      "id": "chiayi-county",
+      "name": "嘉義縣",
+      "value": 468402,
+      "sourceRow": 19
+    },
+    {
+      "id": "pingtung",
+      "name": "屏東縣",
+      "value": 776465,
+      "sourceRow": 20
+    },
+    {
+      "id": "taitung",
+      "name": "臺東縣",
+      "value": 207321,
+      "sourceRow": 21
+    },
+    {
+      "id": "hualien",
+      "name": "花蓮縣",
+      "value": 310443,
+      "sourceRow": 22
+    },
+    {
+      "id": "penghu",
+      "name": "澎湖縣",
+      "value": 106701,
+      "sourceRow": 23
+    },
+    {
+      "id": "keelung",
+      "name": "基隆市",
+      "value": 357271,
+      "sourceRow": 24
+    },
+    {
+      "id": "hsinchu-city",
+      "name": "新竹市",
+      "value": 456038,
+      "sourceRow": 25
+    },
+    {
+      "id": "chiayi-city",
+      "name": "嘉義市",
+      "value": 261477,
+      "sourceRow": 26
+    },
+    {
+      "id": "kinmen",
+      "name": "金門縣",
+      "value": 137255,
+      "sourceRow": 28
+    },
+    {
+      "id": "lienchiang",
+      "name": "連江縣",
+      "value": 13639,
+      "sourceRow": 29
+    }
+  ],
+  "validation": {
+    "countyCount": 22,
+    "uniqueCountyNames": true,
+    "positiveIntegers": true,
+    "malePlusFemaleEqualsEachCounty": true,
+    "countySum": 23204000,
+    "matchesOfficialNationalTotal": true,
+    "excludedAggregateRows": [
+      "臺灣省",
+      "福建省"
+    ],
+    "excludedNonCountyRows": [
+      "東沙群島",
+      "南沙群島"
+    ],
+    "noImputation": true
+  }
+}

@@ -59,6 +59,7 @@ __pycache__/
 /definitions/residence.page.json
 /capabilities/scene-viewport.json
 /src/frontend/tour/standalone-runtime.json
+/src/frontend/runtime/scene-document-runtime.json
 /scripts/analyse-street-20261108.mjs
 /scripts/analyse-street-supplement.mjs
 /scripts/street-distance-exploration.mjs
@@ -111,6 +112,10 @@ __pycache__/
 !/docs/tour.md
 !/docs/material-library.md
 !/docs/standalone-web-export.md
+!/docs/shared-scene-runtime.md
+!/docs/phone-vr.md
+!/docs/vr-hands.md
+!/docs/phone-camera-hands.md
 /scripts/fetch-taiwan-population.py
 /scripts/finalize-street-photo-vr.mjs
 /scripts/fit-interior-window-skeleton.py

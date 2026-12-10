@@ -1,0 +1,255 @@
+{
+  "format": "lumiere-material-sample-index",
+  "version": 1,
+  "samples": [
+    {
+      "id": "object-1",
+      "materialId": "plaster",
+      "name": "暖白灰泥",
+      "category": "wall",
+      "x": -6.5,
+      "z": 0
+    },
+    {
+      "id": "object-2",
+      "materialId": "oak",
+      "name": "淺橡木",
+      "category": "wood",
+      "x": -3.9000000000000004,
+      "z": 0
+    },
+    {
+      "id": "object-3",
+      "materialId": "stone",
+      "name": "米灰石材",
+      "category": "floor",
+      "x": -1.3,
+      "z": 0
+    },
+    {
+      "id": "object-4",
+      "materialId": "paint-white-matte",
+      "name": "霧面白色乳膠漆",
+      "category": "wall",
+      "x": 1.3,
+      "z": 0
+    },
+    {
+      "id": "object-5",
+      "materialId": "paint-cream-matte",
+      "name": "霧面米色乳膠漆",
+      "category": "wall",
+      "x": 3.9000000000000004,
+      "z": 0
+    },
+    {
+      "id": "object-6",
+      "materialId": "paint-gray-satin",
+      "name": "淺灰絲光漆",
+      "category": "wall",
+      "x": 6.5,
+      "z": 0
+    },
+    {
+      "id": "object-7",
+      "materialId": "stucco-rough",
+      "name": "粗紋礦物灰泥",
+      "category": "wall",
+      "x": -6.5,
+      "z": 2.6
+    },
+    {
+      "id": "object-8",
+      "materialId": "concrete-raw",
+      "name": "清水混凝土",
+      "category": "wall",
+      "x": -3.9000000000000004,
+      "z": 2.6
+    },
+    {
+      "id": "object-9",
+      "materialId": "concrete-polished",
+      "name": "磨光水泥",
+      "category": "wall",
+      "x": -1.3,
+      "z": 2.6
+    },
+    {
+      "id": "object-10",
+      "materialId": "brick-red",
+      "name": "紅磚與灰色填縫",
+      "category": "wall",
+      "x": 1.3,
+      "z": 2.6
+    },
+    {
+      "id": "object-11",
+      "materialId": "ceramic-white-gloss",
+      "name": "亮面白色磁磚",
+      "category": "wall",
+      "x": 3.9000000000000004,
+      "z": 2.6
+    },
+    {
+      "id": "object-12",
+      "materialId": "fabric-linen-beige",
+      "name": "米色亞麻布",
+      "category": "fabric",
+      "x": 6.5,
+      "z": 2.6
+    },
+    {
+      "id": "object-13",
+      "materialId": "fabric-cotton-blue",
+      "name": "藍灰棉織布",
+      "category": "fabric",
+      "x": -6.5,
+      "z": 5.2
+    },
+    {
+      "id": "object-14",
+      "materialId": "fabric-velvet-green",
+      "name": "墨綠絨布",
+      "category": "fabric",
+      "x": -3.9000000000000004,
+      "z": 5.2
+    },
+    {
+      "id": "object-15",
+      "materialId": "leather-brown",
+      "name": "棕色皮革",
+      "category": "fabric",
+      "x": -1.3,
+      "z": 5.2
+    },
+    {
+      "id": "object-16",
+      "materialId": "leather-black",
+      "name": "黑色霧面皮革",
+      "category": "fabric",
+      "x": 1.3,
+      "z": 5.2
+    },
+    {
+      "id": "object-17",
+      "materialId": "metal-stainless-polished",
+      "name": "鏡面不鏽鋼",
+      "category": "metal",
+      "x": 3.9000000000000004,
+      "z": 5.2
+    },
+    {
+      "id": "object-18",
+      "materialId": "metal-stainless-brushed",
+      "name": "拉絲不鏽鋼",
+      "category": "metal",
+      "x": 6.5,
+      "z": 5.2
+    },
+    {
+      "id": "object-19",
+      "materialId": "metal-steel-matte",
+      "name": "霧面鋼材",
+      "category": "metal",
+      "x": -6.5,
+      "z": 7.800000000000001
+    },
+    {
+      "id": "object-20",
+      "materialId": "metal-aluminum-brushed",
+      "name": "霧面拉絲鋁",
+      "category": "metal",
+      "x": -3.9000000000000004,
+      "z": 7.800000000000001
+    },
+    {
+      "id": "object-21",
+      "materialId": "metal-brass-polished",
+      "name": "亮面黃銅",
+      "category": "metal",
+      "x": -1.3,
+      "z": 7.800000000000001
+    },
+    {
+      "id": "object-22",
+      "materialId": "metal-brass-matte",
+      "name": "霧面黃銅",
+      "category": "metal",
+      "x": 1.3,
+      "z": 7.800000000000001
+    },
+    {
+      "id": "object-23",
+      "materialId": "glass-clear-gloss",
+      "name": "透明亮面玻璃",
+      "category": "glass",
+      "x": 3.9000000000000004,
+      "z": 7.800000000000001
+    },
+    {
+      "id": "object-26",
+      "materialId": "glass-frosted-matte",
+      "name": "霧面磨砂玻璃",
+      "category": "glass",
+      "x": 6.5,
+      "z": 7.800000000000001
+    },
+    {
+      "id": "object-29",
+      "materialId": "glass-smoked-gray",
+      "name": "灰色半透明玻璃",
+      "category": "glass",
+      "x": -6.5,
+      "z": 10.4
+    },
+    {
+      "id": "object-32",
+      "materialId": "glass-translucent-milky",
+      "name": "乳白半透明玻璃",
+      "category": "glass",
+      "x": -3.9000000000000004,
+      "z": 10.4
+    },
+    {
+      "id": "object-35",
+      "materialId": "plastic-clear-gloss",
+      "name": "透明亮面壓克力",
+      "category": "plastic",
+      "x": -1.3,
+      "z": 10.4
+    },
+    {
+      "id": "object-38",
+      "materialId": "plastic-frosted",
+      "name": "霧面磨砂壓克力",
+      "category": "plastic",
+      "x": 1.3,
+      "z": 10.4
+    },
+    {
+      "id": "object-41",
+      "materialId": "plastic-translucent-white",
+      "name": "乳白半透明塑膠",
+      "category": "plastic",
+      "x": 3.9000000000000004,
+      "z": 10.4
+    },
+    {
+      "id": "object-44",
+      "materialId": "plastic-white-gloss",
+      "name": "白色亮面塑膠",
+      "category": "plastic",
+      "x": 6.5,
+      "z": 10.4
+    },
+    {
+      "id": "object-47",
+      "materialId": "plastic-black-matte",
+      "name": "黑色霧面塑膠",
+      "category": "plastic",
+      "x": -6.5,
+      "z": 13
+    }
+  ],
+  "note": "玻璃與塑膠後方的紅藍色塊用於觀察透射；樣本不改變來源專案。"
+}

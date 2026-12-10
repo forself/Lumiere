@@ -41,7 +41,7 @@ const actual=JSON.parse(await readFile('src/frontend/tour/standalone-runtime.jso
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 equal(digest(actual),digest(fresh),'Generated runtime must match the current trusted source tree; rebuild with scripts/build-standalone-runtime.mjs.');
 equal(actual.entry,MODULE_PREFIX+RUNTIME_ENTRY,'Dedicated offline entry, not the router or original home, boots the scene.');
-ok(Buffer.byteLength(JSON.stringify(actual))<=RUNTIME_BYTES,'Runtime stays within the fixed 32 MB cap.');
+ok(Buffer.byteLength(JSON.stringify(actual))<=RUNTIME_BYTES,'Runtime stays within the fixed 64 MB cap; source modules retain the 32 MB cap.');
 ok(actual.modules.length>100&&actual.modules.length<=1000,'Complete B4A/Three dependency closure is embedded.');
 const ids=new Set(actual.modules.map(m=>m.id));equal(ids.size,actual.modules.length,'Every canonical module has exactly one alias.');
 for(const module of actual.modules){

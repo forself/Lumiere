@@ -26,6 +26,6 @@
     "tests/designer-sheet-canvas.mjs"
   ],
   "implementationHashes": {
-    "src/frontend/designer/SheetViewport.js": "9060941d89812a09cd4d493a03d2d77f022cebaf9bbdc40afb7785593d4438a3"
+    "src/frontend/designer/SheetViewport.js": "d8981352e62080accce9e1a8e75c25f561b944fe14b3549cd9d4315673645fb9"
   }
 }

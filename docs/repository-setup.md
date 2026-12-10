@@ -1,6 +1,6 @@
 # 從 Git 倉庫還原本機開發環境
 
-這份說明以公開倉庫內容建立開發環境，不依賴先前的移轉執行檔。使用者圖片、輸出場景、模型權重與本機憑證另行管理。
+這份說明以公開倉庫內容建立開發環境，不依賴先前的移轉執行檔。使用者圖片、輸出場景、SAM 等私用模型權重與本機憑證另行管理。公開隨附的釘版 Hand Landmarker 手勢模型是明確例外，範圍見下文。
 
 ## 固定來源
 
@@ -10,6 +10,7 @@
 | B4A commit | `aa78b47caf0488a646e7bd15eabf0fd2f235606c` |
 | B4A tree | `8bb89f57e6fef6d0dd76c57cea20cf0406ac127e`，見 `b4a.lock.json` |
 | npm 套件 | `package-lock.json`；使用 `npm ci` |
+| 手機手勢模型 | Hand Landmarker `float16/1`；模型、模型卡、完整第三方授權及 SHA-256 見[手勢素材目錄](../src/frontend/assets/phone-hands/README.md) |
 
 本次工作機可執行 Node.js `22.13.0`、npm `11.4.2`。這是可重現環境紀錄，不代表倉庫會自動安裝 Node.js 或 npm。建置使用 Node 的 VM Modules，npm 腳本已帶入 `--experimental-vm-modules`。
 
@@ -61,9 +62,12 @@ POSIX shell 可使用 `LUMIERE_PORT=8138 npm run dev`。僅監聽本機回環位
 - `lib/`：由已釘版的 B4A 同步。
 - `node_modules/`：由 `npm ci` 安裝。
 - `src/frontend/tour/standalone-runtime.json`：執行 `npm run build:standalone` 建立；前端、B4A 定義或相關 CSS 修改後也須重建。
+- `src/frontend/runtime/scene-document-runtime.json`：由同一個 `npm run build:standalone` 建立，供完整場景與單檔匯出使用。
 - `output/`／`dist/` 等產物：按所需匯出或生成腳本建立，不是 clone 後應已存在的輸入。
 
-視覺模型是額外的本機試驗環境，不屬於網站啟動前提。不要將模型權重、虛擬環境或存取憑證放進 Git。特定圖面／街景重建腳本若要求本機附件，須由使用者自行提供；倉庫不承諾包含這些原始素材。
+手機手勢的 `src/frontend/assets/phone-hands/hand_landmarker.task`、`model-card.pdf`、`LICENSE` 與 `NOTICE` 隨公開倉庫提供。模型固定為官方 Hand Landmarker `float16/1`，不在啟動時改抓浮動版本。`npm ci` 還原釘版 `@mediapipe/tasks-vision` 的 JavaScript、WebAssembly 與套件授權；不必將 `node_modules/` 放進 Git。單一網頁的執行包由建置流程嵌入所需模型、程式及第三方聲明。
+
+這個例外僅涵蓋上述公開手勢素材。SAM 等額外視覺模型試驗環境、其私用權重、虛擬環境、存取憑證與使用者照片仍不納入 Git。特定圖面／街景重建腳本若要求本機附件，須由使用者自行提供；倉庫不承諾包含這些原始素材。手勢目錄中的第三方授權不會替整個 Lumiere 專案新增軟體授權。
 
 ## 驗證界線
 

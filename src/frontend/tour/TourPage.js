@@ -12,7 +12,8 @@ import {manualLabel} from '../designer/balloon-labels.js';
 import {labelMetrics,metricText} from '../designer/label-metrics.js';
 import {TourHeadset} from './TourHeadset.js';
 import {TourViewport} from './TourViewport.js';
-import {TourInputSession} from './tour-input.js';
+import {TourInputSession,BUNDLE_BYTES} from './tour-input.js';
+import {setSceneDocumentSession,getSceneDocumentSession} from '../runtime/scene-document-session.js';
 import {consumeTourHandoff,stageTourEditedReturn} from './tour-handoff.js';
 import {TourTouchControls,TOUR_TOUCH_ACTIONS} from './TourTouchControls.js';
 import {TourOrientation} from './TourOrientation.js';
@@ -29,22 +30,26 @@ export class TourPage{
   const classes=new Map(Object.entries({BasicButton,Heading,Text,Dropdown,UploadButton,TextInput,TourViewport}));
   const factory={has:n=>classes.has(n),preload:async names=>{for(const n of names)if(!classes.has(n))throw new Error('導覽元件未登錄。');},create:(n,o)=>{
    const Component=classes.get(n);if(!Component)throw new Error('導覽元件未登錄。');
-   return new Component(n==='TourViewport'?{...o,onPick:hit=>this.pick(hit,o.mode),onPlace:point=>this.placeObject(point),onWalkTarget:p=>this.teleport(p),onWalkPosition:p=>this.observe(p),onLabelGroup:items=>this.chooseLabelGroup(items),onMessage:m=>this.message(m)}:o);
+   return new Component(n==='TourViewport'?{...o,onPick:hit=>this.pick(hit,o.mode),onXRPick:hit=>this.activateXR(hit),onSoundChange:()=>this.syncSound(),onPhoneVRChange:status=>{this.syncControls();if(status.message)this.message(status.message);},onPlace:point=>this.placeObject(point),onWalkTarget:p=>this.teleport(p),onWalkPosition:p=>this.observe(p),onLabelGroup:items=>this.chooseLabelGroup(items),onMessage:m=>this.message(m)}:o);
   }};
   const commands=new Map([
-   ['source.choose',()=>this.c('tour-load').fileInput?.click()],['source.load',(_,files)=>this.loadFile(files?.[0])],['source.cancel',()=>this.cancelLoad()],['go.design',()=>this.leave()],['go.apply',()=>this.applyAndLeave()],
+   ['source.choose',()=>this.c('tour-load').fileInput?.click()],['source.load',(_,files)=>this.loadFile(files?.[0])],['source.cancel',()=>this.cancelLoad()],['go.design',()=>this.leave()],['go.apply',()=>this.applyAndLeave()],['go.scene',()=>this.openSceneDocument()],
    ['menu.toggle',()=>{this.menuOpen=!this.menuOpen;this.objectPanelOpen=false;this.syncControls();}],['object.panel',()=>{this.objectPanelOpen=!this.objectPanelOpen;this.menuOpen=false;this.syncControls();}],
    ['object.choose',(_,id)=>this.chooseObject(id)],['asset.choose',(_,id)=>{if(Object.hasOwn(ASSETS,id))this.assetId=id;}],['object.add',()=>this.beginPlacement()],['object.place.cancel',()=>this.cancelPlacement()],['object.apply',()=>this.applyObject()],['object.rotate',()=>this.editSelected('rotate')],['object.delete',()=>this.editSelected('remove')],['object.power',()=>this.editSelected('togglePower')],
    ['material.category',(_,value)=>this.chooseMaterialCategory(value)],['material.choose',(_,value)=>{if(Object.hasOwn(MATERIALS,value)){this.materialChoice=value;this.syncMaterialControls();}}],['material.apply',()=>this.applyMaterial()],
    ['edit.undo',()=>this.history(-1)],['edit.redo',()=>this.history(1)],['device.channel',(_,value)=>{this.deviceChannel=Number(value);this.syncObjectControls(true);}],['device.apply',()=>this.applyDevice()],['source.export.json',()=>this.exportJson()],['source.export.bundle',()=>this.exportBundle()],['source.export.html',()=>this.exportHtml()],
-   ['vr.enter',()=>{if(this.building&&!this.loading&&!this.exporting)return this.scene.headset?.enter();}],['vr.exit',()=>this.scene.headset?.exit()],['gyro.toggle',()=>this.toggleGyro()],
+   ['vr.enter',()=>{if(this.building&&!this.loading&&!this.exporting)return this.scene.headset?.enter();}],['vr.exit',()=>this.scene.headset?.exit()],
+   ['phone.enter',()=>this.enterPhoneVR()],['phone.exit',()=>this.scene?.exitPhoneVR()],
+   ['sound.toggle',()=>this.toggleSound()],['sound.volume',(_,value)=>this.chooseSoundVolume(value)],
+   ['weather.choose',(_,value)=>this.chooseEnvironment('weather',value)],['time.choose',(_,value)=>this.chooseEnvironment('timeOfDay',value)],
+   ['gyro.toggle',()=>this.toggleGyro()],
    ['walk.start',()=>this.startWalk()],['walk.stop',()=>this.orbit()],['view.preset',(_,value)=>this.chooseView(value)],['plan.toggle',()=>{this.showPlan=!this.showPlan;this.syncControls();if(this.showPlan){this.plan?.resize();this.plan?.fit();}}],
    ['roof.toggle',()=>{this.roof=!this.roof;this.syncViews();}],['labels.toggle',()=>{this.showLabels=this.showLabels===false;this.syncViews();}],['detail.choose',(_,value)=>{if(!['full','auto'].includes(value))return;this.detail=value;this.syncViews();}],
    ['floor.choose',(_,id)=>this.chooseFloor(id)],['opening.choose',(_,id)=>this.chooseOpening(id)],['opening.toggle',()=>this.toggleOpening()],
    ['label.choose',(_,index)=>{const item=this.labelCandidates[Number(index)];if(item)this.select(item.levelId,item.id,'object');}],
    ['lift.up',()=>this.ride(1)],['lift.down',()=>this.ride(-1)]
   ]);
-  this.pageRenderer=new DynamicPageRenderer({mode:'tool',definition,factory,commandRegistry:commands});await this.pageRenderer.init();if(this.destroyed){this.pageRenderer.destroy();return;}
+  this.pageRenderer=new DynamicPageRenderer({mode:'tool',definition,factory,commandRegistry:commands,state:{tourSoundLabel:'開啟音效'}});await this.pageRenderer.init();if(this.destroyed){this.pageRenderer.destroy();return;}
   this.pageRenderer.mount(container);this.renderer=this.pageRenderer.getRenderer();this.scene=this.c('tour-scene');this.plan=this.c('tour-plan');this.scene.allFloors=true;this.c('tour-status').element.setAttribute('role','status');this.renderer.getHost('tour-controls').setAttribute('aria-label','導覽控制');this.renderer.getHost('tour-workspace').setAttribute('aria-label','場景與平面定位');
   this.scene.headset = new TourHeadset(this.scene, message => {
     if (this.destroyed) return;
@@ -65,7 +70,7 @@ export class TourPage{
   for(const key of [...TOUR_TRANSFORM_FIELDS,'device-value']){const component=this.c(key==='device-value'?'tour-device-value':'tour-object-'+key);component?.input?.setAttribute('aria-label',component.options.label||key);}
   this.c('tour-objects')?.input?.setAttribute('aria-label','搜尋既有物件');this.c('tour-asset')?.input?.setAttribute('aria-label','搜尋新增素材');
   this.c('tour-material-choice')?.input?.setAttribute('aria-label','搜尋物件材質');
-  const escape=e=>{if(e.key==='Escape'&&this.scene.headset?.state!=='idle'){this.scene.headset?.exit();return;}if(e.key==='Escape'&&this.placement){this.cancelPlacement();return;}if(e.key==='Escape'&&this.scene.walk.active){this.scene.walk.stop();this.observe(null);this.message('已離開自由走動，可拖曳環繞檢視。');}};window.addEventListener('keydown',escape);this.listeners.push(()=>window.removeEventListener('keydown',escape));
+  const escape=e=>{if(e.key==='Escape'&&(this.scene.phoneVR?.active||this.scene.phoneEntering)){this.scene.exitPhoneVR();return;}if(e.key==='Escape'&&this.scene.headset?.state!=='idle'){this.scene.headset?.exit();return;}if(e.key==='Escape'&&this.placement){this.cancelPlacement();return;}if(e.key==='Escape'&&this.scene.walk.active){this.scene.walk.stop();this.observe(null);this.message('已離開自由走動，可拖曳環繞檢視。');}};window.addEventListener('keydown',escape);this.listeners.push(()=>window.removeEventListener('keydown',escape));
   const unload=e=>{if(this.editor?.dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',unload);this.listeners.push(()=>window.removeEventListener('beforeunload',unload));
   window.__lumiereTour={page:this,getState:()=>({loaded:!!this.building,fileName:this.fileName||null,walking:this.scene?.walk.active||false,levelId:this.building?.activeLevelId||null,loading:this.loading,dirty:!!this.editor?.dirty,gyro:this.gyro?.state||'off',headset:this.scene?.headset?.state||'idle',objects:this.building?.levels.reduce((n,l)=>n+l.design.objects.length,0)||0,selection:this.selection,placement:this.placement})};
   const handoff=consumeTourHandoff();if(handoff)await this.loadValue(handoff,'目前設計',{fromEditor:true});
@@ -79,11 +84,23 @@ export class TourPage{
   this.c('tour-help')?.setText(hints.help);this.c('tour-empty-note')?.setText(hints.emptyNote);this.c('tour-plan-hint')?.setText(hints.planCaption);
   for(const view of [this.scene,this.plan])view?.setInputMode?.(!!this.touchMode);this.syncControls();
  }
- async loadFile(file){if(!file)return;if(this.editor?.dirty&&!await this.confirmDiscard('開啟另一份場景？','目前調整尚未匯出或套用，開啟另一份檔案會取代這些調整。'))return;return this.load(()=>this.session.loadFile(file));}
- async loadValue(value,name,options={}){return this.load(()=>this.session.loadValue(value,name),options);}
+ async loadFile(file){
+  if(!file||this.destroyed)return;if(this.editor?.dirty&&!await this.confirmDiscard('開啟另一份場景？','目前調整尚未匯出或套用，開啟另一份檔案會取代這些調整。'))return;
+  return this.load(async()=>{const sequence=this.loadSequence;this.session.cancel();if(!Number.isFinite(file.size)||file.size<1||file.size>BUNDLE_BYTES)throw new Error('完整專案包最多 128 MB，場景 JSON 最多 10 MB。');const text=await file.text();if(this.destroyed||sequence!==this.loadSequence)throw Object.assign(new Error('已取消載入場景。'),{name:'AbortError'});return this.loadSceneValue(text,file.name);});
+ }
+ async loadValue(value,name,options={}){return this.load(()=>{this.session.cancel();return this.loadSceneValue(value,name);},options);}
+ loadSceneValue(value,name){
+  let parsed=value;if(typeof value==='string'){try{parsed=JSON.parse(value);}catch{return this.session.loadValue(value,name);}}
+  if(parsed?.format==='lumiere-scene'){this.openSceneDocument(parsed);return {sceneDocument:true};}return this.session.loadValue(value,name);
+ }
+ openSceneDocument(value=null){
+  if(this.destroyed)return false;if(this.options?.standalone)throw new Error('請在 Lumiere 的「完整場景 JSON」頁開啟此檔案。');
+  const session=value?{document:value,editing:false,view:value.metadata?.savedView??null}:getSceneDocumentSession();if(session)setSceneDocumentSession({...session,editing:false});location.hash='/scene';return true;
+ }
  async load(action,{fromEditor=false}={}){
+  if(this.scene?.phoneVR?.active||this.scene?.phoneEntering){this.message('請先退出手機 VR，再載入其他場景。');return;}
   const sequence=++this.loadSequence;this.pendingSourceFromEditor=fromEditor;this.loading=true;this.error=false;this.message('正在本機驗證並建立場景，可取消載入。');this.syncControls();
-  try{await action();if(this.destroyed||sequence!==this.loadSequence)return;this.message(this.scene.walk.active?'場景已載入，可直接走動；右上可開啟物件功能。':'場景已載入，目前可環繞檢視；此模型沒有可用的行走起點。');}
+  try{const result=await action();if(this.destroyed||sequence!==this.loadSequence)return;if(result?.sceneDocument){this.message('已開啟完整場景，編輯與巡覽共用同一份 JSON。');return;}this.message(this.scene.walk.active?'場景已載入，可直接走動；右上可開啟物件功能。':'場景已載入，目前可環繞檢視；此模型沒有可用的行走起點。');}
   catch(e){if(this.destroyed||sequence!==this.loadSequence)return;this.error=e.name!=='AbortError';this.message(e.name==='AbortError'?'已取消載入，保留目前場景。':'場景未載入：'+e.message);}
   finally{if(!this.destroyed&&sequence===this.loadSequence){this.loading=false;this.syncControls();}}
  }
@@ -102,11 +119,16 @@ export class TourPage{
   this.syncControls();
  }
  syncControls(){
-  if(!this.renderer||this.destroyed)return;const ready=!!this.building,busy=!!(this.loading||this.exporting),active=!!this.scene?.walk.active,level=ready?this.building.levels.find(l=>l.id===this.building.activeLevelId):null,opening=this.selectedOpening();
+  if(!this.renderer||this.destroyed)return;const phone=this.scene?.getPhoneVRStatus?.()||{active:false,pending:false},phoneBusy=!!(phone.active||phone.pending),ready=!!this.building,busy=!!(this.loading||this.exporting||phoneBusy),active=!!this.scene?.walk.active,level=ready?this.building.levels.find(l=>l.id===this.building.activeLevelId):null,opening=this.selectedOpening();
   this.renderer.getHost('tour').setAttribute('data-load-state',busy?'loading':this.error?'error':ready?'ready':'empty');
   this.renderer.getHost('tour-functions').hidden=ready&&!this.menuOpen;this.renderer.getHost('tour-object-editor').hidden=!ready||!this.objectPanelOpen;
   for(const [id,expanded]of [['tour-menu-toggle',this.menuOpen||!ready],['tour-object-panel-toggle',this.objectPanelOpen]]){this.c(id)?.element.setAttribute('aria-expanded',String(expanded));}
   this.c('tour-object-panel-toggle')?.setDisabled(!ready||busy);this.c('tour-editor')?.setDisabled(!!busy);
+  this.c('tour-export-quick')?.setDisabled(!ready||busy||!!this.options?.standalone);
+  this.syncSound();
+  this.syncEnvironment();
+  this.renderer.getHost('tour-export-quick').hidden=!!this.options?.standalone;
+  const sceneLink=this.renderer.getHost('tour-scene-json');if(sceneLink)sceneLink.hidden=!!this.options?.standalone;
   const headset = this.scene?.headset;
   const inVR = headset?.state === 'active' || headset?.state === 'ending';
   const changingVR = headset?.state === 'starting' || headset?.state === 'ending';
@@ -114,9 +136,13 @@ export class TourPage{
   this.renderer.getHost('tour-vr-exit').hidden = !inVR;
   this.c('tour-vr-enter').setDisabled(!ready || busy || changingVR || headset?.available === null);
   this.c('tour-vr-exit').setDisabled(changingVR);
-  this.c('tour-vr-enter').element.title = headset?.available ? this.hints.vrTitle : this.hints.vrUnavailableTitle;
-  for (const id of ['tour-functions','tour-object-editor','tour-workspace','tour-editor','tour-menu-toggle','tour-object-panel-toggle']) {
-    this.renderer.getHost(id).inert = !!headset && headset.state !== 'idle';
+  this.c('tour-vr-enter').element.title = headset?.available ? (this.touchMode?this.hints.vrTitle:'左搖桿走動、右搖桿轉向、扳機操作；握壓側鍵回到起點。') : this.hints.vrUnavailableTitle;
+  this.renderer.getHost('tour-phone-enter').hidden=!ready||phone.active;
+  this.renderer.getHost('tour-phone-exit').hidden=!phoneBusy;
+  this.c('tour-phone-enter')?.setDisabled(!ready||this.loading||this.exporting||phone.pending||!!headset&&headset.state!=='idle');
+  this.c('tour-phone-exit')?.setDisabled(false);
+  for (const id of ['tour-functions','tour-object-editor','tour-workspace','tour-editor','tour-export-quick','tour-menu-toggle','tour-object-panel-toggle','tour-sound-toggle']) {
+    const host=this.renderer.getHost(id);if(host)host.inert = !!headset && headset.state !== 'idle'||phoneBusy&&id!=='tour-workspace';
   }
   this.renderer.getHost('tour-load').hidden=true;
   if(this.options?.standalone){for(const id of ['tour-editor','tour-file-control','tour-cancel','tour-apply-exit','tour-export-html']){const host=this.renderer.getHost(id);if(host)host.hidden=true;}this.c('tour-save-note')?.setText('獨立網頁可直接巡覽與調整；修改後請匯出 JSON 或完整專案保存。');}
@@ -128,19 +154,54 @@ export class TourPage{
   if(gyroButton){this.renderer.getHost('tour-touch-gyro').hidden=!this.touchMode||!gyro?.supported||gyro.state==='unavailable';gyroButton.setDisabled(!ready||!active||busy);gyroButton.element.setAttribute('aria-pressed',String(sensing));gyroButton.element.classList.toggle('is-selected',sensing);}
   this.c('tour-touch-help')?.setText(gyro?.state==='tracking'?GYRO_HINTS.help:this.hints.touchHelp);
   // 觸控裝置開始走動時預設以陀螺儀轉頭；瀏覽器若要求由點按取得授權（iOS），留給按鈕啟動。
-  if(ready&&active&&!busy&&this.touchMode&&gyro?.supported&&gyro.state==='off'&&this.gyroWanted!==false&&!gyro.needsGesture)gyro.enable();
-  this.renderer.getHost('tour-empty').hidden=ready;this.renderer.getHost('tour-workspace').hidden=!ready;this.renderer.getHost('tour-object-controls').hidden=!ready;this.renderer.getHost('tour-plan-pane').hidden=!this.showPlan;this.renderer.getHost('tour-workspace').classList.toggle('has-plan',this.showPlan);
+  if(ready&&active&&!busy&&(!headset||headset.state==='idle')&&this.touchMode&&gyro?.supported&&gyro.state==='off'&&this.gyroWanted!==false&&!gyro.needsGesture)gyro.enable();
+  this.renderer.getHost('tour-empty').hidden=ready;this.renderer.getHost('tour-workspace').hidden=!ready;this.renderer.getHost('tour-object-controls').hidden=!ready;this.renderer.getHost('tour-plan-pane').hidden=!this.showPlan||phoneBusy;this.renderer.getHost('tour-workspace').classList.toggle('has-plan',this.showPlan&&!phoneBusy);
   this.c('tour-empty-title').setText(busy?'正在建立場景':this.error?'這份場景尚未載入':'先載入一個場景');
   this.c('tour-empty-copy').setText(busy?'正在驗證本機檔案與內嵌素材。':this.error?'請確認檔案是設計器匯出的場景 JSON 或完整專案，再重新選取。':'選擇設計器匯出的場景 JSON，或含素材與底圖的 .lumiere 完整專案。');
   for(const id of ['tour-walk','tour-orbit','tour-plan-toggle','tour-roof-toggle'])this.c(id).setDisabled(!ready||busy);
   this.c('tour-cancel').setDisabled(!this.loading);this.c('tour-load-button')?.setDisabled(!!this.exporting);for(const id of ['tour-lift-up','tour-lift-down'])this.c(id).setDisabled(!ready||busy||!active||!this.building.elevators.length);
   this.c('tour-floor').setDisabled(!ready||busy);this.c('tour-detail').setDisabled(!ready||busy);this.c('tour-opening-toggle').setDisabled(!opening||busy);this.c('tour-opening').setDisabled(!ready||busy||!level?.design.openings.length);
   this.c('tour-walk').element.setAttribute('aria-pressed',String(active));this.c('tour-orbit').element.setAttribute('aria-pressed',String(ready&&!active));this.c('tour-walk').element.classList.toggle('is-selected',active);this.c('tour-orbit').element.classList.toggle('is-selected',ready&&!active);this.c('tour-plan-toggle').element.setAttribute('aria-pressed',String(this.showPlan));this.c('tour-roof-toggle').element.setAttribute('aria-pressed',String(this.roof));
-  this.c('tour-mode').setText(active?'自由走動':'環繞檢視');this.c('tour-detail').setValue(this.detail);
+  this.c('tour-mode').setText(phone.active?'手機 VR':active?'自由走動':'環繞檢視');this.c('tour-detail').setValue(this.detail);
   this.c('tour-floor').setItems(ready?this.building.levels.map(l=>({value:l.id,label:l.name})):[]);this.c('tour-floor').setValue(level?.id||null);
   this.c('tour-opening').setItems((level?.design.openings||[]).map(o=>({value:o.id,label:openingStyle(o).name+' '+o.id+'（'+(o.open?'已開啟':'已關閉')+'）'})));this.c('tour-opening').setValue(opening&&this.selection.levelId===level?.id?opening.id:null);
   this.renderer.getHost('tour-label-control').hidden=this.labelCandidates.length<2;this.c('tour-label-choice').setItems(this.labelCandidates.map((o,i)=>({value:String(i),label:o.label+'（'+o.type+'）'})));
   if(ready){const count=this.building.levels.reduce((n,l)=>n+l.design.objects.length,0);this.c('tour-summary').setText(this.fileName+'；'+this.building.levels.length+' 層，'+count+' 個家具設備。'+(this.editor?.dirty?' 有未匯出／未套用的調整。':''));}else this.c('tour-summary').setText('尚未載入場景。');this.describeSelection();this.syncObjectControls();
+ }
+ async enterPhoneVR(){
+  if(this.destroyed||!this.building||this.loading||this.exporting)return false;this.touch?.reset();this.placement=null;this.scene.placement=null;this.menuOpen=false;this.objectPanelOpen=false;
+  try{return await this.scene.enterPhoneVR();}finally{this.syncControls();}
+ }
+ syncSound(){
+  if(this.destroyed||!this.renderer)return;
+  const audio=this.scene?.audio,state=audio?.getState(),enabled=!!state?.enabled,busy=!!(this.soundBusy||this.loading||this.exporting),supported=!!state?.supported;
+  this.renderer.setState('tourSoundLabel',this.soundBusy?'音效啟動中…':enabled?(!state.active&&!state.paused?'恢復音效':'靜音音效'):'開啟音效');
+  this.c('tour-sound-toggle')?.setDisabled(!this.building||!supported||busy);this.c('tour-sound-toggle')?.element.setAttribute('aria-pressed',String(enabled));
+  this.c('tour-sound-volume')?.setDisabled(!this.building||!supported||busy);this.c('tour-sound-volume')?.setValue(String(state?.volume??.45));
+  this.c('tour-sound-status')?.setText(this.soundNotice||state?.message||'點選「開啟音效」後播放空間音效。');
+ }
+ async toggleSound(){
+  const audio=this.scene?.audio,state=audio?.getState();if(this.destroyed||!this.building||this.soundBusy||this.loading||this.exporting||!state?.supported)return false;
+  const enabled=state.enabled&&!state.active&&!state.paused?true:!state.enabled;this.soundBusy=true;this.soundNotice='';this.syncSound();
+  try{const result=await audio.setEnabled(enabled);if(!this.destroyed&&result===false)this.soundNotice='音效未能切換，請重試。';return result;}catch{if(!this.destroyed)this.soundNotice='音效暫時無法啟動，請重試。';return false;}finally{if(!this.destroyed){this.soundBusy=false;this.syncSound();}}
+ }
+ chooseSoundVolume(value){const volume=Number(value);if(this.destroyed||!this.building||this.loading||this.exporting||this.soundBusy||![.2,.45,.75].includes(volume))return false;const result=this.scene?.audio?.setVolume(volume);this.soundNotice='';this.syncSound();return result;}
+ syncEnvironment(){
+  if(this.destroyed||!this.renderer)return;
+  const state=this.scene?.getState?.()||{},busy=!this.building||this.loading||this.exporting;
+  this.c('tour-weather')?.setDisabled(!!busy);this.c('tour-time')?.setDisabled(!!busy);
+  this.c('tour-weather')?.setValue(state.weather||'clear');this.c('tour-time')?.setValue(state.timeOfDay||'noon');
+ }
+ chooseEnvironment(key,value){
+  const allowed=key==='weather'?['clear','cloudy','overcast','rain']:key==='timeOfDay'?['dawn','noon','dusk','fullmoon','newmoon','stars']:[];
+  if(this.destroyed||!this.building||this.loading||this.exporting||!allowed.includes(value))return false;
+  const result=key==='weather'?this.scene?.setWeather?.(value):this.scene?.setTimeOfDay?.(value);this.syncEnvironment();return result===true;
+ }
+ activateXR(hit){
+  if(!hit||!this.editor||this.loading||this.exporting)return false;
+  const level=this.building.levels.find(l=>l.id===hit.levelId)||this.levelAt(hit.point?.y??0);if(!level)return false;
+  const opening=level.design.openings.find(o=>o.id===hit.id),object=level.design.objects.find(o=>o.id===hit.id);
+  try{if(opening)this.editor.toggleOpening(level.id,opening.id);else if(object?.deviceState)this.editor.togglePower(level.id,object.id);else{this.pick(hit,'scene');return false;}this.refreshEdited();return true;}catch(e){this.message(e.message);return false;}
  }
  levelAt(y){let level=this.building?.levels[0];for(const candidate of this.building?.levels||[])if(floorElevation(this.building,candidate.id)<=y+.05)level=candidate;return level;}
  observe(position){
@@ -154,10 +215,10 @@ export class TourPage{
   if(observer){this.c('tour-position')?.setText('X '+observer.x.toFixed(2)+' m，Z '+observer.z.toFixed(2)+' m');this.c('tour-facing')?.setText(heading===null?'面向：朝上／下觀察':'面向 '+(((heading*180/Math.PI)%360+360)%360).toFixed(0)+'°（圖上方為 0°）');}
   if(active!==this.walking){this.walking=active;this.syncControls();}else if(this.selection?.kind==='object')this.describeSelection();
  }
- startWalk(){if(!this.building)return;try{this.scene.walk.start();this.observe(this.scene.walk.body);this.message(this.hints.walk);}catch(e){this.message(e.message+' 可繼續使用環繞檢視。');}}
+ startWalk(){if(!this.building)return;try{this.scene.audio?.resetTravel();this.scene.walk.start();this.observe(this.scene.walk.body);this.message(this.hints.walk);}catch(e){this.message(e.message+' 可繼續使用環繞檢視。');}}
  orbit(){if(!this.building)return;this.scene.walk.stop();this.observe(null);this.scene.fit();this.message(this.hints.orbit);}
  chooseView(value){if(!this.building||this.loading||this.exporting||!['overview','front','side','top'].includes(value))return;this.scene.walk.stop();if(value==='overview')this.scene.fit();else this.scene.preset(value);this.observe(null);this.message(({overview:'環繞總覽',front:'正面視角',side:'側面視角',top:'俯視視角'})[value]+this.hints.viewSuffix);}
- teleport(point){if(!this.building)return;try{const position=this.scene.walk.teleportTo(point.x,point.z,this.building.activeLevelId);this.observe(position);this.message('已移至所指地坪；紅點同步目前位置。');}catch(e){this.message(e.message);}}
+ teleport(point){if(!this.building)return;try{this.scene.audio?.resetTravel();const position=this.scene.walk.teleportTo(point.x,point.z,this.building.activeLevelId);this.observe(position);this.message('已移至所指地坪；紅點同步目前位置。');}catch(e){this.message(e.message);}}
  // 頭顯中的視線瞬移：沿用平面圖雙擊的可站立判斷，並同步平面圖位置與所在樓層。
  headsetTeleport(target){if(!this.building||this.loading||this.exporting)return null;const position=this.scene.walk.teleportTo(target.x,target.z,target.levelId);this.observe(position);return position;}
  headsetToggleOpening(levelId,id){if(!this.editor||this.loading||this.exporting)return false;this.editor.toggleOpening(levelId,id);this.refreshEdited();return true;}
@@ -234,7 +295,7 @@ export class TourPage{
  async currentBundle(){const editor=this.editor,prepared=this.prepared,stamp=editor.store.serialize(),pack=await captureTourBundle(prepared,editor.building);if(this.destroyed||editor!==this.editor||prepared!==this.prepared||stamp!==editor.store.serialize())throw new Error('準備期間場景已變更，請重新操作。');return pack;}
  exportJson(){if(!this.editor||this.loading)return;downloadBlob(new Blob([this.editor.store.serialize()],{type:'application/json'}),'lumiere-tour-building.json');this.message('已匯出調整後的建物 JSON；素材與底圖請另存完整專案。');}
  async exportBundle(){if(!this.editor||this.loading||this.exporting)return;this.exporting=true;this.syncControls();try{const pack=await this.currentBundle();downloadBlob(new Blob([JSON.stringify(pack)],{type:'application/json'}),'lumiere-tour-project.lumiere');this.message('已匯出含物件調整、素材與底圖的完整專案。');}catch(e){if(!this.destroyed)this.message(e.message);}finally{this.exporting=false;if(!this.destroyed)this.syncControls();}}
- standaloneView(){const scene=this.scene;return {mode:scene.walk.active?'walk':'orbit',levelId:this.building.activeLevelId,position:scene.camera.position.toArray(),target:scene.controls.target.toArray(),yaw:scene.walk.yaw,pitch:scene.walk.pitch,roof:this.roof,showPlan:this.showPlan,showLabels:this.showLabels!==false,detail:this.detail};}
+ standaloneView(){const scene=this.scene;if(scene.phoneVR?.active||scene.phoneEntering||scene.phoneEnterPromise)throw new Error('請先退出手機 VR，再匯出保存視角。');const state=scene.getState?.()||{};return {mode:scene.walk.active?'walk':'orbit',levelId:this.building.activeLevelId,position:scene.camera.position.toArray(),target:scene.controls.target.toArray(),yaw:scene.walk.yaw,pitch:scene.walk.pitch,roof:this.roof,showPlan:this.showPlan,showLabels:this.showLabels!==false,detail:this.detail,soundVolume:scene.audio?.getState().volume??.45,weather:state.weather||'clear',timeOfDay:state.timeOfDay||'noon'};}
  async exportHtml(){
   if(!this.editor||this.loading||this.exporting||this.options?.standalone)return;
   const editor=this.editor,abort=new AbortController();this.exportAbort=abort;this.exporting=true;this.syncControls();this.message('正在將場景、素材與導覽程式封裝為獨立 HTML。');

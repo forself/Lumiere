@@ -1,0 +1,184 @@
+{
+  "format": "lumiere-building",
+  "version": 10,
+  "stairs": [],
+  "elevators": [],
+  "shafts": [],
+  "activeLevelId": "floor-1",
+  "levels": [
+    {
+      "id": "floor-1",
+      "name": "車輛元件展示｜前方 −Z｜尺寸可調",
+      "height": 3.2,
+      "design": {
+        "format": "lumiere-design",
+        "version": 8,
+        "units": "m",
+        "level": {
+          "id": "level-1",
+          "name": "一樓",
+          "elevation": 0
+        },
+        "vertices": [],
+        "walls": [],
+        "rooms": [],
+        "openings": [],
+        "objects": [
+          {
+            "id": "object-12",
+            "assetId": "vehicle-dump-truck",
+            "x": -7,
+            "z": -10,
+            "rotation": 0,
+            "width": 2.5,
+            "depth": 8.5,
+            "height": 3.3,
+            "materialId": "stone",
+            "prop": {
+              "color": "#b98b42",
+              "pitch": 0,
+              "roll": 0,
+              "label": ""
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-13",
+            "assetId": "vehicle-semi-trailer",
+            "x": 0,
+            "z": -10,
+            "rotation": 0,
+            "width": 2.5,
+            "depth": 16.5,
+            "height": 4,
+            "materialId": "stone",
+            "prop": {
+              "color": "#527e98",
+              "pitch": 0,
+              "roll": 0,
+              "label": ""
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-14",
+            "assetId": "vehicle-heavy-truck",
+            "x": 7,
+            "z": -10,
+            "rotation": 0,
+            "width": 2.5,
+            "depth": 10.5,
+            "height": 3.7,
+            "materialId": "stone",
+            "prop": {
+              "color": "#b8b8b0",
+              "pitch": 0,
+              "roll": 0,
+              "label": ""
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-15",
+            "assetId": "vehicle-motorhome",
+            "x": -7,
+            "z": 10,
+            "rotation": 0,
+            "width": 2.35,
+            "depth": 7.2,
+            "height": 3.15,
+            "materialId": "stone",
+            "prop": {
+              "color": "#d6cead",
+              "pitch": 0,
+              "roll": 0,
+              "label": ""
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-16",
+            "assetId": "vehicle-city-bus",
+            "x": 0,
+            "z": 10,
+            "rotation": 0,
+            "width": 2.5,
+            "depth": 12,
+            "height": 3.2,
+            "materialId": "stone",
+            "prop": {
+              "color": "#4b9981",
+              "pitch": 0,
+              "roll": 0,
+              "label": ""
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          },
+          {
+            "id": "object-17",
+            "assetId": "vehicle-coach",
+            "x": 7,
+            "z": 10,
+            "rotation": 0,
+            "width": 2.5,
+            "depth": 12,
+            "height": 3.65,
+            "materialId": "stone",
+            "prop": {
+              "color": "#9b647c",
+              "pitch": 0,
+              "roll": 0,
+              "label": ""
+            },
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null
+          }
+        ]
+      },
+      "zones": [],
+      "templateId": null,
+      "elements": [],
+      "groups": [],
+      "editor": {
+        "locked": [],
+        "hidden": []
+      },
+      "constraints": []
+    }
+  ]
+}

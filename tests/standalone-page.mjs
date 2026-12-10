@@ -31,6 +31,16 @@ try{
  assert.throws(()=>restoreStandaloneView(page,{...saved,position:[NaN,1,1]}),/座標/);
  assert.throws(()=>restoreStandaloneView(page,{...saved,levelId:'missing'}),/視點/);
  const current=camera.position.clone();restoreStandaloneView(page,null);assert.deepEqual(camera.position,current);
+ const volumes=[];scene.audio={setVolume:value=>volumes.push(value),getState:()=>({volume:volumes.at(-1),enabled:false})};
+ restoreStandaloneView(page,{...orbit,soundVolume:.2});assert.equal(volumes.at(-1),.2,'Saved audio preference is restored without an enable call');assert.equal(page.standaloneView().soundVolume,.2);
+ restoreStandaloneView(page,orbit);assert.equal(volumes.at(-1),.45,'Older views retain the medium-volume default');
+ assert.throws(()=>restoreStandaloneView(page,{...orbit,soundVolume:NaN}),/音量/);assert.throws(()=>restoreStandaloneView(page,{...orbit,soundVolume:2}),/音量/);
+ const environment={weather:'clear',timeOfDay:'noon'};scene.setWeather=value=>environment.weather=value;scene.setTimeOfDay=value=>environment.timeOfDay=value;scene.getState=()=>({...environment});
+ restoreStandaloneView(page,{...orbit,weather:'rain',timeOfDay:'dusk'});assert.deepEqual(environment,{weather:'rain',timeOfDay:'dusk'});assert.equal(page.standaloneView().weather,'rain');assert.equal(page.standaloneView().timeOfDay,'dusk');
+ restoreStandaloneView(page,orbit);assert.deepEqual(environment,{weather:'clear',timeOfDay:'noon'},'Old standalone views restore predictable environment defaults');
+ assert.throws(()=>restoreStandaloneView(page,{...orbit,weather:'__proto__'}),/天氣/);assert.throws(()=>restoreStandaloneView(page,{...orbit,timeOfDay:'constructor'}),/時段/);assert.throws(()=>restoreStandaloneView(page,{...orbit,unexpected:true}),/格式/);
+ assert.equal(find(definition.root,'tour-weather').events.onChange,'weather.choose');assert.equal(find(definition.root,'tour-time').events.onChange,'time.choose');
+ page.renderer={};page.c=()=>null;assert.equal(page.chooseEnvironment('weather','rain'),false,'Environment command returns only actual API success');assert.equal(environment.weather,'rain');assert.equal(page.chooseEnvironment('weather','unknown'),false);assert.equal(environment.weather,'rain');
  page.leave();await page.applyAndLeave();assert.match(notices.at(-1),/獨立網頁沒有設計器入口/);
  assert.equal(JSON.stringify(building),before,'保存視角、獨立模式導覽與離開不修改建築模型');
  assert.equal(new TourPage().options.standalone,undefined,'原網站預設流程不變');

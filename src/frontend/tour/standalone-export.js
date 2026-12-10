@@ -1,9 +1,10 @@
 import {validateBundle,BUNDLE_BYTES} from '../designer/project-bundle.js';
 import {validateToolPageDefinition} from '../../../lib/page-generator/ToolPageDefinition.js';
+import {validateRuntimeAssets} from '../runtime/phone-hand-assets.js';
 
 // Only trusted, locally built runtime modules enter this serializer. Scene data
 // remains inert JSON; no scene property can select code or a module URL.
-export const STANDALONE_RUNTIME_BYTES=32*1024*1024;
+export const STANDALONE_RUNTIME_BYTES=64*1024*1024;
 export const STANDALONE_HTML_BYTES=160*1024*1024;
 export const STANDALONE_ENTRY='lumiere-offline/src/frontend/tour/standalone-entry.js';
 const encoder=new TextEncoder();
@@ -20,12 +21,13 @@ function base64(text){const data=encoder.encode(text);let binary='';for(let i=0;
 async function digest(text){if(!globalThis.crypto?.subtle)fail('此環境不支援安全雜湊，無法匯出獨立網頁。');const result=await crypto.subtle.digest('SHA-256',encoder.encode(text));return btoa(String.fromCharCode(...new Uint8Array(result)));}
 
 export function validateStandaloneRuntime(runtime){
- if(!exact(runtime,'format,version,entry,definition,modules,css,licenses,sourceHashes')||runtime.format!=='lumiere-standalone-runtime'||runtime.version!==1||runtime.entry!==STANDALONE_ENTRY)fail('獨立網頁執行套件格式或版本錯誤。');
+ if(!(exact(runtime,'format,version,entry,definition,modules,css,licenses,sourceHashes')||exact(runtime,'format,version,entry,definition,modules,css,licenses,sourceHashes,assets'))||runtime.format!=='lumiere-standalone-runtime'||runtime.version!==1||runtime.entry!==STANDALONE_ENTRY)fail('獨立網頁執行套件格式或版本錯誤。');
+ validateRuntimeAssets(runtime.assets);
  if(!Array.isArray(runtime.modules)||runtime.modules.length<1||runtime.modules.length>1000||typeof runtime.css!=='string'||runtime.css.length>4*1024*1024||!plain(runtime.sourceHashes))fail('獨立網頁執行套件超出大小或數量限制。');
  const ids=new Set();let size=bytes(runtime.css);
  for(const module of runtime.modules){
   if(!exact(module,'id,path,source,sha256')||!pathAllowed(module.path)||!module.path.endsWith('.js')||module.id!=='lumiere-offline/'+module.path||ids.has(module.id)||typeof module.source!=='string'||module.source.length>8*1024*1024||!/^([a-f0-9]{64})$/.test(module.sha256)||runtime.sourceHashes[module.path]!==module.sha256)fail('獨立網頁模組的來源、名稱或雜湊資料無效。');
-  ids.add(module.id);size+=bytes(module.source);if(size>STANDALONE_RUNTIME_BYTES)fail('獨立網頁執行套件最多 32 MB。');
+  ids.add(module.id);size+=bytes(module.source);if(size>32*1024*1024)fail('獨立網頁執行模組最多 32 MB。');
  }
  if(!ids.has(STANDALONE_ENTRY))fail('獨立網頁缺少啟動模組。');
  for(const [path,hash]of Object.entries(runtime.sourceHashes))if(!(pathAllowed(path)||path==='definitions/tour.page.json')||!/^([a-f0-9]{64})$/.test(hash))fail('獨立網頁來源索引無效。');
@@ -34,12 +36,18 @@ export function validateStandaloneRuntime(runtime){
  if(!Array.isArray(runtime.licenses)||!runtime.licenses.length||runtime.licenses.length>20||runtime.licenses.some(l=>!exact(l,'name,text')||typeof l.name!=='string'||l.name.length>200||typeof l.text!=='string'||l.text.length>1024*1024))fail('獨立網頁缺少有效的授權說明。');
  const definitionCheck=validateToolPageDefinition(runtime.definition);if(!definitionCheck.valid)fail('獨立網頁的 B4A 頁面定義無效。');
  const pending=[runtime.definition.root];while(pending.length){const node=pending.pop();if(node.type==='component'&&!components.includes(node.component))fail('獨立網頁含未登錄的 B4A 元件。');pending.push(...(node.children||[]),...(node.tabs||[]).map(t=>t.content));}
+ if(bytes(JSON.stringify(runtime))>STANDALONE_RUNTIME_BYTES)fail('獨立網頁執行套件最多 64 MB。');
  return runtime;
 }
 
 export function validateStandaloneView(view,building){
  if(view===null)return null;
- if(!exact(view,'mode,levelId,position,target,yaw,pitch,roof,showPlan,showLabels,detail')||!['walk','orbit'].includes(view.mode)||!building.levels.some(l=>l.id===view.levelId)||!['full','auto'].includes(view.detail))fail('獨立網頁的初始視點格式無效。');
+ const fields='mode,levelId,position,target,yaw,pitch,roof,showPlan,showLabels,detail';
+ const optional=['soundVolume','weather','timeOfDay'],required=fields.split(',');
+ if(!plain(view)||required.some(key=>!Object.hasOwn(view,key))||Object.keys(view).some(key=>!required.includes(key)&&!optional.includes(key))||!['walk','orbit'].includes(view.mode)||!building.levels.some(l=>l.id===view.levelId)||!['full','auto'].includes(view.detail))fail('獨立網頁的初始視點格式無效。');
+ if(Object.hasOwn(view,'soundVolume')&&(!Number.isFinite(view.soundVolume)||view.soundVolume<0||view.soundVolume>1))fail('獨立網頁的音量無效。');
+ if(Object.hasOwn(view,'weather')&&!['clear','cloudy','overcast','rain'].includes(view.weather))fail('獨立網頁的天氣無效。');
+ if(Object.hasOwn(view,'timeOfDay')&&!['dawn','noon','dusk','fullmoon','newmoon','stars'].includes(view.timeOfDay))fail('獨立網頁的時段無效。');
  for(const field of ['position','target'])if(!Array.isArray(view[field])||view[field].length!==3||!view[field].every(n=>Number.isFinite(n)&&Math.abs(n)<=20000))fail('獨立網頁的視點座標超出範圍。');
  if(!Number.isFinite(view.yaw)||Math.abs(view.yaw)>1e6||!Number.isFinite(view.pitch)||Math.abs(view.pitch)>Math.PI/2||!['roof','showPlan','showLabels'].every(k=>typeof view[k]==='boolean'))fail('獨立網頁的視點方向或顯示設定無效。');
  return view;
@@ -76,8 +84,8 @@ export async function createStandaloneHtml(project,{runtime,title='3D實境導�
  // Hash and embed that exact normalized text rather than the source-file bytes.
  const importmap=safeStandaloneJson({imports}),css=runtime.css.replace(/\r\n?/g,'\n')+statusCss;
  const [scriptHash,importHash,styleHash]=await Promise.all([digest(bootstrap),digest(importmap),digest(css)]);
- const csp=`default-src 'none'; script-src data: 'sha256-${scriptHash}' 'sha256-${importHash}'; style-src 'sha256-${styleHash}'; img-src data: blob:; media-src blob: data:; font-src data:; connect-src blob: data:; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
- const payload=safeStandaloneJson({project,title,view,licenses:runtime.licenses,definition:runtime.definition});
+ const csp=`default-src 'none'; script-src data: blob: 'wasm-unsafe-eval' 'sha256-${scriptHash}' 'sha256-${importHash}'; style-src 'sha256-${styleHash}'; img-src data: blob:; media-src blob: data:; font-src data:; connect-src blob: data:; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
+ const payload=safeStandaloneJson({project,title,view,licenses:runtime.licenses,definition:runtime.definition,...(runtime.assets?{assets:runtime.assets}:{})});
  const html=`<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="${htmlText(csp)}"><meta name="referrer" content="no-referrer"><title>${htmlText(title)}</title><link rel="icon" href="data:,"><style>${css}</style><script type="importmap">${importmap}</script></head><body><div id="app"></div><p id="lumiere-standalone-status" role="status">正在本機載入 3D 場景…</p><noscript>請在支援 JavaScript 與 WebGL 的瀏覽器開啟此檔案。</noscript><script id="lumiere-standalone-payload" type="application/json">${payload}</script><script type="module">${bootstrap}</script></body></html>\n`;
  if(bytes(html)>STANDALONE_HTML_BYTES)fail('獨立 HTML 最多 160 MB；請先縮小內嵌素材或拆分場景。');
  return html;

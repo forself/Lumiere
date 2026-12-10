@@ -84,6 +84,37 @@
               },
               {
                 "type": "component",
+                "id": "design-export-html",
+                "component": "BasicButton",
+                "options": {
+                  "type": "custom",
+                  "customLabel": "匯出單一網頁",
+                  "showIcon": false,
+                  "size": "small",
+                  "variant": "plain"
+                },
+                "events": {
+                  "onClick": "file.export.html"
+                }
+              },
+              {
+                "type": "component",
+                "id": "design-export-html-cancel",
+                "component": "BasicButton",
+                "options": {
+                  "type": "custom",
+                  "customLabel": "取消網頁匯出",
+                  "showIcon": false,
+                  "size": "small",
+                  "variant": "plain",
+                  "disabled": true
+                },
+                "events": {
+                  "onClick": "file.export.html-cancel"
+                }
+              },
+              {
+                "type": "component",
                 "id": "workbench-controls-toggle",
                 "component": "BasicButton",
                 "options": {
@@ -118,6 +149,13 @@
                 "events": {
                   "onClick": "go.capture"
                 }
+              },
+              {
+                "type": "component",
+                "id": "design-scene-json",
+                "component": "BasicButton",
+                "options": {"type":"custom","customLabel":"完整場景 JSON","showIcon":false,"size":"small","variant":"plain"},
+                "events": {"onClick":"go.scene"}
               },
               {
                 "type": "component",
@@ -206,7 +244,7 @@
                       "maxSize": 10485760,
                       "multiple": false,
                       "inputId": "design-import-file",
-                      "tooltip": "開啟本機設計 JSON；僅在本機讀取"
+                      "tooltip": "開啟本機設計或完整場景 JSON；僅在本機讀取"
                     },
                     "events": {
                       "onSelect": "file.import"

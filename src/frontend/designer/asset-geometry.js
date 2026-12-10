@@ -2,6 +2,7 @@ import {buildVehicle} from './vehicle-geometry.js';
 import {buildSchoolAsset} from './school-geometry.js';
 import {buildOutdoorAsset} from './outdoor.js';
 import {buildSceneAsset} from './scene-assets.js';
+import {buildDetailedInterior} from '../runtime/interior-assets.js';
 import {MATERIAL_PRESETS} from './material-library.js';
 import * as THREE from '../../../node_modules/three/build/three.module.js';
 import {RoundedBoxGeometry} from '../../../node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -29,6 +30,7 @@ export function buildAsset(root,o,spec,{box,add,mat,metal,glass,service,material
   if(buildSchoolAsset(root,o,spec,{box,add,materials}))return;
   if(buildOutdoorAsset(root,o,spec,{box,add,materials,project}))return;
   if(buildSceneAsset(root,o,spec,{box,add,mat,metal,glass,service}))return;
+  if(buildDetailedInterior(root,o,spec,{box,add,mat,metal,glass,service,materials,project}))return;
   const {width:w,depth:d,height:h}=o;
   const B=(a,b,c,x,y,z,m=mat)=>box(root,a,b,c,x,y,z,m,o.id,'object');
   const cylinder=(r,height,x,y,z,m=mat)=>add(root,new THREE.CylinderGeometry(r,r,height,16),m,[x,y,z],o.id,'object');

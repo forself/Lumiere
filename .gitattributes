@@ -4,3 +4,9 @@
 demos/east-mall-editable/street-workshop.html binary
 demos/east-mall-editable/station-underground.html binary
 demos/east-mall-editable/plaza-2-floor-study.html binary
+
+# Keep upstream model assets and third-party license notices byte-exact.
+src/frontend/assets/phone-hands/hand_landmarker.task -text
+src/frontend/assets/phone-hands/model-card.pdf -text
+src/frontend/assets/phone-hands/LICENSE -text
+src/frontend/assets/phone-hands/NOTICE -text

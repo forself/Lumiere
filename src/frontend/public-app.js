@@ -3,6 +3,7 @@ import {Router} from './core/Router.js';
 import {DesignerPage} from './designer/DesignerPage.js';
 import {CapturePage} from './capture/CapturePage.js';
 import {TourPage} from './tour/TourPage.js';
+import {SceneDocumentPage} from './runtime/SceneDocumentPage.js';
 
 // 公開版從通用設計工坊開始，不載入任何客戶住宅圖面或既有個案。
 class LumiereRouter extends Router {
@@ -36,6 +37,7 @@ const router=new LumiereRouter({
         {path:'/design',exact:true,component:DesignerPage,meta:{title:'空間設計工坊 — Lumière'}},
         {path:'/capture',exact:true,component:CapturePage,meta:{title:'受引導採集 — Lumière'}},
         {path:'/tour',exact:true,component:TourPage,meta:{title:'3D實境導覽 — Lumière'}},
+        {path:'/scene',exact:true,component:SceneDocumentPage,meta:{title:'完整場景編輯與導覽 — Lumière'}},
     ],
 });
 router.afterEach(()=>{window.__appReady=true;});

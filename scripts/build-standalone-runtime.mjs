@@ -3,9 +3,13 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import * as vm from 'node:vm';
+import {buildPhoneHandAssets} from './build-phone-hand-assets.mjs';
 
 export const RUNTIME_FORMAT='lumiere-standalone-runtime';
-export const RUNTIME_BYTES=32*1024*1024;
+// The inference WASM + model add about 32 MB of base64. Source modules retain
+// their original 32 MB ceiling; the complete trusted runtime is bounded at 64.
+export const RUNTIME_BYTES=64*1024*1024;
+const SOURCE_BYTES=32*1024*1024;
 export const RUNTIME_ENTRY='src/frontend/tour/standalone-entry.js';
 export const MODULE_PREFIX='lumiere-offline/';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -106,7 +110,7 @@ export async function buildStandaloneRuntime({root=ROOT,entry=RUNTIME_ENTRY,writ
  };
  if(!ROOTS.some(p=>entry.startsWith(p)))fail('入口超出核准範圍。');
  const modules=new Map();let sourceBytes=0;
- const visit=async relative=>{if(modules.has(relative))return;const source=await read(relative);sourceBytes+=Buffer.byteLength(source);if(sourceBytes>RUNTIME_BYTES)fail('獨立網頁執行模組超過 32 MB。');const refs=moduleReferences(source,relative);modules.set(relative,{id:MODULE_PREFIX+relative,path:relative,source:rewriteModule(source,refs,relative),sha256:sourceHashes[relative]});for(const ref of refs)await visit(resolveModule(ref.specifier,relative));};
+ const visit=async relative=>{if(modules.has(relative))return;const source=await read(relative);sourceBytes+=Buffer.byteLength(source);if(sourceBytes>SOURCE_BYTES)fail('獨立網頁執行模組超過 32 MB。');const refs=moduleReferences(source,relative);modules.set(relative,{id:MODULE_PREFIX+relative,path:relative,source:rewriteModule(source,refs,relative),sha256:sourceHashes[relative]});for(const ref of refs)await visit(resolveModule(ref.specifier,relative));};
  await visit(entry);
  const cssVisit=async(relative,stack=[])=>{if(stack.includes(relative))fail('CSS 匯入循環：'+relative);const source=await read(relative),masked=source.replace(/\/\*[\s\S]*?\*\//g,m=>' '.repeat(m.length));let output='',at=0;
   const imports=[...masked.matchAll(/@import\s+(?:url\(\s*)?(['"])([^'"]+)\1\s*\)?\s*;/gi)];
@@ -119,7 +123,11 @@ export async function buildStandaloneRuntime({root=ROOT,entry=RUNTIME_ENTRY,writ
  if(definition?.type!=='tool')fail('獨立導覽頁定義須為 B4A tool 定義。');
  const licenses=[{name:'Three.js — MIT',text:await read('node_modules/three/LICENSE')},{name:'Bricks4Agent — 本機來源註記',text:'此執行包保留使用者已指定的 Bricks4Agent 本機元件與頁面生成器。來源：lib/ui_components、lib/page-generator、lib/custom_components。本機來源樹未提供全域 LICENSE 檔或 package license 宣告；本註記不推定或新增其授權範圍。元件中的既有著作權與授權註記仍保留於原始碼。'}];
  const manifest={format:RUNTIME_FORMAT,version:1,entry:MODULE_PREFIX+entry,definition,modules:[...modules.values()].sort((a,b)=>a.path.localeCompare(b.path,'en')),css,licenses,sourceHashes:Object.fromEntries(Object.entries(sourceHashes).sort(([a],[b])=>a.localeCompare(b,'en')))};
- const json=JSON.stringify(manifest);if(Buffer.byteLength(json)>RUNTIME_BYTES)fail('獨立網頁執行包超過 32 MB。');if(write)await writeFile(path.join(absolute,output),json+'\n');return manifest;
+ if(modules.has('src/frontend/runtime/phone-hand-inference.js')){
+  manifest.assets={phoneHands:await buildPhoneHandAssets(absolute)};
+  manifest.licenses.push({name:'MediaPipe Tasks Vision 1.3.0 / Hand Landmarker — Apache-2.0',text:'MediaPipe source: https://github.com/google-ai-edge/mediapipe ; package: https://www.npmjs.com/package/@mediapipe/tasks-vision/v/1.3.0 . Model fixed version: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task . The complete upstream LICENSE, NOTICE and official Apache-2.0 model card are retained in assets.phoneHands (license, notice, modelCard). Images are processed locally; the inference worker blocks external network requests.\n\n'+Buffer.from(manifest.assets.phoneHands.files.find(file=>file.id==='license').base64,'base64').toString('utf8')});
+ }
+ const json=JSON.stringify(manifest);if(Buffer.byteLength(json)>RUNTIME_BYTES)fail('獨立網頁執行包超過 64 MB。');if(write)await writeFile(path.join(absolute,output),json+'\n');return manifest;
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

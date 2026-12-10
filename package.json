@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Lumière：以 B4A 與 Three.js 建立、編輯與巡覽 JSON 空間場景",
   "scripts": {
-    "dev": "node --experimental-vm-modules scripts/build-standalone-runtime.mjs && node scripts/serve.mjs",
-    "build:standalone": "node --experimental-vm-modules scripts/build-standalone-runtime.mjs",
-    "check:standalone": "node --experimental-vm-modules scripts/build-standalone-runtime.mjs --check && node --experimental-vm-modules tests/standalone-runtime.mjs && node tests/standalone-export.mjs && node tests/standalone-page.mjs && node tests/tour-headset.mjs",
+    "dev": "npm run build:standalone && node scripts/serve.mjs",
+    "build:standalone": "node --experimental-vm-modules scripts/build-standalone-runtime.mjs && node --experimental-vm-modules scripts/build-scene-document-runtime.mjs",
+    "check:standalone": "node --experimental-vm-modules scripts/build-standalone-runtime.mjs --check && node --experimental-vm-modules scripts/build-scene-document-runtime.mjs --check && node --experimental-vm-modules tests/standalone-runtime.mjs && node tests/standalone-export.mjs && node tests/standalone-page.mjs && node tests/designer-standalone-export.mjs && node tests/tour-headset.mjs && npm run check:scene-runtime && node --experimental-vm-modules tests/xr-hand-standalone.mjs && node --experimental-vm-modules tests/phone-vr-standalone.mjs && node --experimental-vm-modules tests/phone-camera-standalone.mjs && node --experimental-vm-modules tests/navigation-fix-standalone.mjs",
     "check": "node scripts/verify.mjs",
     "check:tour-phone": "node tests/tour-orientation.mjs && node tests/tour-gaze.mjs && node tests/tour-headset.mjs && node tests/tour-phone.mjs",
     "check:public-default": "node tests/public-default.mjs",
@@ -51,9 +51,16 @@
     "check:designer-bundle": "node tests/designer-imported-assets.mjs && node tests/designer-advanced.mjs && node tests/designer-bundle.mjs",
     "check:designer-sheet-canvas": "node tests/designer-sheet-canvas.mjs",
     "check:agent-workbench": "node tests/capture-agent-commands.mjs && node tests/capture-workbench.mjs && node tests/capture-semantic.mjs && node tests/capture-hosted-windows.mjs && node tests/capture-workspace.mjs && node tests/designer-reference-workspace.mjs && node tests/designer-reference-review.mjs",
-    "check:source-architecture": "node tests/designer-independent-architecture.mjs && node tests/designer-source-layout.mjs && node tests/designer-double-door-seam.mjs"
+    "check:source-architecture": "node tests/designer-independent-architecture.mjs && node tests/designer-source-layout.mjs && node tests/designer-double-door-seam.mjs",
+    "check:scene-runtime": "node tests/scene-render-core.mjs && node tests/scene-environment.mjs && node tests/scene-sound.mjs && node tests/scene-audio.mjs && node tests/interior-assets.mjs && node tests/tour-headset-controls.mjs && node tests/tour-preflight.mjs && node tests/scene-document-codec.mjs && node tests/scene-document-nested-edit.mjs && node tests/scene-document-add.mjs && node tests/scene-document-session.mjs && node tests/scene-lighting-profile.mjs && node tests/scene-document-viewport.mjs && node tests/scene-document-page.mjs && node tests/scene-document-dropdown-layout.mjs && node tests/scene-document-lifecycle.mjs && node tests/xr-hand-input.mjs && node tests/tour-hand-input.mjs && node tests/scene-hand-navigation.mjs && node tests/phone-vr.mjs && node tests/scene-phone-vr.mjs && node tests/tour-phone-vr.mjs && node tests/phone-camera-hands.mjs && node tests/phone-hand-preview.mjs && node tests/phone-hand-navigation.mjs && node tests/phone-camera-integration.mjs && node tests/camera-hands-assets.mjs && node tests/scene-collision.mjs && node tests/scene-collision-viewport.mjs && node tests/phone-sensor-heartbeat.mjs && node tests/phone-gaze-move.mjs && node scripts/verify-scene-runtime.mjs",
+    "check:vr-hands": "node tests/xr-hand-input.mjs && node tests/tour-hand-input.mjs && node tests/scene-hand-navigation.mjs && node --experimental-vm-modules tests/xr-hand-standalone.mjs",
+    "check:phone-vr": "node tests/phone-gaze-move.mjs && node tests/phone-vr.mjs && node tests/scene-phone-vr.mjs && node tests/tour-phone-vr.mjs && node --experimental-vm-modules tests/phone-vr-standalone.mjs",
+    "check:camera-hands": "node tests/phone-camera-hands.mjs && node tests/phone-hand-preview.mjs && node tests/phone-hand-navigation.mjs && node tests/phone-camera-integration.mjs && node tests/camera-hands-assets.mjs && node --experimental-vm-modules tests/phone-camera-standalone.mjs",
+    "check:navigation": "node tests/scene-collision.mjs && node tests/scene-collision-viewport.mjs && node tests/phone-sensor-heartbeat.mjs && node --experimental-vm-modules tests/navigation-fix-standalone.mjs",
+    "check:examples": "node tests/examples-portability.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.3.0",
     "three": "0.187.0",
     "three-gpu-pathtracer": "0.0.28",
     "three-mesh-bvh": "0.9.17",

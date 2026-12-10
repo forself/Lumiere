@@ -1,0 +1,923 @@
+{
+  "format": "lumiere-building",
+  "version": 10,
+  "stairs": [],
+  "elevators": [],
+  "shafts": [],
+  "activeLevelId": "floor-1",
+  "levels": [
+    {
+      "id": "floor-1",
+      "name": "Upper Longcross・公寓 1A",
+      "height": 2.85,
+      "design": {
+        "format": "lumiere-design",
+        "version": 9,
+        "units": "m",
+        "level": {
+          "id": "level-1",
+          "name": "一樓",
+          "elevation": 0
+        },
+        "vertices": [
+          {
+            "id": "vertex-1",
+            "x": 0.1437908496732026,
+            "z": 0.8104575163398693
+          },
+          {
+            "id": "vertex-2",
+            "x": 1.6862745098039216,
+            "z": 0.8104575163398693
+          },
+          {
+            "id": "vertex-3",
+            "x": 1.6862745098039216,
+            "z": 4.444444444444445
+          },
+          {
+            "id": "vertex-4",
+            "x": 0.0392156862745098,
+            "z": 4.444444444444445
+          },
+          {
+            "id": "vertex-5",
+            "x": 0.0392156862745098,
+            "z": 3.6862745098039214
+          },
+          {
+            "id": "vertex-6",
+            "x": 0.1437908496732026,
+            "z": 3.6862745098039214
+          },
+          {
+            "id": "vertex-7",
+            "x": -3.869281045751634,
+            "z": -2.8758169934640523
+          },
+          {
+            "id": "vertex-8",
+            "x": 0.1437908496732026,
+            "z": -2.8758169934640523
+          },
+          {
+            "id": "vertex-9",
+            "x": 0.1437908496732026,
+            "z": 1.934640522875817
+          },
+          {
+            "id": "vertex-10",
+            "x": -3.869281045751634,
+            "z": 1.934640522875817
+          },
+          {
+            "id": "vertex-11",
+            "x": -3.869281045751634,
+            "z": 0.9150326797385621
+          },
+          {
+            "id": "vertex-12",
+            "x": -4.2026143790849675,
+            "z": 0.9150326797385621
+          },
+          {
+            "id": "vertex-13",
+            "x": -4.2026143790849675,
+            "z": -2.2483660130718954
+          },
+          {
+            "id": "vertex-14",
+            "x": -3.869281045751634,
+            "z": -2.2483660130718954
+          },
+          {
+            "id": "vertex-15",
+            "x": -0.8235294117647058,
+            "z": 1.934640522875817
+          },
+          {
+            "id": "vertex-16",
+            "x": -0.8235294117647058,
+            "z": 3.6862745098039214
+          },
+          {
+            "id": "vertex-17",
+            "x": -3.869281045751634,
+            "z": 3.6862745098039214
+          },
+          {
+            "id": "vertex-18",
+            "x": 3.895424836601307,
+            "z": -2.8758169934640523
+          },
+          {
+            "id": "vertex-19",
+            "x": 3.895424836601307,
+            "z": -2.2483660130718954
+          },
+          {
+            "id": "vertex-20",
+            "x": 4.196078431372549,
+            "z": -2.2483660130718954
+          },
+          {
+            "id": "vertex-21",
+            "x": 4.196078431372549,
+            "z": 0.8104575163398693
+          },
+          {
+            "id": "vertex-22",
+            "x": 3.895424836601307,
+            "z": 0.8104575163398693
+          },
+          {
+            "id": "vertex-23",
+            "x": 3.895424836601307,
+            "z": 2.0784313725490198
+          },
+          {
+            "id": "vertex-24",
+            "x": 1.6862745098039216,
+            "z": 2.0784313725490198
+          },
+          {
+            "id": "vertex-25",
+            "x": 3.895424836601307,
+            "z": 4.444444444444445
+          },
+          {
+            "id": "vertex-26",
+            "x": -4,
+            "z": -4.5359477124183005
+          },
+          {
+            "id": "vertex-27",
+            "x": 0.0784313725490196,
+            "z": -4.5359477124183005
+          },
+          {
+            "id": "vertex-28",
+            "x": 0.0784313725490196,
+            "z": -2.8758169934640523
+          },
+          {
+            "id": "vertex-29",
+            "x": -4,
+            "z": -2.8758169934640523
+          },
+          {
+            "id": "vertex-30",
+            "x": 4.196078431372549,
+            "z": 0.9150326797385621
+          },
+          {
+            "id": "vertex-31",
+            "x": 3.895424836601307,
+            "z": 0.9150326797385621
+          }
+        ],
+        "walls": [
+          {
+            "id": "wall-1",
+            "startId": "vertex-7",
+            "endId": "vertex-8",
+            "height": 2.7,
+            "thickness": 0.4,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-2",
+            "startId": "vertex-8",
+            "endId": "vertex-18",
+            "height": 2.7,
+            "thickness": 0.4,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-3",
+            "startId": "vertex-7",
+            "endId": "vertex-14",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-4",
+            "startId": "vertex-13",
+            "endId": "vertex-14",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-5",
+            "startId": "vertex-13",
+            "endId": "vertex-12",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-6",
+            "startId": "vertex-12",
+            "endId": "vertex-11",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-7",
+            "startId": "vertex-11",
+            "endId": "vertex-17",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-8",
+            "startId": "vertex-17",
+            "endId": "vertex-5",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-9",
+            "startId": "vertex-5",
+            "endId": "vertex-4",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-10",
+            "startId": "vertex-18",
+            "endId": "vertex-19",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-11",
+            "startId": "vertex-19",
+            "endId": "vertex-20",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-12",
+            "startId": "vertex-20",
+            "endId": "vertex-30",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-13",
+            "startId": "vertex-31",
+            "endId": "vertex-30",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-14",
+            "startId": "vertex-31",
+            "endId": "vertex-25",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-15",
+            "startId": "vertex-4",
+            "endId": "vertex-25",
+            "height": 2.7,
+            "thickness": 0.32679738562091504,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-16",
+            "startId": "vertex-8",
+            "endId": "vertex-1",
+            "height": 2.7,
+            "thickness": 0.11764705882352941,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-17",
+            "startId": "vertex-1",
+            "endId": "vertex-21",
+            "height": 2.7,
+            "thickness": 0.11764705882352941,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-18",
+            "startId": "vertex-1",
+            "endId": "vertex-6",
+            "height": 2.7,
+            "thickness": 0.11764705882352941,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-19",
+            "startId": "vertex-15",
+            "endId": "vertex-9",
+            "height": 2.7,
+            "thickness": 0.1568627450980392,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-20",
+            "startId": "vertex-15",
+            "endId": "vertex-16",
+            "height": 2.7,
+            "thickness": 0.39215686274509803,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-21",
+            "startId": "vertex-2",
+            "endId": "vertex-3",
+            "height": 2.7,
+            "thickness": 0.11764705882352941,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-22",
+            "startId": "vertex-24",
+            "endId": "vertex-23",
+            "height": 2.7,
+            "thickness": 0.11764705882352941,
+            "materialId": "plaster",
+            "type": "wall",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-23",
+            "startId": "vertex-26",
+            "endId": "vertex-27",
+            "height": 1.1,
+            "thickness": 0.05228758169934641,
+            "materialId": "plaster",
+            "type": "rail",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-24",
+            "startId": "vertex-26",
+            "endId": "vertex-29",
+            "height": 1.1,
+            "thickness": 0.05228758169934641,
+            "materialId": "plaster",
+            "type": "rail",
+            "railStyle": "vertical",
+            "independent": true
+          },
+          {
+            "id": "wall-25",
+            "startId": "vertex-27",
+            "endId": "vertex-28",
+            "height": 1.1,
+            "thickness": 0.05228758169934641,
+            "materialId": "plaster",
+            "type": "rail",
+            "railStyle": "vertical",
+            "independent": true
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room-1",
+            "name": "玄關與走廊",
+            "vertexIds": [
+              "vertex-1",
+              "vertex-2",
+              "vertex-3",
+              "vertex-4",
+              "vertex-5",
+              "vertex-6"
+            ],
+            "wallIds": [],
+            "materialId": "oak",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-2",
+            "name": "客廳／餐廳",
+            "vertexIds": [
+              "vertex-7",
+              "vertex-8",
+              "vertex-9",
+              "vertex-10",
+              "vertex-11",
+              "vertex-12",
+              "vertex-13",
+              "vertex-14"
+            ],
+            "wallIds": [],
+            "materialId": "oak",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-3",
+            "name": "開放式廚房",
+            "vertexIds": [
+              "vertex-10",
+              "vertex-15",
+              "vertex-16",
+              "vertex-17"
+            ],
+            "wallIds": [],
+            "materialId": "stone",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-4",
+            "name": "臥室",
+            "vertexIds": [
+              "vertex-8",
+              "vertex-18",
+              "vertex-19",
+              "vertex-20",
+              "vertex-21",
+              "vertex-1"
+            ],
+            "wallIds": [],
+            "materialId": "oak",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-5",
+            "name": "衣櫥 W",
+            "vertexIds": [
+              "vertex-2",
+              "vertex-22",
+              "vertex-23",
+              "vertex-24"
+            ],
+            "wallIds": [],
+            "materialId": "oak",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-6",
+            "name": "收納櫥 C",
+            "vertexIds": [
+              "vertex-15",
+              "vertex-9",
+              "vertex-6",
+              "vertex-16"
+            ],
+            "wallIds": [],
+            "materialId": "oak",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-7",
+            "name": "衛浴",
+            "vertexIds": [
+              "vertex-24",
+              "vertex-23",
+              "vertex-25",
+              "vertex-3"
+            ],
+            "wallIds": [],
+            "materialId": "stone",
+            "type": "room",
+            "boundaryMode": "area"
+          },
+          {
+            "id": "room-8",
+            "name": "陽台",
+            "vertexIds": [
+              "vertex-26",
+              "vertex-27",
+              "vertex-28",
+              "vertex-29"
+            ],
+            "wallIds": [],
+            "materialId": "stone",
+            "type": "balcony",
+            "boundaryMode": "area"
+          }
+        ],
+        "openings": [
+          {
+            "id": "opening-1",
+            "wallId": "wall-1",
+            "kind": "window",
+            "styleId": "window-fixed",
+            "at": 0.244299674267101,
+            "width": 0.9411764705882355,
+            "height": 2.04,
+            "sill": 0.06,
+            "side": 1,
+            "open": false
+          },
+          {
+            "id": "opening-2",
+            "wallId": "wall-1",
+            "kind": "door",
+            "styleId": "door-glass-double-in",
+            "at": 0.6026058631921825,
+            "width": 1.8300653594771243,
+            "height": 2.1,
+            "sill": 0,
+            "side": 1,
+            "open": true
+          },
+          {
+            "id": "opening-3",
+            "wallId": "wall-2",
+            "kind": "window",
+            "styleId": "window-sliding",
+            "at": 0.3850174216027875,
+            "width": 0.7973856209150327,
+            "height": 1.4,
+            "sill": 0.8,
+            "side": 1,
+            "open": false
+          },
+          {
+            "id": "opening-4",
+            "wallId": "wall-2",
+            "kind": "window",
+            "styleId": "window-sliding",
+            "at": 0.7369337979094076,
+            "width": 0.7973856209150325,
+            "height": 1.4,
+            "sill": 0.8,
+            "side": 1,
+            "open": false
+          },
+          {
+            "id": "opening-5",
+            "wallId": "wall-15",
+            "kind": "door",
+            "styleId": "door-right-in",
+            "at": 0.20677966101694917,
+            "width": 0.9150326797385622,
+            "height": 2.1,
+            "sill": 0,
+            "side": -1,
+            "open": false
+          },
+          {
+            "id": "opening-6",
+            "wallId": "wall-18",
+            "kind": "door",
+            "styleId": "door-right-in",
+            "at": 0.19318181818181823,
+            "width": 0.8496732026143792,
+            "height": 2.1,
+            "sill": 0,
+            "side": 1,
+            "open": true
+          },
+          {
+            "id": "opening-7",
+            "wallId": "wall-17",
+            "kind": "door",
+            "styleId": "door-right-in",
+            "at": 0.21774193548387097,
+            "width": 0.9019607843137256,
+            "height": 2.1,
+            "sill": 0,
+            "side": -1,
+            "open": true
+          },
+          {
+            "id": "opening-8",
+            "wallId": "wall-17",
+            "kind": "door",
+            "styleId": "door-sash",
+            "at": 0.6338709677419355,
+            "width": 1.4248366013071894,
+            "height": 2.1,
+            "sill": 0,
+            "side": 1,
+            "open": false
+          },
+          {
+            "id": "opening-9",
+            "wallId": "wall-18",
+            "kind": "door",
+            "styleId": "door-double-out",
+            "at": 0.6681818181818183,
+            "width": 1.2026143790849675,
+            "height": 2.1,
+            "sill": 0,
+            "side": 1,
+            "open": true
+          },
+          {
+            "id": "opening-10",
+            "wallId": "wall-21",
+            "kind": "door",
+            "styleId": "door-left-out",
+            "at": 0.5287769784172661,
+            "width": 0.8627450980392157,
+            "height": 2.1,
+            "sill": 0,
+            "side": -1,
+            "open": true
+          }
+        ],
+        "objects": [
+          {
+            "id": "object-1",
+            "assetId": "cabinet",
+            "x": -3.4052287581699345,
+            "z": 1.5163398692810457,
+            "rotation": 0,
+            "width": 0.6143790849673203,
+            "depth": 0.8627450980392157,
+            "height": 0.9,
+            "materialId": "oak",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "廚房左上工作檯"
+          },
+          {
+            "id": "object-2",
+            "assetId": "stove",
+            "x": -3.4052287581699345,
+            "z": 2.2745098039215685,
+            "rotation": 0,
+            "width": 0.6143790849673203,
+            "depth": 0.6535947712418301,
+            "height": 0.9,
+            "materialId": "stone",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "廚房爐具"
+          },
+          {
+            "id": "object-3",
+            "assetId": "cabinet",
+            "x": -3.4052287581699345,
+            "z": 2.7516339869281046,
+            "rotation": 0,
+            "width": 0.6143790849673203,
+            "depth": 0.3006535947712418,
+            "height": 0.9,
+            "materialId": "oak",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "廚房轉角工作檯"
+          },
+          {
+            "id": "object-4",
+            "assetId": "cabinet",
+            "x": -2.934640522875817,
+            "z": 3.215686274509804,
+            "rotation": 0,
+            "width": 1.5555555555555556,
+            "depth": 0.6274509803921569,
+            "height": 0.9,
+            "materialId": "oak",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "水槽左工作檯"
+          },
+          {
+            "id": "object-5",
+            "assetId": "counter",
+            "x": -1.803921568627451,
+            "z": 3.215686274509804,
+            "rotation": 0,
+            "width": 0.7058823529411765,
+            "depth": 0.6274509803921569,
+            "height": 0.9,
+            "materialId": "stone",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "廚房水槽"
+          },
+          {
+            "id": "object-6",
+            "assetId": "cabinet",
+            "x": -1.1372549019607843,
+            "z": 3.215686274509804,
+            "rotation": 0,
+            "width": 0.6274509803921569,
+            "depth": 0.6274509803921569,
+            "height": 0.9,
+            "materialId": "oak",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "水槽右工作檯"
+          },
+          {
+            "id": "object-7",
+            "assetId": "bath",
+            "x": 2.6143790849673203,
+            "z": 3.954248366013072,
+            "rotation": 0,
+            "width": 1.6209150326797386,
+            "depth": 0.6666666666666666,
+            "height": 0.58,
+            "materialId": "plaster",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "衛浴浴缸"
+          },
+          {
+            "id": "object-8",
+            "assetId": "basin",
+            "x": 3.457516339869281,
+            "z": 3.1437908496732025,
+            "rotation": 0,
+            "width": 0.5098039215686274,
+            "depth": 0.5620915032679739,
+            "height": 0.85,
+            "materialId": "plaster",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "衛浴面盆"
+          },
+          {
+            "id": "object-9",
+            "assetId": "toilet",
+            "x": 3.366013071895425,
+            "z": 2.5555555555555554,
+            "rotation": 90,
+            "width": 0.5098039215686274,
+            "depth": 0.6928104575163399,
+            "height": 0.76,
+            "materialId": "plaster",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "衛浴馬桶"
+          },
+          {
+            "id": "object-10",
+            "assetId": "cabinet",
+            "x": 2.758169934640523,
+            "z": 1.4509803921568627,
+            "rotation": 0,
+            "width": 1.908496732026144,
+            "depth": 0.9673202614379085,
+            "height": 2.35,
+            "materialId": "oak",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "衣櫥 W 收納"
+          },
+          {
+            "id": "object-11",
+            "assetId": "bookcase",
+            "x": -0.38562091503267976,
+            "z": 2.803921568627451,
+            "rotation": 90,
+            "width": 1.3986928104575163,
+            "depth": 0.48366013071895425,
+            "height": 2.1,
+            "materialId": "oak",
+            "elevation": 0,
+            "hostId": null,
+            "installation": "none",
+            "controls": [],
+            "targets": [],
+            "media": null,
+            "deviceState": null,
+            "annotation": "收納櫥 C 層架"
+          }
+        ]
+      },
+      "zones": [],
+      "templateId": null,
+      "elements": [],
+      "groups": [],
+      "editor": {
+        "locked": [],
+        "hidden": []
+      },
+      "constraints": []
+    }
+  ]
+}

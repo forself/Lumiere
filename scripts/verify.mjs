@@ -105,7 +105,7 @@ await check('Three.js 固定版本與依賴',async()=>{
   const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
   const lock=JSON.parse(await readFile(path.join(root,'package-lock.json'),'utf8'));
   const installed=JSON.parse(await readFile(path.join(root,'node_modules','three','package.json'),'utf8'));
-  const approved={three:['0.187.0','MIT'],'web-ifc':['0.0.78','MPL-2.0'],'three-gpu-pathtracer':['0.0.28','MIT'],'three-mesh-bvh':['0.9.17','MIT'],'xatlas-web':['0.1.0','MIT']};requireCondition(plainObject(pkg.dependencies)&&Object.keys(pkg.dependencies).length===Object.keys(approved).length,'執行依賴須符合已核准清單');for(const [name,[v,license]] of Object.entries(approved)){const actual=JSON.parse(await readFile(path.join(root,'node_modules',name,'package.json'),'utf8'));requireCondition(pkg.dependencies[name]===v&&actual.version===v&&actual.license===license&&lock.packages?.['node_modules/'+name]?.version===v&&lock.packages?.['']?.dependencies?.[name]===v,'已核准依賴版本／授權不一致：'+name);}
+  const approved={three:['0.187.0','MIT'],'web-ifc':['0.0.78','MPL-2.0'],'three-gpu-pathtracer':['0.0.28','MIT'],'three-mesh-bvh':['0.9.17','MIT'],'xatlas-web':['0.1.0','MIT'],'@mediapipe/tasks-vision':['1.3.0','Apache-2.0']};requireCondition(plainObject(pkg.dependencies)&&Object.keys(pkg.dependencies).length===Object.keys(approved).length,'執行依賴須符合已核准清單');for(const [name,[v,license]] of Object.entries(approved)){const actual=JSON.parse(await readFile(path.join(root,'node_modules',name,'package.json'),'utf8'));requireCondition(pkg.dependencies[name]===v&&actual.version===v&&actual.license===license&&lock.packages?.['node_modules/'+name]?.version===v&&lock.packages?.['']?.dependencies?.[name]===v,'已核准依賴版本／授權不一致：'+name);}
   const version=pkg.dependencies.three;
   requireCondition(/^\d+\.\d+\.\d+$/.test(version),`three 必須是精確版本：${version}`);
   requireCondition(installed.version===version,'安裝的 three 版本與 package.json 不一致');
@@ -116,7 +116,7 @@ await check('Three.js 固定版本與依賴',async()=>{
   requireCondition(additional.length===0,`lockfile 出現額外執行依賴：${additional.join(', ')}`);
   requireCondition(installed.license==='MIT','three 授權欄位與既有盤點不同');
   requireCondition((await readFile(path.join(root,'node_modules','three','LICENSE'),'utf8')).includes('The MIT License'),'缺少 Three.js MIT 授權文字');
-  return `three ${version}，MIT，及使用者核准的 IFC／光線追蹤依賴`;
+  return `three ${version}，MIT，及使用者核准的 IFC／光線追蹤／本機 MediaPipe 手勢依賴`;
 });
 
 await check('入口 script 與 import map',async()=>{
@@ -218,7 +218,7 @@ await check('自有前端危險模式',async()=>{
   // Keep all other checks; changing either reviewed source invalidates this narrow exception.
   // Git checkout may use LF or CRLF; canonicalize only that encoding difference.
   // Any other source change still invalidates these two reviewed download paths.
-  const svgDownloadHashes={"src/frontend/designer/design-export.js":"f044e1a62d2b042560a8d0510efb2bc59e2e563d0d6f7eeebd61181970598c1d","src/frontend/designer/DesignerPage.js":"86b5f62377887e8f2281bf0596af3a79e0483b616272beeff63ed6c1fe8c8436"};
+  const svgDownloadHashes={"src/frontend/designer/design-export.js":"f044e1a62d2b042560a8d0510efb2bc59e2e563d0d6f7eeebd61181970598c1d","src/frontend/designer/DesignerPage.js":"44bb87da44c87b1fc88d9b657471b56e8aa5f645357bbac26bf3b4556e82e383"};
   const errors=[];
   for(const file of files){
     const text=await readFile(file,'utf8');
@@ -263,6 +263,7 @@ await check('B4A 三庫 SHA-256 完整性',async()=>{
 });
 
 await check('公開預設入口',()=>runNode(['tests/public-default.mjs']).trim());
+await check('共用完整場景契約',()=>runNode(['scripts/verify-scene-runtime.mjs']).trim());
 
 for(const observation of observations)console.log(`INFO ${observation}`);
 if(failures.length){console.error(`\n檢查未通過：${failures.length} 項。`);process.exitCode=1;}

@@ -1,7 +1,9 @@
 import {ASSETS} from './catalog.js';
+import {sanitaryProfile} from '../runtime/interior-assets.js';
 export function surfaceInfo(project,host){
  if(host.vertexIds){const vs=host.vertexIds.map(id=>project.vertices.find(v=>v.id===id));return {kind:'floor',x:vs.reduce((n,v)=>n+v.x,0)/vs.length,z:vs.reduce((n,v)=>n+v.z,0)/vs.length,y:.003,vertices:vs};}
  const shape=ASSETS[host.assetId]?.shape,w=host.width,d=host.depth,h=host.height;
+ const profile=sanitaryProfile(host);if(profile)return {kind:'cavity',shape:profile.shape,base:profile.base,capacity:profile.rim-profile.base,width:profile.width,depth:profile.depth,baseWidth:profile.baseWidth,baseDepth:profile.baseDepth,radius:profile.radius,r0:profile.baseWidth/profile.width/2,r1:.5};
  if(['bowl','plate','cup'].includes(shape)){const base=shape==='bowl'?.12:shape==='plate'?.25:.08,r0=shape==='bowl'?.2:shape==='plate'?.34:.44,r1=shape==='bowl'?.46:shape==='plate'?.5:.44;return {kind:'cavity',shape:'ellipse',base:base*h,capacity:(1-base)*h,r0,r1,width:w,depth:d};}
  if(['sink','tub'].includes(shape)){const lip=shape==='tub'?.08:Math.min(.07,w*.12);return {kind:'cavity',shape:'rect',base:.65*h,capacity:.35*h,width:w-2*lip,depth:d-2*lip};}
  if(['paving','sidewalk','island','table','block','placeholder-box','placeholder-ellipse','paper','book','notebook','cabinet','counter'].includes(shape))return {kind:'flat',x:0,z:0,y:h,width:w,depth:d,ellipse:shape==='placeholder-ellipse'};
