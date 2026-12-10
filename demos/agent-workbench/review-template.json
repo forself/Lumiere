@@ -1,0 +1,19 @@
+{
+  "format": "lumiere-workbench",
+  "version": 1,
+  "id": "workbench-3",
+  "captureId": "capture-agent-workbench-demo",
+  "baseRevision": 2,
+  "observations": [],
+  "views": [],
+  "reviews": [
+    {
+      "id": "review-example",
+      "observationId": "observation-rear-upper-1",
+      "viewId": "view-photo",
+      "result": "needs-fix",
+      "note": "範例：須先使用固定視點輸出，逐項檢查窗框輪廓與大小。"
+    }
+  ],
+  "calibrations": []
+}

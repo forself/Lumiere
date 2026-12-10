@@ -1,0 +1,2316 @@
+{
+  "format": "lumiere-project",
+  "version": 2,
+  "building": {
+    "format": "lumiere-building",
+    "version": 10,
+    "stairs": [],
+    "elevators": [],
+    "shafts": [],
+    "activeLevelId": "floor-1",
+    "levels": [
+      {
+        "id": "floor-1",
+        "name": "A-D-11・獨立重建",
+        "height": 3.45,
+        "design": {
+          "format": "lumiere-design",
+          "version": 9,
+          "units": "m",
+          "level": {
+            "id": "level-1",
+            "name": "一樓",
+            "elevation": 0
+          },
+          "vertices": [
+            {
+              "id": "vertex-1",
+              "x": 0,
+              "z": -10.725340062260376
+            },
+            {
+              "id": "vertex-2",
+              "x": 6.530886531687594,
+              "z": -10.725340062260376
+            },
+            {
+              "id": "vertex-3",
+              "x": 6.530886531687594,
+              "z": -9.735137504645051
+            },
+            {
+              "id": "vertex-4",
+              "x": 13.38442333495771,
+              "z": -9.735137504645051
+            },
+            {
+              "id": "vertex-5",
+              "x": 13.38442333495771,
+              "z": -0.10013284290492053
+            },
+            {
+              "id": "vertex-6",
+              "x": 9.74626337607893,
+              "z": -0.10013284290492053
+            },
+            {
+              "id": "vertex-7",
+              "x": 9.74626337607893,
+              "z": 1.0013284290492053
+            },
+            {
+              "id": "vertex-8",
+              "x": 8.177515503901843,
+              "z": 1.0013284290492053
+            },
+            {
+              "id": "vertex-9",
+              "x": 8.177515503901843,
+              "z": 0
+            },
+            {
+              "id": "vertex-10",
+              "x": 0,
+              "z": 0
+            },
+            {
+              "id": "vertex-11",
+              "x": 6.586515888856995,
+              "z": -11.059116205276778
+            },
+            {
+              "id": "vertex-12",
+              "x": 9.779640990380571,
+              "z": -11.059116205276778
+            },
+            {
+              "id": "vertex-13",
+              "x": 9.779640990380571,
+              "z": -9.735137504645051
+            },
+            {
+              "id": "vertex-14",
+              "x": 6.586515888856995,
+              "z": -9.735137504645051
+            },
+            {
+              "id": "vertex-15",
+              "x": 4.027565459064581,
+              "z": 0
+            },
+            {
+              "id": "vertex-16",
+              "x": 4.027565459064581,
+              "z": 1.0124543004830853
+            },
+            {
+              "id": "vertex-17",
+              "x": 0,
+              "z": 1.0124543004830853
+            },
+            {
+              "id": "vertex-18",
+              "x": 5.229159573923628,
+              "z": 0
+            },
+            {
+              "id": "vertex-19",
+              "x": 8.099634403864682,
+              "z": 0
+            },
+            {
+              "id": "vertex-20",
+              "x": 8.099634403864682,
+              "z": 1.0124543004830853
+            },
+            {
+              "id": "vertex-21",
+              "x": 5.229159573923628,
+              "z": 1.0124543004830853
+            },
+            {
+              "id": "vertex-22",
+              "x": 9.857522090417731,
+              "z": -0.06675522860328036
+            },
+            {
+              "id": "vertex-23",
+              "x": 12.294087934437465,
+              "z": -0.06675522860328036
+            },
+            {
+              "id": "vertex-24",
+              "x": 12.294087934437465,
+              "z": 1.0124543004830853
+            },
+            {
+              "id": "vertex-25",
+              "x": 9.857522090417731,
+              "z": 1.0124543004830853
+            },
+            {
+              "id": "vertex-26",
+              "x": 13.45117856356099,
+              "z": -6.441879560216554
+            },
+            {
+              "id": "vertex-27",
+              "x": 14.318996535403635,
+              "z": -6.441879560216554
+            },
+            {
+              "id": "vertex-28",
+              "x": 14.318996535403635,
+              "z": -3.6492858303126594
+            },
+            {
+              "id": "vertex-29",
+              "x": 13.45117856356099,
+              "z": -3.6492858303126594
+            },
+            {
+              "id": "vertex-30",
+              "x": -0.05562935716940029,
+              "z": -10.725340062260376
+            },
+            {
+              "id": "vertex-31",
+              "x": -0.05562935716940029,
+              "z": 1.0903354005202457
+            },
+            {
+              "id": "vertex-32",
+              "x": 0,
+              "z": -10.658584833657097
+            },
+            {
+              "id": "vertex-33",
+              "x": 3.994187844762941,
+              "z": -10.658584833657097
+            },
+            {
+              "id": "vertex-34",
+              "x": 1.6688807150820089,
+              "z": -10.569577862186055
+            },
+            {
+              "id": "vertex-35",
+              "x": 1.6688807150820089,
+              "z": -8.544669261219886
+            },
+            {
+              "id": "vertex-36",
+              "x": 1.6688807150820089,
+              "z": -9.24559916155433
+            },
+            {
+              "id": "vertex-37",
+              "x": 2.4143141011519726,
+              "z": -9.24559916155433
+            },
+            {
+              "id": "vertex-38",
+              "x": 2.4143141011519726,
+              "z": -8.600298618389285
+            },
+            {
+              "id": "vertex-39",
+              "x": 3.3600131730317777,
+              "z": -8.544669261219886
+            },
+            {
+              "id": "vertex-40",
+              "x": 3.3600131730317777,
+              "z": -9.557123561702971
+            },
+            {
+              "id": "vertex-41",
+              "x": 4.027565459064581,
+              "z": -9.557123561702971
+            },
+            {
+              "id": "vertex-42",
+              "x": 5.273663059659148,
+              "z": -10.658584833657097
+            },
+            {
+              "id": "vertex-43",
+              "x": 6.753403960365196,
+              "z": -10.658584833657097
+            },
+            {
+              "id": "vertex-44",
+              "x": 6.597641760290875,
+              "z": -10.569577862186055
+            },
+            {
+              "id": "vertex-45",
+              "x": 6.597641760290875,
+              "z": -6.208236260105073
+            },
+            {
+              "id": "vertex-46",
+              "x": 6.664396988894155,
+              "z": -11.103619691012298
+            },
+            {
+              "id": "vertex-47",
+              "x": 9.835270347549972,
+              "z": -11.103619691012298
+            },
+            {
+              "id": "vertex-48",
+              "x": 9.835270347549972,
+              "z": -9.724011633211171
+            },
+            {
+              "id": "vertex-49",
+              "x": 6.686648731761915,
+              "z": -9.65725640460789
+            },
+            {
+              "id": "vertex-50",
+              "x": 13.40667507782547,
+              "z": -9.65725640460789
+            },
+            {
+              "id": "vertex-51",
+              "x": 9.112088704347768,
+              "z": -9.57937530457073
+            },
+            {
+              "id": "vertex-52",
+              "x": 9.112088704347768,
+              "z": -6.308369103009993
+            },
+            {
+              "id": "vertex-53",
+              "x": 6.686648731761915,
+              "z": -8.055130918129162
+            },
+            {
+              "id": "vertex-54",
+              "x": 9.123214575781647,
+              "z": -8.055130918129162
+            },
+            {
+              "id": "vertex-55",
+              "x": 5.885585988522551,
+              "z": -6.252739745840593
+            },
+            {
+              "id": "vertex-56",
+              "x": 11.70441674844182,
+              "z": -6.252739745840593
+            },
+            {
+              "id": "vertex-57",
+              "x": 11.682165005574062,
+              "z": -6.6532711174602746
+            },
+            {
+              "id": "vertex-58",
+              "x": 13.39554920639159,
+              "z": -6.6532711174602746
+            },
+            {
+              "id": "vertex-59",
+              "x": 11.737794362743461,
+              "z": -6.6532711174602746
+            },
+            {
+              "id": "vertex-60",
+              "x": 11.737794362743461,
+              "z": -6.252739745840593
+            },
+            {
+              "id": "vertex-61",
+              "x": 13.39554920639159,
+              "z": -9.57937530457073
+            },
+            {
+              "id": "vertex-62",
+              "x": 13.39554920639159,
+              "z": -0.14463632864044076
+            },
+            {
+              "id": "vertex-63",
+              "x": 5.117900859584827,
+              "z": -9.47924246166581
+            },
+            {
+              "id": "vertex-64",
+              "x": 5.117900859584827,
+              "z": -6.1748586458034325
+            },
+            {
+              "id": "vertex-65",
+              "x": 4.617236645060224,
+              "z": -5.095649116717067
+            },
+            {
+              "id": "vertex-66",
+              "x": 7.343075146360839,
+              "z": -5.095649116717067
+            },
+            {
+              "id": "vertex-67",
+              "x": 4.639488387927984,
+              "z": -5.095649116717067
+            },
+            {
+              "id": "vertex-68",
+              "x": 4.639488387927984,
+              "z": -3.971936101895181
+            },
+            {
+              "id": "vertex-69",
+              "x": 4.5838590307585845,
+              "z": -3.971936101895181
+            },
+            {
+              "id": "vertex-70",
+              "x": 4.5838590307585845,
+              "z": -1.6021254864787284
+            },
+            {
+              "id": "vertex-71",
+              "x": 7.387578632096359,
+              "z": -5.095649116717067
+            },
+            {
+              "id": "vertex-72",
+              "x": 7.387578632096359,
+              "z": 0
+            },
+            {
+              "id": "vertex-73",
+              "x": 7.387578632096359,
+              "z": -5.040019759547667
+            },
+            {
+              "id": "vertex-74",
+              "x": 9.813018604682211,
+              "z": -5.040019759547667
+            },
+            {
+              "id": "vertex-75",
+              "x": 9.757389247512812,
+              "z": -5.040019759547667
+            },
+            {
+              "id": "vertex-76",
+              "x": 9.757389247512812,
+              "z": -3.3043838158623773
+            },
+            {
+              "id": "vertex-77",
+              "x": 10.881102262334696,
+              "z": -5.095649116717067
+            },
+            {
+              "id": "vertex-78",
+              "x": 10.881102262334696,
+              "z": -3.78279628751922
+            },
+            {
+              "id": "vertex-79",
+              "x": 10.881102262334696,
+              "z": -3.8384256446886202
+            },
+            {
+              "id": "vertex-80",
+              "x": 13.39554920639159,
+              "z": -3.8384256446886202
+            },
+            {
+              "id": "vertex-81",
+              "x": 9.857522090417731,
+              "z": -4.294586373477703
+            },
+            {
+              "id": "vertex-82",
+              "x": 9.857522090417731,
+              "z": -3.2932579444284973
+            },
+            {
+              "id": "vertex-83",
+              "x": 9.801892733248332,
+              "z": -4.238957016308302
+            },
+            {
+              "id": "vertex-84",
+              "x": 10.892228133768578,
+              "z": -4.238957016308302
+            },
+            {
+              "id": "vertex-85",
+              "x": 7.487711475001279,
+              "z": -2.458817586887493
+            },
+            {
+              "id": "vertex-86",
+              "x": 9.846396218983852,
+              "z": -2.458817586887493
+            },
+            {
+              "id": "vertex-87",
+              "x": 8.277648346806764,
+              "z": -2.4365658440197326
+            },
+            {
+              "id": "vertex-88",
+              "x": 8.277648346806764,
+              "z": -1.6911324579497689
+            },
+            {
+              "id": "vertex-89",
+              "x": 9.768515118946691,
+              "z": -2.4254399725858526
+            },
+            {
+              "id": "vertex-90",
+              "x": 9.768515118946691,
+              "z": 1.0347060433508455
+            },
+            {
+              "id": "vertex-91",
+              "x": 8.177515503901843,
+              "z": 1.0458319147847255
+            },
+            {
+              "id": "vertex-92",
+              "x": 9.846396218983852,
+              "z": 1.0458319147847255
+            },
+            {
+              "id": "vertex-93",
+              "x": 8.133012018166323,
+              "z": -0.01112587143388006
+            },
+            {
+              "id": "vertex-94",
+              "x": 8.133012018166323,
+              "z": 1.0458319147847255
+            },
+            {
+              "id": "vertex-95",
+              "x": 0,
+              "z": -0.02225174286776012
+            },
+            {
+              "id": "vertex-96",
+              "x": 4.0386913304984615,
+              "z": -0.02225174286776012
+            },
+            {
+              "id": "vertex-97",
+              "x": 5.229159573923628,
+              "z": -0.02225174286776012
+            },
+            {
+              "id": "vertex-98",
+              "x": 8.099634403864682,
+              "z": -0.02225174286776012
+            },
+            {
+              "id": "vertex-99",
+              "x": 9.835270347549972,
+              "z": -0.08900697147104047
+            },
+            {
+              "id": "vertex-100",
+              "x": 12.294087934437465,
+              "z": -0.08900697147104047
+            }
+          ],
+          "walls": [
+            {
+              "id": "wall-1",
+              "startId": "vertex-30",
+              "endId": "vertex-31",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-2",
+              "startId": "vertex-32",
+              "endId": "vertex-33",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-3",
+              "startId": "vertex-34",
+              "endId": "vertex-35",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-4",
+              "startId": "vertex-36",
+              "endId": "vertex-37",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-5",
+              "startId": "vertex-37",
+              "endId": "vertex-38",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-6",
+              "startId": "vertex-35",
+              "endId": "vertex-39",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-7",
+              "startId": "vertex-40",
+              "endId": "vertex-39",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-8",
+              "startId": "vertex-40",
+              "endId": "vertex-41",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-9",
+              "startId": "vertex-42",
+              "endId": "vertex-43",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-10",
+              "startId": "vertex-44",
+              "endId": "vertex-45",
+              "height": 3.3,
+              "thickness": 0.12238458577268065,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-11",
+              "startId": "vertex-46",
+              "endId": "vertex-47",
+              "height": 3.3,
+              "thickness": 0.10013284290492053,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-12",
+              "startId": "vertex-47",
+              "endId": "vertex-48",
+              "height": 3.3,
+              "thickness": 0.10013284290492053,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-13",
+              "startId": "vertex-49",
+              "endId": "vertex-50",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-14",
+              "startId": "vertex-51",
+              "endId": "vertex-52",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-15",
+              "startId": "vertex-53",
+              "endId": "vertex-54",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-16",
+              "startId": "vertex-55",
+              "endId": "vertex-56",
+              "height": 3.3,
+              "thickness": 0.1335104572065607,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-17",
+              "startId": "vertex-57",
+              "endId": "vertex-58",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-18",
+              "startId": "vertex-59",
+              "endId": "vertex-60",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-19",
+              "startId": "vertex-61",
+              "endId": "vertex-62",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-20",
+              "startId": "vertex-63",
+              "endId": "vertex-64",
+              "height": 3.3,
+              "thickness": 0.08900697147104047,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-21",
+              "startId": "vertex-65",
+              "endId": "vertex-66",
+              "height": 3.3,
+              "thickness": 0.05562935716940029,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-22",
+              "startId": "vertex-67",
+              "endId": "vertex-68",
+              "height": 3.3,
+              "thickness": 0.05562935716940029,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-23",
+              "startId": "vertex-69",
+              "endId": "vertex-70",
+              "height": 3.3,
+              "thickness": 0.10013284290492053,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-24",
+              "startId": "vertex-71",
+              "endId": "vertex-72",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-25",
+              "startId": "vertex-73",
+              "endId": "vertex-74",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-26",
+              "startId": "vertex-75",
+              "endId": "vertex-76",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-27",
+              "startId": "vertex-77",
+              "endId": "vertex-78",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-28",
+              "startId": "vertex-79",
+              "endId": "vertex-80",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-29",
+              "startId": "vertex-81",
+              "endId": "vertex-82",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-30",
+              "startId": "vertex-83",
+              "endId": "vertex-84",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-31",
+              "startId": "vertex-85",
+              "endId": "vertex-86",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-32",
+              "startId": "vertex-87",
+              "endId": "vertex-88",
+              "height": 3.3,
+              "thickness": 0.10013284290492053,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-33",
+              "startId": "vertex-89",
+              "endId": "vertex-90",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-34",
+              "startId": "vertex-91",
+              "endId": "vertex-92",
+              "height": 3.3,
+              "thickness": 0.1335104572065607,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-35",
+              "startId": "vertex-93",
+              "endId": "vertex-94",
+              "height": 3.3,
+              "thickness": 0.11125871433880058,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-36",
+              "startId": "vertex-95",
+              "endId": "vertex-96",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-37",
+              "startId": "vertex-97",
+              "endId": "vertex-98",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-38",
+              "startId": "vertex-99",
+              "endId": "vertex-100",
+              "height": 3.3,
+              "thickness": 0.14463632864044076,
+              "materialId": "plaster",
+              "type": "wall",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-39",
+              "startId": "vertex-17",
+              "endId": "vertex-16",
+              "height": 1.1,
+              "thickness": 0.07788110003716041,
+              "materialId": "plaster",
+              "type": "rail",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-40",
+              "startId": "vertex-21",
+              "endId": "vertex-20",
+              "height": 1.1,
+              "thickness": 0.07788110003716041,
+              "materialId": "plaster",
+              "type": "rail",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-41",
+              "startId": "vertex-25",
+              "endId": "vertex-24",
+              "height": 1.1,
+              "thickness": 0.07788110003716041,
+              "materialId": "plaster",
+              "type": "rail",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-42",
+              "startId": "vertex-27",
+              "endId": "vertex-28",
+              "height": 1.1,
+              "thickness": 0.07788110003716041,
+              "materialId": "plaster",
+              "type": "rail",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-43",
+              "startId": "vertex-26",
+              "endId": "vertex-27",
+              "height": 1.1,
+              "thickness": 0.07788110003716041,
+              "materialId": "plaster",
+              "type": "rail",
+              "railStyle": "vertical",
+              "independent": true
+            },
+            {
+              "id": "wall-44",
+              "startId": "vertex-29",
+              "endId": "vertex-28",
+              "height": 1.1,
+              "thickness": 0.07788110003716041,
+              "materialId": "plaster",
+              "type": "rail",
+              "railStyle": "vertical",
+              "independent": true
+            }
+          ],
+          "rooms": [
+            {
+              "id": "room-1",
+              "name": "室內連續地坪",
+              "vertexIds": [
+                "vertex-1",
+                "vertex-2",
+                "vertex-3",
+                "vertex-4",
+                "vertex-5",
+                "vertex-6",
+                "vertex-7",
+                "vertex-8",
+                "vertex-9",
+                "vertex-10"
+              ],
+              "wallIds": [],
+              "materialId": "oak",
+              "type": "room",
+              "boundaryMode": "area"
+            },
+            {
+              "id": "room-2",
+              "name": "後陽台",
+              "vertexIds": [
+                "vertex-11",
+                "vertex-12",
+                "vertex-13",
+                "vertex-14"
+              ],
+              "wallIds": [],
+              "materialId": "stone",
+              "type": "balcony",
+              "boundaryMode": "area"
+            },
+            {
+              "id": "room-3",
+              "name": "客廳陽台",
+              "vertexIds": [
+                "vertex-10",
+                "vertex-15",
+                "vertex-16",
+                "vertex-17"
+              ],
+              "wallIds": [],
+              "materialId": "stone",
+              "type": "balcony",
+              "boundaryMode": "area"
+            },
+            {
+              "id": "room-4",
+              "name": "遊戲室陽台",
+              "vertexIds": [
+                "vertex-18",
+                "vertex-19",
+                "vertex-20",
+                "vertex-21"
+              ],
+              "wallIds": [],
+              "materialId": "stone",
+              "type": "balcony",
+              "boundaryMode": "area"
+            },
+            {
+              "id": "room-5",
+              "name": "主臥陽台",
+              "vertexIds": [
+                "vertex-22",
+                "vertex-23",
+                "vertex-24",
+                "vertex-25"
+              ],
+              "wallIds": [],
+              "materialId": "stone",
+              "type": "balcony",
+              "boundaryMode": "area"
+            },
+            {
+              "id": "room-6",
+              "name": "書房側陽台",
+              "vertexIds": [
+                "vertex-26",
+                "vertex-27",
+                "vertex-28",
+                "vertex-29"
+              ],
+              "wallIds": [],
+              "materialId": "stone",
+              "type": "balcony",
+              "boundaryMode": "area"
+            }
+          ],
+          "openings": [
+            {
+              "id": "opening-1",
+              "wallId": "wall-1",
+              "kind": "door",
+              "styleId": "door-double-in",
+              "at": 0.11064030131826735,
+              "width": 1.368482186367249,
+              "height": 2.4,
+              "sill": 0,
+              "side": -1,
+              "open": false
+            },
+            {
+              "id": "opening-2",
+              "wallId": "wall-3",
+              "kind": "door",
+              "styleId": "door-left-in",
+              "at": 0.44780219780219793,
+              "width": 0.7231816432022047,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-3",
+              "wallId": "wall-9",
+              "kind": "window",
+              "styleId": "window-sliding",
+              "at": 0.33458646616541327,
+              "width": 0.9011955861442846,
+              "height": 1.5,
+              "sill": 1.15,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-4",
+              "wallId": "wall-10",
+              "kind": "door",
+              "styleId": "door-left-out",
+              "at": 0.1058673469387752,
+              "width": 0.7454333860699638,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-5",
+              "wallId": "wall-13",
+              "kind": "window",
+              "styleId": "window-left-out",
+              "at": 0.1630794701986755,
+              "width": 0.5896711859956438,
+              "height": 1.7,
+              "sill": 0.8,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-6",
+              "wallId": "wall-14",
+              "kind": "door",
+              "styleId": "door-right-in",
+              "at": 0.32142857142857095,
+              "width": 0.7454333860699638,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-7",
+              "wallId": "wall-16",
+              "kind": "door",
+              "styleId": "door-left-in",
+              "at": 0.34799235181644356,
+              "width": 0.8455662289748842,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-8",
+              "wallId": "wall-16",
+              "kind": "door",
+              "styleId": "door-left-in",
+              "at": 0.6434034416826007,
+              "width": 0.9456990718798064,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-9",
+              "wallId": "wall-19",
+              "kind": "window",
+              "styleId": "window-left-out",
+              "at": 0.044221698113207426,
+              "width": 0.4561607287890812,
+              "height": 1.7,
+              "sill": 0.8,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-10",
+              "wallId": "wall-19",
+              "kind": "window",
+              "styleId": "window-fixed",
+              "at": 0.12971698113207542,
+              "width": 1.090335400520246,
+              "height": 1.7,
+              "sill": 0.8,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-11",
+              "wallId": "wall-19",
+              "kind": "window",
+              "styleId": "window-left-out",
+              "at": 0.21580188679245282,
+              "width": 0.4895383430907225,
+              "height": 1.7,
+              "sill": 0.8,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-12",
+              "wallId": "wall-19",
+              "kind": "window",
+              "styleId": "window-sliding",
+              "at": 0.5035377358490566,
+              "width": 1.5798737436109684,
+              "height": 2.25,
+              "sill": 0.55,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-13",
+              "wallId": "wall-19",
+              "kind": "window",
+              "styleId": "window-left-out",
+              "at": 0.9616745283018868,
+              "width": 0.5896711859956432,
+              "height": 1.7,
+              "sill": 0.8,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-14",
+              "wallId": "wall-20",
+              "kind": "door",
+              "styleId": "door-glass-sash",
+              "at": 0.6481481481481481,
+              "width": 2.2808036439454122,
+              "height": 2.7,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-15",
+              "wallId": "wall-21",
+              "kind": "door",
+              "styleId": "door-glass-sash",
+              "at": 0.5632653061224491,
+              "width": 2.3586847439825718,
+              "height": 2.7,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-16",
+              "wallId": "wall-22",
+              "kind": "door",
+              "styleId": "door-glass-slide-right",
+              "at": 0.4950495049504955,
+              "width": 1.0903354005202455,
+              "height": 2.7,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-17",
+              "wallId": "wall-30",
+              "kind": "door",
+              "styleId": "door-left-in",
+              "at": 0.4744897959183685,
+              "width": 0.9011955861442846,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-18",
+              "wallId": "wall-31",
+              "kind": "door",
+              "styleId": "door-left-in",
+              "at": 0.5212264150943396,
+              "width": 0.7899368718054838,
+              "height": 2.4,
+              "sill": 0,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-19",
+              "wallId": "wall-33",
+              "kind": "window",
+              "styleId": "window-left-out",
+              "at": 0.8585209003215434,
+              "width": 0.5340418288262428,
+              "height": 1.65,
+              "sill": 0.85,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-20",
+              "wallId": "wall-36",
+              "kind": "window",
+              "styleId": "window-sliding",
+              "at": 0.6804407713498621,
+              "width": 2.091663829569451,
+              "height": 2.25,
+              "sill": 0.55,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-21",
+              "wallId": "wall-37",
+              "kind": "window",
+              "styleId": "window-sliding",
+              "at": 0.49418604651162784,
+              "width": 1.3907339292350072,
+              "height": 2.25,
+              "sill": 0.55,
+              "side": 1,
+              "open": false
+            },
+            {
+              "id": "opening-22",
+              "wallId": "wall-38",
+              "kind": "window",
+              "styleId": "window-sliding",
+              "at": 0.5135746606334839,
+              "width": 1.457489157838289,
+              "height": 2.25,
+              "sill": 0.55,
+              "side": 1,
+              "open": false
+            }
+          ],
+          "objects": [
+            {
+              "id": "object-1",
+              "assetId": "cabinet",
+              "x": 0.8010627432393642,
+              "z": -10.386000983527035,
+              "rotation": 0,
+              "width": 1.6021254864787284,
+              "depth": 0.36715375731804195,
+              "height": 2.3,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-2",
+              "assetId": "cabinet",
+              "x": 2.0415974081169908,
+              "z": -8.906260082820987,
+              "rotation": 0,
+              "width": 0.589671185995643,
+              "depth": 0.567419443127883,
+              "height": 2.4,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-3",
+              "assetId": "bookcase",
+              "x": 2.870474829941055,
+              "z": -10.430504469262555,
+              "rotation": 0,
+              "width": 2.247426029643772,
+              "depth": 0.2781467858470015,
+              "height": 2.1,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-4",
+              "assetId": "fridge",
+              "x": 3.8940550018580207,
+              "z": -8.978578247141208,
+              "rotation": 0,
+              "width": 0.8900697147104046,
+              "depth": 1.0013284290492053,
+              "height": 1.9,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": {
+                "power": false,
+                "level": 0,
+                "temperature": 24
+              }
+            },
+            {
+              "id": "object-5",
+              "assetId": "cabinet",
+              "x": 4.6283625164941045,
+              "z": -8.978578247141208,
+              "rotation": 0,
+              "width": 0.5785453145617631,
+              "depth": 1.0013284290492053,
+              "height": 2.2,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-6",
+              "assetId": "table",
+              "x": 2.5645133655093533,
+              "z": -6.987047260476677,
+              "rotation": 0,
+              "width": 1.5019926435738078,
+              "depth": 1.0013284290492053,
+              "height": 0.72,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-7",
+              "assetId": "chair",
+              "x": 2.1917966724743714,
+              "z": -7.58228138218926,
+              "rotation": 0,
+              "width": 0.4895383430907226,
+              "depth": 0.5006642145246026,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-8",
+              "assetId": "chair",
+              "x": 2.914978315676575,
+              "z": -7.58228138218926,
+              "rotation": 0,
+              "width": 0.4895383430907226,
+              "depth": 0.5006642145246026,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-9",
+              "assetId": "chair",
+              "x": 2.1917966724743714,
+              "z": -6.397376074481033,
+              "rotation": 180,
+              "width": 0.4895383430907226,
+              "depth": 0.5117900859584827,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-10",
+              "assetId": "chair",
+              "x": 2.914978315676575,
+              "z": -6.397376074481033,
+              "rotation": 180,
+              "width": 0.4895383430907226,
+              "depth": 0.5117900859584827,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-11",
+              "assetId": "cabinet",
+              "x": 4.1499500448372615,
+              "z": -6.987047260476677,
+              "rotation": 0,
+              "width": 1.535370257875448,
+              "depth": 1.0013284290492053,
+              "height": 0.9,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-12",
+              "assetId": "counter",
+              "x": 6.274991488708353,
+              "z": -9.189969804384928,
+              "rotation": 90,
+              "width": 0.8900697147104046,
+              "depth": 0.5340418288262428,
+              "height": 0.9,
+              "materialId": "stone",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-13",
+              "assetId": "cabinet",
+              "x": 6.274991488708353,
+              "z": -7.532214960736799,
+              "rotation": 0,
+              "width": 0.5340418288262428,
+              "depth": 2.3809364868503327,
+              "height": 0.9,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-14",
+              "assetId": "stove",
+              "x": 6.280554424425293,
+              "z": -7.66016248222642,
+              "rotation": 90,
+              "width": 0.7899368718054841,
+              "depth": 0.4561607287890824,
+              "height": 0.85,
+              "materialId": "stone",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-15",
+              "assetId": "cabinet",
+              "x": 0.2113915572437211,
+              "z": -2.3419959368317524,
+              "rotation": 0,
+              "width": 0.4005313716196821,
+              "depth": 2.5478245583585335,
+              "height": 0.45,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-16",
+              "assetId": "sofa",
+              "x": 4.133261237686442,
+              "z": -2.7981566656208345,
+              "rotation": 90,
+              "width": 2.3920623582842127,
+              "depth": 0.6564264145989235,
+              "height": 0.85,
+              "materialId": "stone",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-17",
+              "assetId": "placeholder-ellipse",
+              "x": 2.6201427226787537,
+              "z": -2.7759049227530745,
+              "rotation": 0,
+              "width": 0.5451677002601228,
+              "depth": 0.5229159573923627,
+              "height": 0.4,
+              "materialId": "plaster",
+              "prop": {
+                "color": "#c9b99a",
+                "pitch": 0,
+                "roll": 0,
+                "label": ""
+              },
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-18",
+              "assetId": "placeholder-ellipse",
+              "x": 2.5478245583585335,
+              "z": -2.286366579662352,
+              "rotation": 0,
+              "width": 0.5340418288262428,
+              "depth": 0.5006642145246026,
+              "height": 0.35,
+              "materialId": "plaster",
+              "prop": {
+                "color": "#c9b99a",
+                "pitch": 0,
+                "roll": 0,
+                "label": ""
+              },
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-19",
+              "assetId": "chair",
+              "x": 1.4463632864044076,
+              "z": -0.951262007596745,
+              "rotation": 0,
+              "width": 0.6675522860328035,
+              "depth": 0.6564264145989235,
+              "height": 0.85,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-20",
+              "assetId": "chair",
+              "x": 2.2919295153792922,
+              "z": -0.951262007596745,
+              "rotation": 0,
+              "width": 0.6898040289005636,
+              "depth": 0.6564264145989235,
+              "height": 0.85,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-21",
+              "assetId": "table",
+              "x": 2.8148454727716548,
+              "z": -4.511540866438364,
+              "rotation": 0,
+              "width": 0.7788110003716041,
+              "depth": 0.5006642145246026,
+              "height": 0.72,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-22",
+              "assetId": "chair",
+              "x": 2.2196113510590716,
+              "z": -4.522666737872243,
+              "rotation": 0,
+              "width": 0.43390898592132227,
+              "depth": 0.4561607287890824,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-23",
+              "assetId": "chair",
+              "x": 3.421205465918118,
+              "z": -4.522666737872243,
+              "rotation": 0,
+              "width": 0.43390898592132227,
+              "depth": 0.4561607287890824,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-24",
+              "assetId": "bookcase",
+              "x": 4.8008135237192455,
+              "z": -2.7759049227530745,
+              "rotation": 0,
+              "width": 0.3003985287147616,
+              "depth": 2.3920623582842127,
+              "height": 1.7,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-25",
+              "assetId": "chair",
+              "x": 5.68532030271271,
+              "z": -0.762122193220784,
+              "rotation": 0,
+              "width": 1.0235801719169655,
+              "depth": 0.9679508147475651,
+              "height": 1.05,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-26",
+              "assetId": "bed",
+              "x": 10.814347033731417,
+              "z": -8.817253111349947,
+              "rotation": 0,
+              "width": 0.7788110003716041,
+              "depth": 1.3684821863672472,
+              "height": 0.65,
+              "materialId": "stone",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-27",
+              "assetId": "bed",
+              "x": 11.732231427026521,
+              "z": -8.884008339953226,
+              "rotation": 0,
+              "width": 0.767685128937724,
+              "depth": 1.2349717291606865,
+              "height": 0.65,
+              "materialId": "stone",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-28",
+              "assetId": "cabinet",
+              "x": 10.997923912390437,
+              "z": -6.658834053177215,
+              "rotation": 0,
+              "width": 1.3462304434994872,
+              "depth": 0.6564264145989235,
+              "height": 2.4,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-29",
+              "assetId": "bookcase",
+              "x": 12.544420041699766,
+              "z": -6.831285060402356,
+              "rotation": 0,
+              "width": 1.6577548436481286,
+              "depth": 0.31152440014864163,
+              "height": 2,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-30",
+              "assetId": "table",
+              "x": 13.12296535626153,
+              "z": -8.422284675447205,
+              "rotation": 0,
+              "width": 0.47841247165684253,
+              "depth": 2.1584190581727314,
+              "height": 0.75,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-31",
+              "assetId": "bookcase",
+              "x": 12.572234720284467,
+              "z": -6.408501945914914,
+              "rotation": 0,
+              "width": 1.5798737436109682,
+              "depth": 0.31152440014864163,
+              "height": 1.2,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-32",
+              "assetId": "chair",
+              "x": 11.887993627100842,
+              "z": -4.617236645060224,
+              "rotation": 0,
+              "width": 0.47841247165684253,
+              "depth": 0.4895383430907226,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-33",
+              "assetId": "cabinet",
+              "x": 8.605861554106225,
+              "z": -4.6728660022296244,
+              "rotation": 0,
+              "width": 2.236300158209892,
+              "depth": 0.6007970574295232,
+              "height": 2.5,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-34",
+              "assetId": "cabinet",
+              "x": 7.788110003716041,
+              "z": -3.437894273068938,
+              "rotation": 0,
+              "width": 0.6007970574295232,
+              "depth": 1.86914640089185,
+              "height": 2.5,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-35",
+              "assetId": "table",
+              "x": 9.390235490194769,
+              "z": -3.80504803038698,
+              "rotation": 0,
+              "width": 0.6007970574295232,
+              "depth": 1.0013284290492053,
+              "height": 0.75,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-36",
+              "assetId": "chair",
+              "x": 8.911823018537927,
+              "z": -3.8606773875563802,
+              "rotation": 0,
+              "width": 0.4450348573552023,
+              "depth": 0.4450348573552023,
+              "height": 0.8,
+              "materialId": "oak",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-37",
+              "assetId": "bed",
+              "x": 11.793423719912862,
+              "z": -1.9247757580612501,
+              "rotation": 90,
+              "width": 1.8246429151563297,
+              "depth": 1.89139814375961,
+              "height": 0.6,
+              "materialId": "stone",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-38",
+              "assetId": "bath",
+              "x": 7.0871801033815975,
+              "z": -8.833941918500766,
+              "rotation": 90,
+              "width": 1.312852829197847,
+              "depth": 0.6675522860328035,
+              "height": 0.56,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-39",
+              "assetId": "toilet",
+              "x": 7.7658582608482805,
+              "z": -9.145466318649408,
+              "rotation": 0,
+              "width": 0.4227831144874422,
+              "depth": 0.7343075146360839,
+              "height": 0.75,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-40",
+              "assetId": "basin",
+              "x": 8.639239168407865,
+              "z": -9.240036225837388,
+              "rotation": 0,
+              "width": 0.8121886146732443,
+              "depth": 0.5229159573923627,
+              "height": 0.85,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-41",
+              "assetId": "bath",
+              "x": 7.0871801033815975,
+              "z": -7.170624139135698,
+              "rotation": 90,
+              "width": 1.524244386441568,
+              "depth": 0.6675522860328035,
+              "height": 0.56,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-42",
+              "assetId": "toilet",
+              "x": 7.921620460922601,
+              "z": -7.58228138218926,
+              "rotation": 0,
+              "width": 0.4450348573552023,
+              "depth": 0.7231816432022038,
+              "height": 0.75,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-43",
+              "assetId": "basin",
+              "x": 8.761623754180546,
+              "z": -6.8702256104209365,
+              "rotation": 90,
+              "width": 1.0569577862186055,
+              "depth": 0.567419443127883,
+              "height": 0.85,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-44",
+              "assetId": "toilet",
+              "x": 7.832613489451561,
+              "z": -2.047160343833931,
+              "rotation": 0,
+              "width": 0.4450348573552023,
+              "depth": 0.6453005431650434,
+              "height": 0.75,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-45",
+              "assetId": "basin",
+              "x": 9.44586484736417,
+              "z": -2.0082197938153508,
+              "rotation": 90,
+              "width": 0.7231816432022038,
+              "depth": 0.4895383430907226,
+              "height": 0.85,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-46",
+              "assetId": "basin",
+              "x": 9.44586484736417,
+              "z": -1.2015941148590463,
+              "rotation": 90,
+              "width": 0.756559257503844,
+              "depth": 0.4895383430907226,
+              "height": 0.85,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            },
+            {
+              "id": "object-47",
+              "assetId": "bath",
+              "x": 9.006392925725907,
+              "z": 0.6397376074481034,
+              "rotation": 0,
+              "width": 1.4352374149705276,
+              "depth": 0.6341746717311634,
+              "height": 0.56,
+              "materialId": "plaster",
+              "elevation": 0,
+              "hostId": null,
+              "installation": "none",
+              "controls": [],
+              "targets": [],
+              "media": null,
+              "deviceState": null
+            }
+          ]
+        },
+        "zones": [],
+        "templateId": null,
+        "elements": [
+          {
+            "id": "element-1",
+            "kind": "column",
+            "x": 4.639488387927984,
+            "z": -10.130105940547793,
+            "width": 1.2906010863300867,
+            "depth": 1.1904682434251663,
+            "height": 3.3,
+            "elevation": 0,
+            "rotation": 0,
+            "materialId": "plaster"
+          },
+          {
+            "id": "element-2",
+            "kind": "column",
+            "x": 12.855944441848408,
+            "z": -10.180172362000253,
+            "width": 1.2349717291606865,
+            "depth": 1.2015941148590463,
+            "height": 3.3,
+            "elevation": 0,
+            "rotation": 0,
+            "materialId": "plaster"
+          },
+          {
+            "id": "element-3",
+            "kind": "column",
+            "x": 4.6283625164941045,
+            "z": 0.4951012788076626,
+            "width": 1.2015941148590463,
+            "depth": 1.1904682434251663,
+            "height": 3.3,
+            "elevation": 0,
+            "rotation": 0,
+            "materialId": "plaster"
+          },
+          {
+            "id": "element-4",
+            "kind": "column",
+            "x": 12.855944441848408,
+            "z": 0.4561607287890824,
+            "width": 1.2349717291606865,
+            "depth": 1.2683493434623268,
+            "height": 3.3,
+            "elevation": 0,
+            "rotation": 0,
+            "materialId": "plaster"
+          }
+        ],
+        "groups": [],
+        "editor": {
+          "locked": [],
+          "hidden": []
+        },
+        "constraints": []
+      }
+    ]
+  },
+  "assets": [],
+  "underlays": [],
+  "materials": {
+    "format": "lumiere-materials",
+    "version": 2,
+    "materials": []
+  },
+  "ifc": null,
+  "sheets": null,
+  "frame": {
+    "format": "lumiere-frame-2d",
+    "version": 1,
+    "name": "尚未建立分析模型",
+    "nodes": [],
+    "members": [],
+    "displacementLimitMm": 10
+  },
+  "reference": null,
+  "captureContext": null
+}

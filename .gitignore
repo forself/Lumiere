@@ -46,7 +46,9 @@ __pycache__/
 *.pt
 *.onnx
 *.ckpt
-# Private residential case: kept locally, excluded before the first commit
+# Local legacy preview, duplicate generators and case-specific checks.
+# Canonical generated models/materials are published as optional demos/ examples.
+# The original floorplan image below remains excluded.
 /src/frontend/app.js
 /src/frontend/scene/
 /src/frontend/navigation-spaces.js

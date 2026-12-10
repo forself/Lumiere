@@ -1,0 +1,79 @@
+{
+  "format": "lumiere-reference-review-job",
+  "version": 1,
+  "id": "review-current",
+  "width": 1280,
+  "height": 720,
+  "levelId": null,
+  "channels": [
+    "scene",
+    "source",
+    "overlay",
+    "wireframe",
+    "ids"
+  ],
+  "roi": null,
+  "camera": {
+    "format": "lumiere-reference-camera",
+    "version": 1,
+    "width": 1280,
+    "height": 720,
+    "focal": 500,
+    "cx": 625.4681638176429,
+    "cy": 418.18992083767745,
+    "position": [
+      0,
+      1.0481007916232254,
+      2.220446049250313e-16
+    ],
+    "target": [
+      0,
+      1.0481007916232254,
+      -0.9999999999999998
+    ]
+  },
+  "view": {
+    "position": [
+      0,
+      1.0481007916232254,
+      2.220446049250313e-16
+    ],
+    "quaternion": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "target": [
+      0,
+      1.0481007916232254,
+      -0.9999999999999998
+    ],
+    "fov": 91.62890395933267,
+    "viewport": [
+      493.5,
+      396.66668701171875
+    ],
+    "levelId": null,
+    "roof": false,
+    "referenceCamera": {
+      "format": "lumiere-reference-camera",
+      "version": 1,
+      "width": 1280,
+      "height": 720,
+      "focal": 500,
+      "cx": 625.4681638176429,
+      "cy": 418.18992083767745,
+      "position": [
+        0,
+        1.0481007916232254,
+        2.220446049250313e-16
+      ],
+      "target": [
+        0,
+        1.0481007916232254,
+        -0.9999999999999998
+      ]
+    }
+  }
+}

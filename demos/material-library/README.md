@@ -18,3 +18,9 @@ Color is sRGB. Normal maps use the OpenGL convention; normal/roughness/metalness
 The source artifacts are the identically named files in the historical `material-library-20261110` local collection. The tracked generator is `scripts/generate-material-library-demo.mjs`, using `catalog.js` and `material-library.js`. It writes to an ignored generation directory; these committed samples remain directly loadable without running it.
 
 Built-in materials need only stable `materialId` values in a building. Imported custom image channels need their material pack or a complete project when saving edits. Materials change appearance; collision/traversability remain separate. The images are procedural illustrations, not measured real-product PBR scans or source-photo projections. Raw PNGs and embedded packs intentionally provide both editable image files and one-file import packages.
+
+## Complete editable project
+
+[material-sample-project.lumiere](material-sample-project.lumiere) is a `lumiere-project` version 2 with building version 10; load it through **Open complete project** or **Load scene**. Original artifact: `material-library-20261110/browser-material-pack.lumiere`.
+
+All model/material data is retained, including 16 embedded material channel(s). No original floorplan image is present. This saved project is an optional nondefault example.

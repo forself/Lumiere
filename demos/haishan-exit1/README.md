@@ -12,4 +12,10 @@ Load [`haishan-exit1.building.json`](haishan-exit1.building.json) through the de
 
 The visible Exit 1 and surrounding street context are reconstructed with editable catalog pieces. Elevations and detail contain visual estimates. The escalator is a geometric illustration; a complete underground station and hidden school interiors are not represented.
 
-The editable model is provided without source images. Original photographs, Street View screenshots, map images, PDF/floorplan crops, capture/review attachments, caches, and bundled HTML runtimes are omitted. Source links identify the modeling evidence and do not grant a license to redistribute external imagery. Numeric geometry is an illustrative reconstruction, not a current survey or an assertion of access rights.
+The editable model is provided without source images. The plain building JSON contains no image attachments. The optional saved project described below retains its original non-floorplan references. Original floorplan source images/PDF/crops are omitted; generated geometry and materials remain included. Source links identify the modeling evidence and do not grant a license to redistribute external imagery. Numeric geometry is an illustrative reconstruction, not a current survey or an assertion of access rights.
+
+## Complete editable project
+
+[haishan-exit1.lumiere](haishan-exit1.lumiere) is a `lumiere-project` version 2 with building version 10; load it through **Open complete project** or **Load scene**. Original artifact: `haishan-exit1-20261119/haishan-exit1.lumiere`.
+
+The project retains 1 non-floorplan map underlay(s), its non-floorplan reference photograph where present, and all generated model/material data. Original attribution/provenance remains applicable to the respective source records; the generic public startup does not load this example automatically.

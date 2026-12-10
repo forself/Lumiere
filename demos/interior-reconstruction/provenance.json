@@ -1,0 +1,37 @@
+{
+  "format": "lumiere-example-provenance",
+  "version": 1,
+  "example": "interior-reconstruction",
+  "files": [
+    {
+      "path": "demos/interior-reconstruction/building.json",
+      "sourceArtifact": "interior-reconstruction-v2/design.json",
+      "sourceSha256": "2a1e47d467c955927dabfb9ccdec8581dc5bc67fa8312596161efbb6074a6d4d",
+      "sha256": "2a1e47d467c955927dabfb9ccdec8581dc5bc67fa8312596161efbb6074a6d4d",
+      "bytes": 177131
+    },
+    {
+      "path": "demos/interior-reconstruction/reference-photo.png",
+      "sourceArtifact": "interior-reconstruction-v2/source.png",
+      "sourceSha256": "449907ae50dc95f215805d774133cedadb753c33524400181d265f2a1964ab19",
+      "sha256": "449907ae50dc95f215805d774133cedadb753c33524400181d265f2a1964ab19",
+      "bytes": 68612
+    },
+    {
+      "path": "demos/interior-reconstruction/camera.json",
+      "sourceArtifact": "interior-reconstruction-v2/camera.json",
+      "sourceSha256": "49da4dd6d718e23627da864a872a264af8ac191c746733b5fb349bc7af27ae5d",
+      "sha256": "49da4dd6d718e23627da864a872a264af8ac191c746733b5fb349bc7af27ae5d",
+      "bytes": 278
+    }
+  ],
+  "originalFloorplanIncluded": false,
+  "referencePhoto": {
+    "kind": "room photograph",
+    "bytes": 68612,
+    "sha256": "449907ae50dc95f215805d774133cedadb753c33524400181d265f2a1964ab19",
+    "visualInspection": "Interior room photograph, not a floorplan",
+    "embeddedInProject": false
+  },
+  "sourcePolicy": "Generated case geometry/materials and non-floorplan photo references are included. Original floorplan source files, raster images, PDFs, and crops are excluded. Existing source-photo provenance is preserved; no new license grant is asserted."
+}

@@ -12,6 +12,12 @@ Load [`population-pie.json`](population-pie.json) through the designer's **Open 
 
 All sectors share a radius and thickness; angles encode unrounded population proportions. Rounded display percentages may sum to 100.02%. Editing sector geometry does not rewrite population values. This is a historical example, not a live data feed.
 
-The editable model is provided without source images. Original photographs, Street View screenshots, map images, PDF/floorplan crops, capture/review attachments, caches, and bundled HTML runtimes are omitted. Source links identify the modeling evidence and do not grant a license to redistribute external imagery. Numeric geometry is an illustrative reconstruction, not a current survey or an assertion of access rights.
+The editable model is provided without source images. The plain building JSON contains no image attachments. The optional saved project described below retains its original non-floorplan references. Original floorplan source images/PDF/crops are omitted; generated geometry and materials remain included. Source links identify the modeling evidence and do not grant a license to redistribute external imagery. Numeric geometry is an illustrative reconstruction, not a current survey or an assertion of access rights.
 
 The included CSV, `population-data.json`, and chart index retain the numeric snapshot and source mapping. The original ODS/extraction cache is omitted; its source URL and recorded SHA-256 remain provenance. No additional redistribution grant for the external source document is asserted.
+
+## Complete editable project
+
+[population-pie.lumiere](population-pie.lumiere) is a `lumiere-project` version 2 with building version 10; load it through **Open complete project** or **Load scene**. Original artifact: `population-pie-20261110/population-pie.lumiere`.
+
+All model/material data is retained, including 0 embedded material channel(s). No original floorplan image is present. This saved project is an optional nondefault example.

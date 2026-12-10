@@ -19,7 +19,8 @@
         "generator": "generate-dihua-revision-1.mjs",
         "basis": "AI interpretation of the Dihua Street Google Street View observation, panorama `GMmOD4pRR42o48uaXEPdMg`. [Source observation](https://www.google.com/maps/@?api=1&map_action=pano&pano=GMmOD4pRR42o48uaXEPdMg)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "ntu-palm-boulevard",
@@ -37,7 +38,8 @@
         "generator": "generate-ntu-palm-test.mjs",
         "basis": "AI interpretation of Google Street View panorama `pVdiBsxzN4IrxnDw1yAfag`. [Source observation](https://www.google.com/maps/@?api=1&map_action=pano&pano=pVdiBsxzN4IrxnDw1yAfag)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "ntub-gate",
@@ -55,7 +57,8 @@
         "generator": "generate-ntub-gate.mjs",
         "basis": "Google Street View panorama `W0Nme-NsWZYno8To2eAY0Q` (displayed capture date May 2025), and [OpenStreetMap gate node 9269162349](https://www.openstreetmap.org/node/9269162349). Map-derived geometry: (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "haishan-exit1",
@@ -73,7 +76,8 @@
         "generator": "generate-haishan-exit1.mjs",
         "basis": "Google Maps contributor panorama `CIHM0ogKEICAgICK0MvElwE` (March 2021), [station exit information](https://web.metro.taipei/pages2026/WebStation/079/1), and [OpenStreetMap Exit 1 node 2820050058](https://www.openstreetmap.org/node/2820050058). Map-derived geometry: (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "web-apartment",
@@ -91,7 +95,8 @@
         "generator": "generate-web-apartment.mjs",
         "basis": "Crest Nicholson Upper Longcross Apartment 1A / Type A1 marketing brochure, page 6. [Source brochure](https://www.crestnicholson.com/uploads/pdf/media/brochures/20959-development-brochure.pdf)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "fuyang-alley",
@@ -107,9 +112,10 @@
       "provenance": {
         "artifact": "urban-alley-20261118/fuyang-alley.building.json",
         "generator": "generate-urban-alley.mjs",
-        "basis": "Visual interpretation of [FuYang Street Lane 152, Taipei](https://commons.wikimedia.org/wiki/File:FuYang_Street_Lane_152,_Taipei.jpg), Kiyoteru Awaji, January 24 2021, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the photograph itself is omitted. Centerline source: [OpenStreetMap way 50212679](https://www.openstreetmap.org/way/50212679), (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
+        "basis": "Visual interpretation of [FuYang Street Lane 152, Taipei](https://commons.wikimedia.org/wiki/File:FuYang_Street_Lane_152,_Taipei.jpg), Kiyoteru Awaji, January 24 2021, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the plain building omits the photograph; the optional saved project retains its reference image. Centerline source: [OpenStreetMap way 50212679](https://www.openstreetmap.org/way/50212679), (c) OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "population-bars",
@@ -127,7 +133,8 @@
         "generator": "generate-population-chart.mjs",
         "basis": "Ministry of the Interior household-registration population, end of October 2026, 22 counties/cities. [Official source](https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "population-pie",
@@ -145,7 +152,8 @@
         "generator": "generate-population-pie.mjs",
         "basis": "The same end-of-October-2026 Ministry of the Interior population snapshot as the bar example. [Official source](https://www.ris.gov.tw/info-popudata/app/awFastDownload/view?type=ods&m4c=m0s1&d5c=11510)."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "vehicle-showroom",
@@ -163,7 +171,8 @@
         "generator": "catalog-based vehicle showroom generation",
         "basis": "Project-owned parametric vehicle catalog; no external mesh or photograph."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "heavy-vehicles",
@@ -181,7 +190,8 @@
         "generator": "catalog-based vehicle showroom generation",
         "basis": "Project-owned parametric vehicle catalog; no external mesh or photograph."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "motorcycles",
@@ -199,7 +209,8 @@
         "generator": "catalog-based vehicle showroom generation",
         "basis": "Project-owned parametric vehicle catalog; no external mesh or photograph."
       },
-      "attachmentsIncluded": false
+      "attachmentsIncluded": false,
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-samples",
@@ -216,7 +227,8 @@
         "artifact": "material-library-20261110/material-samples.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-scenes-fabric",
@@ -232,7 +244,8 @@
         "artifact": "material-library-20261110/scenes/fabric.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-scenes-glass",
@@ -248,7 +261,8 @@
         "artifact": "material-library-20261110/scenes/glass.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-scenes-metal",
@@ -264,7 +278,8 @@
         "artifact": "material-library-20261110/scenes/metal.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-scenes-plastic",
@@ -280,7 +295,8 @@
         "artifact": "material-library-20261110/scenes/plastic.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-scenes-wall",
@@ -296,7 +312,8 @@
         "artifact": "material-library-20261110/scenes/wall.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-fabric-1",
@@ -312,7 +329,8 @@
         "artifact": "material-library-20261110/packs/fabric-1.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-fabric-2",
@@ -328,7 +346,8 @@
         "artifact": "material-library-20261110/packs/fabric-2.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-glass-1",
@@ -344,7 +363,8 @@
         "artifact": "material-library-20261110/packs/glass-1.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-metal-1",
@@ -360,7 +380,8 @@
         "artifact": "material-library-20261110/packs/metal-1.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-metal-2",
@@ -376,7 +397,8 @@
         "artifact": "material-library-20261110/packs/metal-2.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-plastic-1",
@@ -392,7 +414,8 @@
         "artifact": "material-library-20261110/packs/plastic-1.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-plastic-2",
@@ -408,7 +431,8 @@
         "artifact": "material-library-20261110/packs/plastic-2.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-wall-1",
@@ -424,7 +448,8 @@
         "artifact": "material-library-20261110/packs/wall-1.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "material-packs-wall-2",
@@ -440,7 +465,8 @@
         "artifact": "material-library-20261110/packs/wall-2.json",
         "generator": "scripts/generate-material-library-demo.mjs",
         "basis": "Fixed project-owned procedural material generator"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "ntub-direct",
@@ -469,7 +495,8 @@
         "artifactCollection": "ntub-direct-20261119",
         "geometryCopiedWithoutReconstruction": true,
         "viewerChanges": "Removed photo/map-image overlays; uses byte-identical application import map and existing pinned npm dependencies"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "fuzhong-direct",
@@ -499,7 +526,8 @@
         "artifactCollection": "newtaipei-metro-20261119",
         "geometryCopiedWithoutReconstruction": true,
         "viewerChanges": "Removed photo/map-image overlays; uses byte-identical application import map and existing pinned npm dependencies"
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "street-visual-inference",
@@ -517,7 +545,8 @@
         "artifact": "street-visual-inference/street-design.json",
         "generator": "generate-street-visual-inference.mjs",
         "basis": "Four user-provided street photographs informed this historical scene; those photographs and their capture/review records are not included."
-      }
+      },
+      "originalFloorplanIncluded": false
     },
     {
       "id": "taipei-street-photo",
@@ -534,10 +563,458 @@
       "provenance": {
         "artifact": "street-photo-vr-20261109/building.json",
         "generator": "generate-street-photo-vr.mjs",
-        "basis": "Photograph: Holly Cheng, [Taipei street scene.jpg on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Taipei_street_scene.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The source photograph and SAM masks/overlays are not included."
+        "basis": "Photograph: Holly Cheng, [Taipei street scene.jpg on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Taipei_street_scene.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The optional saved project retains the non-floorplan source photograph; masks/overlays are not copied separately."
       },
       "derivedVisualArtifactLicense": "CC-BY-SA-3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalFloorplanIncluded": false
+    },
+    {
+      "id": "ntub-gate-project",
+      "title": "ntub-gate saved project",
+      "path": "ntub-gate/ntub-gate.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 597770,
+      "sha256": "bdfb94b9344405d74eb39fb071f7713aea6248aff1dcb036926ba36f6f2f2af8",
+      "attachmentsIncluded": true,
+      "sourcePhotoReferenceIncluded": true,
+      "underlaysIncluded": 1,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "ntub-gate-20261118/ntub-gate.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "haishan-exit1-project",
+      "title": "haishan-exit1 saved project",
+      "path": "haishan-exit1/haishan-exit1.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 3027230,
+      "sha256": "febbff8ca4ca2a24f68d7ff22f193c6475abadd62464754e83da9a1125f1c16f",
+      "attachmentsIncluded": true,
+      "sourcePhotoReferenceIncluded": true,
+      "underlaysIncluded": 1,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "haishan-exit1-20261119/haishan-exit1.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "fuyang-alley-project",
+      "title": "fuyang-alley saved project",
+      "path": "fuyang-alley/fuyang-alley.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 722687,
+      "sha256": "5a80e32f8382a57fcd9a80c2da55814c2dd95be1ab7c1273685fb4b324281a34",
+      "attachmentsIncluded": true,
+      "sourcePhotoReferenceIncluded": true,
+      "underlaysIncluded": 1,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "urban-alley-20261118/fuyang-alley.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "web-apartment-project",
+      "title": "web-apartment saved project",
+      "path": "web-apartment/apartment-1a.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 14049,
+      "sha256": "456dcaedd3e8dbc835aad1efd28254535995ec38d93cc431b3ff88d601165727",
+      "attachmentsIncluded": false,
+      "sourcePhotoReferenceIncluded": false,
+      "underlaysIncluded": 0,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [
+        {
+          "field": "$.underlays[0].data",
+          "reason": "Original marketing floorplan crop",
+          "decodedSha256": "22a41a67750c5afe14aa33b6d79c25d78f561ce5da048f38a3c4f900e4fde8f5"
+        }
+      ],
+      "provenance": {
+        "artifact": "web-apartment-20261112/apartment-1a.lumiere",
+        "changes": "Removed only original floorplan underlays"
+      }
+    },
+    {
+      "id": "population-bars-project",
+      "title": "population-bars saved project",
+      "path": "population-bars/population-3d.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 61823,
+      "sha256": "a452953d0ff9136a0ebf2161c9fdbc5c1fd4e772fd9a41f7b8fd8fa4a0b94401",
+      "attachmentsIncluded": false,
+      "sourcePhotoReferenceIncluded": false,
+      "underlaysIncluded": 0,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "population-chart-20261110/population-3d.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "population-pie-project",
+      "title": "population-pie saved project",
+      "path": "population-pie/population-pie.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 56819,
+      "sha256": "167db7b910ef57d3dc80b3c4795faa86a56597b9b530a97800c4d408e47523e1",
+      "attachmentsIncluded": false,
+      "sourcePhotoReferenceIncluded": false,
+      "underlaysIncluded": 0,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "population-pie-20261110/population-pie.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "material-library-project",
+      "title": "material-library saved project",
+      "path": "material-library/material-sample-project.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 643449,
+      "sha256": "136aa7c5c9f92770b07a741fae1a634253e279aa606972ea29ec996bf5dc7892",
+      "attachmentsIncluded": true,
+      "sourcePhotoReferenceIncluded": false,
+      "underlaysIncluded": 0,
+      "materialChannelsIncluded": 16,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "material-library-20261110/browser-material-pack.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "taipei-street-photo-project",
+      "title": "taipei-street-photo saved project",
+      "path": "taipei-street-photo/street-photo.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 1388584,
+      "sha256": "59b5de338ae0dd57be31249f8e519343655189ef5deb130a2d9d44d2ec37171b",
+      "attachmentsIncluded": true,
+      "sourcePhotoReferenceIncluded": true,
+      "underlaysIncluded": 0,
+      "materialChannelsIncluded": 0,
+      "originalFloorplanIncluded": false,
+      "originalFloorplanAttachmentsRemoved": [],
+      "provenance": {
+        "artifact": "street-photo-vr-20261109/street-photo.lumiere",
+        "changes": "Byte-identical original saved project; generated geometry/materials and non-floorplan photo/map references retained"
+      }
+    },
+    {
+      "id": "interior-reconstruction",
+      "title": "Generated interior reconstruction",
+      "path": "interior-reconstruction/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 177131,
+      "sha256": "2a1e47d467c955927dabfb9ccdec8581dc5bc67fa8312596161efbb6074a6d4d",
+      "originalFloorplanIncluded": false,
+      "sourcePhotoReferenceIncluded": false,
+      "attachmentsIncluded": false,
+      "provenance": {
+        "record": "interior-reconstruction/provenance.json",
+        "basis": "Existing generated interior/workbench artifacts; room photograph is not a floorplan"
+      },
+      "supportingFiles": [
+        "interior-reconstruction/reference-photo.png",
+        "interior-reconstruction/camera.json"
+      ]
+    },
+    {
+      "id": "agent-workbench-building",
+      "title": "Workbench generated building",
+      "path": "agent-workbench/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 177132,
+      "sha256": "f3b1a6ce333119927859f2fee07b5e0f9b86c0b4b74f662e01c018d62c82584d",
+      "originalFloorplanIncluded": false,
+      "sourcePhotoReferenceIncluded": false,
+      "attachmentsIncluded": false,
+      "provenance": {
+        "record": "agent-workbench/provenance.json",
+        "basis": "Existing generated interior/workbench artifacts; room photograph is not a floorplan"
+      },
+      "supportingFiles": []
+    },
+    {
+      "id": "agent-workbench-project",
+      "title": "Workbench saved project",
+      "path": "agent-workbench/designer-project.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 311879,
+      "sha256": "acbabed062317df5ef904bb17ebe351be48d8cb1727d44c6cd3a4b7fe1862f4a",
+      "originalFloorplanIncluded": false,
+      "sourcePhotoReferenceIncluded": true,
+      "attachmentsIncluded": true,
+      "provenance": {
+        "record": "agent-workbench/provenance.json",
+        "basis": "Existing generated interior/workbench artifacts; room photograph is not a floorplan"
+      },
+      "supportingFiles": []
+    },
+    {
+      "id": "agent-workbench-workspace",
+      "title": "Workbench saved capture workspace",
+      "path": "agent-workbench/workspace.json",
+      "loadType": "capture-workspace",
+      "format": "lumiere-capture-workspace",
+      "formatVersion": 1,
+      "buildingVersion": 10,
+      "bytes": 360095,
+      "sha256": "74c032c6b5c1a5a07ca45063200357b0518ed2ba2456ae2cddacd4c1b7ff722a",
+      "originalFloorplanIncluded": false,
+      "sourcePhotoReferenceIncluded": true,
+      "attachmentsIncluded": true,
+      "provenance": {
+        "record": "agent-workbench/provenance.json",
+        "basis": "Existing generated interior/workbench artifacts; room photograph is not a floorplan"
+      },
+      "supportingFiles": [
+        "agent-workbench/capture.json",
+        "agent-workbench/command-template.json",
+        "agent-workbench/review-template.json",
+        "agent-workbench/fixed-view-job.json"
+      ]
+    },
+    {
+      "id": "generated-residence",
+      "title": "Generated residence: original detailed editable scene",
+      "path": "residence/residence.scene.json",
+      "loadType": "scene-document",
+      "format": "lumiere-scene",
+      "formatVersion": 1,
+      "buildingVersion": null,
+      "bytes": 5720292,
+      "sha256": "448731e7dfbeb8f2855f8c56112d95254537dac7c98c1cf897345b82e2f7e8d6",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "src/frontend/scene/residence.scene.json",
+        "changes": "Original generated data copied without reconstruction"
+      },
+      "entityCount": 531,
+      "nodeCount": 3031,
+      "textureCount": 29,
+      "page": "#/scene",
+      "generatedTextureDataRetained": true
+    },
+    {
+      "id": "pdf-plan-rebuild-building",
+      "title": "Generated pdf-plan-rebuild building",
+      "path": "pdf-plan-rebuild/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 94294,
+      "sha256": "130d658f5c2093cc952f3ef8d2803eadae5f610c6a26af83eea1400d34e84cce",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-rebuild-20261109/A-D-11-building.json",
+        "changes": "Original generated data copied without reconstruction"
+      },
+      "supportingFiles": [
+        "pdf-plan-rebuild/generated-plan.svg"
+      ]
+    },
+    {
+      "id": "pdf-plan-rebuild-project",
+      "title": "Generated pdf-plan-rebuild saved project",
+      "path": "pdf-plan-rebuild/project-without-source-plan.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 101434,
+      "sha256": "da9dc879d6fa48a99f583353e6100cb4a9d553ec55ecece7664ad5033dda14b1",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-rebuild-20261109/A-D-11-rebuilt.lumiere",
+        "changes": "Removed only original floorplan underlay; every other project field preserved"
+      },
+      "underlaysIncluded": 0,
+      "originalFloorplanAttachmentsRemoved": [
+        {
+          "field": "$.underlays[0]",
+          "decodedSha256": "8ccfed0adf9c399949c9de2020d6ef8549c1b4a7971b5d2fd905a9bd429bc6d8"
+        }
+      ]
+    },
+    {
+      "id": "pdf-plan-fresh-building",
+      "title": "Generated pdf-plan-fresh building",
+      "path": "pdf-plan-fresh/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 64952,
+      "sha256": "9d330890a1e7fb6c0e2c7d7bfa9bb0da65c7656713d25f1d9354b6871740bf4f",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-fresh-20261109/A-D-11-fresh-building.json",
+        "changes": "Original generated data copied without reconstruction"
+      },
+      "supportingFiles": [
+        "pdf-plan-fresh/generated-plan.svg"
+      ]
+    },
+    {
+      "id": "pdf-plan-fresh-project",
+      "title": "Generated pdf-plan-fresh saved project",
+      "path": "pdf-plan-fresh/project-without-source-plan.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 69988,
+      "sha256": "7d27a8284f56483119dcd75b116d38bb44912b8855dc45c96cc50e646bf98226",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-fresh-20261109/A-D-11-fresh.lumiere",
+        "changes": "Removed only original floorplan underlay; every other project field preserved"
+      },
+      "underlaysIncluded": 0,
+      "originalFloorplanAttachmentsRemoved": [
+        {
+          "field": "$.underlays[0]",
+          "decodedSha256": "8ccfed0adf9c399949c9de2020d6ef8549c1b4a7971b5d2fd905a9bd429bc6d8"
+        }
+      ]
+    },
+    {
+      "id": "pdf-plan-balcony-doors-building",
+      "title": "Generated pdf-plan-balcony-doors building",
+      "path": "pdf-plan-balcony-doors/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 65193,
+      "sha256": "69e73a1ee6b182074eb92943c8dfe55b8812f5da92718eb855592fb7f51f538e",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-balcony-doors-20261109/A-D-11-fresh-building.json",
+        "changes": "Original generated data copied without reconstruction"
+      },
+      "supportingFiles": [
+        "pdf-plan-balcony-doors/generated-plan.svg"
+      ]
+    },
+    {
+      "id": "pdf-plan-balcony-doors-project",
+      "title": "Generated pdf-plan-balcony-doors saved project",
+      "path": "pdf-plan-balcony-doors/project-without-source-plan.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 70249,
+      "sha256": "5eb00af6afd0af72d9426afd73ceb6e4ef02088c54cb21ada76384ac946a9d79",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-balcony-doors-20261109/A-D-11-fresh.lumiere",
+        "changes": "Removed only original floorplan underlay; every other project field preserved"
+      },
+      "underlaysIncluded": 0,
+      "originalFloorplanAttachmentsRemoved": [
+        {
+          "field": "$.underlays[0]",
+          "decodedSha256": "8ccfed0adf9c399949c9de2020d6ef8549c1b4a7971b5d2fd905a9bd429bc6d8"
+        }
+      ]
+    },
+    {
+      "id": "pdf-plan-ground-up-building",
+      "title": "Generated pdf-plan-ground-up building",
+      "path": "pdf-plan-ground-up/building.json",
+      "loadType": "building",
+      "format": "lumiere-building",
+      "formatVersion": 10,
+      "buildingVersion": 10,
+      "bytes": 74283,
+      "sha256": "2f522268f26303efef1d652176d31f5b02ce3410b0c98bbba2e72e4f8789930c",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-ground-up-20261109/A-D-11-fresh-building.json",
+        "changes": "Original generated data copied without reconstruction"
+      },
+      "supportingFiles": [
+        "pdf-plan-ground-up/generated-plan.svg"
+      ]
+    },
+    {
+      "id": "pdf-plan-ground-up-project",
+      "title": "Generated pdf-plan-ground-up saved project",
+      "path": "pdf-plan-ground-up/project-without-source-plan.lumiere",
+      "loadType": "project",
+      "format": "lumiere-project",
+      "formatVersion": 2,
+      "buildingVersion": 10,
+      "bytes": 80031,
+      "sha256": "2456eb6a7c49e7634bb0af68880e1436a1bf9665a49614806eddde325125698b",
+      "originalFloorplanIncluded": false,
+      "provenance": {
+        "artifact": "pdf-plan-ground-up-20261109/A-D-11-fresh.lumiere",
+        "changes": "Removed only original floorplan underlay; every other project field preserved"
+      },
+      "underlaysIncluded": 0,
+      "originalFloorplanAttachmentsRemoved": [
+        {
+          "field": "$.underlays[0]",
+          "decodedSha256": "8ccfed0adf9c399949c9de2020d6ef8549c1b4a7971b5d2fd905a9bd429bc6d8"
+        }
+      ]
     }
   ],
   "existingCollections": [
@@ -566,146 +1043,187 @@
   "coverage": {
     "included": [
       {
+        "collection": "agent-workbench",
+        "publishedDirectory": "agent-workbench/",
+        "loadTypes": [
+          "building",
+          "capture-workspace",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
         "collection": "dihua",
-        "status": "included-native-data",
         "publishedDirectory": "dihua/",
-        "historicalArtifacts": [
-          "google-streetview-dihua/revision-1/design.json"
+        "loadTypes": [
+          "building"
         ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "ntu-palm-boulevard",
-        "status": "included-native-data",
-        "publishedDirectory": "ntu-palm-boulevard/",
-        "historicalArtifacts": [
-          "ntu-palm-boulevard/design.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "ntub-gate",
-        "status": "included-native-data",
-        "publishedDirectory": "ntub-gate/",
-        "historicalArtifacts": [
-          "ntub-gate-20261118/ntub-gate.building.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "haishan-exit1",
-        "status": "included-native-data",
-        "publishedDirectory": "haishan-exit1/",
-        "historicalArtifacts": [
-          "haishan-exit1-20261119/haishan-exit1.building.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "web-apartment",
-        "status": "included-native-data",
-        "publishedDirectory": "web-apartment/",
-        "historicalArtifacts": [
-          "web-apartment-20261112/apartment-1a.json"
-        ],
-        "sourceImagesIncluded": false
+        "originalFloorplanIncluded": false
       },
       {
         "collection": "fuyang-alley",
-        "status": "included-native-data",
         "publishedDirectory": "fuyang-alley/",
-        "historicalArtifacts": [
-          "urban-alley-20261118/fuyang-alley.building.json"
+        "loadTypes": [
+          "building",
+          "project"
         ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "population-bars",
-        "status": "included-native-data",
-        "publishedDirectory": "population-bars/",
-        "historicalArtifacts": [
-          "population-chart-20261110/population-3d.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "population-pie",
-        "status": "included-native-data",
-        "publishedDirectory": "population-pie/",
-        "historicalArtifacts": [
-          "population-pie-20261110/population-pie.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "vehicles",
-        "status": "included-native-data",
-        "publishedDirectory": "vehicles/",
-        "historicalArtifacts": [
-          "vehicles/heavy-showroom.json",
-          "vehicles/motorcycles.json",
-          "vehicles/showroom.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "material-library",
-        "status": "included-procedural-data",
-        "publishedDirectory": "material-library/",
-        "historicalArtifacts": [
-          "material-library-20261110/material-samples.json",
-          "material-library-20261110/packs/fabric-1.json",
-          "material-library-20261110/packs/fabric-2.json",
-          "material-library-20261110/packs/glass-1.json",
-          "material-library-20261110/packs/metal-1.json",
-          "material-library-20261110/packs/metal-2.json",
-          "material-library-20261110/packs/plastic-1.json",
-          "material-library-20261110/packs/plastic-2.json",
-          "material-library-20261110/packs/wall-1.json",
-          "material-library-20261110/packs/wall-2.json",
-          "material-library-20261110/scenes/fabric.json",
-          "material-library-20261110/scenes/glass.json",
-          "material-library-20261110/scenes/metal.json",
-          "material-library-20261110/scenes/plastic.json",
-          "material-library-20261110/scenes/wall.json"
-        ],
-        "sourceImagesIncluded": false
-      },
-      {
-        "collection": "ntub-direct",
-        "status": "included-direct-source",
-        "publishedDirectory": "ntub-direct/",
-        "historicalArtifacts": [
-          "ntub-direct-20261119"
-        ],
-        "sourceImagesIncluded": false
+        "originalFloorplanIncluded": false
       },
       {
         "collection": "fuzhong-direct",
-        "status": "included-direct-source",
         "publishedDirectory": "fuzhong-direct/",
-        "historicalArtifacts": [
-          "newtaipei-metro-20261119"
+        "loadTypes": [
+          "direct-three"
         ],
-        "sourceImagesIncluded": false
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "haishan-exit1",
+        "publishedDirectory": "haishan-exit1/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "interior-reconstruction",
+        "publishedDirectory": "interior-reconstruction/",
+        "loadTypes": [
+          "building"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "material-library",
+        "publishedDirectory": "material-library/",
+        "loadTypes": [
+          "building",
+          "material-pack",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "ntu-palm-boulevard",
+        "publishedDirectory": "ntu-palm-boulevard/",
+        "loadTypes": [
+          "building"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "ntub-direct",
+        "publishedDirectory": "ntub-direct/",
+        "loadTypes": [
+          "direct-three"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "ntub-gate",
+        "publishedDirectory": "ntub-gate/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "pdf-plan-balcony-doors",
+        "publishedDirectory": "pdf-plan-balcony-doors/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "pdf-plan-fresh",
+        "publishedDirectory": "pdf-plan-fresh/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "pdf-plan-ground-up",
+        "publishedDirectory": "pdf-plan-ground-up/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "pdf-plan-rebuild",
+        "publishedDirectory": "pdf-plan-rebuild/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "population-bars",
+        "publishedDirectory": "population-bars/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "population-pie",
+        "publishedDirectory": "population-pie/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "residence",
+        "publishedDirectory": "residence/",
+        "loadTypes": [
+          "scene-document"
+        ],
+        "originalFloorplanIncluded": false
       },
       {
         "collection": "street-visual-inference",
-        "status": "included-native-data",
         "publishedDirectory": "street-visual-inference/",
-        "historicalArtifacts": [
-          "street-visual-inference/street-design.json"
+        "loadTypes": [
+          "building"
         ],
-        "sourceImagesIncluded": false
+        "originalFloorplanIncluded": false
       },
       {
         "collection": "taipei-street-photo",
-        "status": "included-native-data",
         "publishedDirectory": "taipei-street-photo/",
-        "historicalArtifacts": [
-          "street-photo-vr-20261109/building.json"
+        "loadTypes": [
+          "building",
+          "project"
         ],
-        "sourceImagesIncluded": false
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "vehicles",
+        "publishedDirectory": "vehicles/",
+        "loadTypes": [
+          "building"
+        ],
+        "originalFloorplanIncluded": false
+      },
+      {
+        "collection": "web-apartment",
+        "publishedDirectory": "web-apartment/",
+        "loadTypes": [
+          "building",
+          "project"
+        ],
+        "originalFloorplanIncluded": false
       }
     ],
     "previouslyCommitted": [
@@ -730,45 +1248,85 @@
         "publishedDirectory": "east-mall-editable/"
       }
     ],
-    "excluded": [
+    "sanitizedOriginalFloorplanAttachments": [
+      {
+        "path": "web-apartment/apartment-1a.lumiere",
+        "removedFields": [
+          "$.underlays[0]"
+        ],
+        "retained": "All generated geometry/components/materials and every other project field"
+      },
+      {
+        "paths": [
+          "pdf-plan-rebuild/project-without-source-plan.lumiere",
+          "pdf-plan-fresh/project-without-source-plan.lumiere",
+          "pdf-plan-balcony-doors/project-without-source-plan.lumiere",
+          "pdf-plan-ground-up/project-without-source-plan.lumiere"
+        ],
+        "removedFields": [
+          "$.underlays[0]"
+        ],
+        "retained": "All generated geometry/components/materials and every other project field"
+      }
+    ],
+    "notDuplicated": [
       {
         "collection": "google-streetview-dihua initial design",
-        "status": "superseded",
-        "reason": "Latest revision-1 native model is included; the earlier duplicate is omitted."
+        "representedBy": "dihua/",
+        "reason": "Revision1 is the selected latest generated example; prior iteration omitted as duplicate."
       },
       {
-        "collection": "street-capture-20261108 and supplement",
-        "status": "superseded-capture-process",
-        "representedBy": "street-visual-inference/",
-        "reason": "The final native street design is included. Source photographs, feature/matching results, capture/calibration workspaces, and intermediate estimates are excluded."
+        "collection": "street-capture-20261108 and street-photo-vr intermediate/replay comparisons",
+        "representedBy": [
+          "street-visual-inference/",
+          "taipei-street-photo/"
+        ],
+        "reason": "Final models and saved photo-reference project are included. Feature-matching/debug caches, old iterations and large duplicate comparison exports are process artifacts, not missing component/material definitions."
       },
       {
-        "collection": "street-photo-vr-20261109 intermediate/final reviews",
-        "status": "duplicate-or-photo-attachment",
-        "representedBy": "taipei-street-photo/",
-        "reason": "Final native building is included. Older iterations, source JPEG, masks, and comparison/review images are not copied."
+        "collection": "agent-workbench old revision0 observations/replay comparisons",
+        "representedBy": "agent-workbench/",
+        "reason": "Saved model/project and coherent revision2 capture/workspace/templates are included. Stale duplicate observations and photo-heavy comparison/replay caches are omitted."
       },
       {
-        "collection": "agent-workbench-demo / interior-reconstruction-v2",
-        "status": "excluded-residential-case-data",
-        "reason": "Saved workspaces and derived scene refer to an interior source image without established public provenance. Generic capture/workbench/component implementations remain in tracked application source; no private case payload or source image is published."
+        "collection": "unified-scenes, corridor/phone/VR corrections and residence scene duplicates",
+        "representedBy": "residence/",
+        "reason": "Original rich531-entity residence scene contains generated geometry/materials/textures. Its exact duplicate residence-corrected.scene.json and large standalone runtime/HTML copies are not duplicated; generated case data is not excluded for privacy."
+      }
+    ],
+    "excluded": [
+      {
+        "kind": "original-floorplan-source",
+        "reason": "Original floorplan image/PDF/crop bytes are excluded. A generated vector plan, reconstructed model, component definition or material is retained."
       },
       {
-        "collection": "tour-hud-20261110 edited/returned models",
-        "status": "excluded-private-case-derived",
-        "reason": "Regression output was derived from a private residential PDF-plan project; bare JSON does not remove the private floorplan content."
-      },
-      {
-        "collection": "private residential PDF-plan, unified-scenes, scene-document case captures, corridor/VR/phone revisions",
-        "status": "excluded-private-case-or-test-cache",
-        "reason": "Private residence geometry, source plans/photos, generated case exports, large duplicate runtimes, device/review captures, and cache artifacts remain local."
-      },
-      {
-        "collection": "source attachments across all new examples",
-        "status": "excluded-source-media",
-        "reason": "Original photographs, Google screenshots, map images, marketing floorplan/PDF crops, raw source ODS/PDF/OSM downloads, capture/review image packages, ZIP backups, and debug logs are not included. Procedural PNG textures and required OSM-derived vector geometry are included with their own provenance."
+        "kind": "runtime-and-packaging-cache",
+        "reason": "node_modules, generated standalone runtime JSON, ZIP backups, duplicated largeHTML runtimes and debug/cache outputs are not example model/material sources. Required direct geometry modules and portable saved projects are included."
       }
     ]
   },
-  "textHashNormalization": "UTF-8 bytes after CRLF/CR-to-LF normalization; supports Git checkout line-ending changes"
+  "textHashNormalization": "UTF-8 bytes after CRLF/CR-to-LF normalization; supports Git checkout line-ending changes",
+  "publicationBoundary": {
+    "rule": "Only original floorplan source files/images/PDF/crops are excluded; generated case models/components/materials and non-floorplan photo/reference data are included as nondefault examples.",
+    "originalFloorplanSha256": [
+      "8ccfed0adf9c399949c9de2020d6ef8549c1b4a7971b5d2fd905a9bd429bc6d8",
+      "22a41a67750c5afe14aa33b6d79c25d78f561ce5da048f38a3c4f900e4fde8f5",
+      "443a885e05459bcf1249fcd899cc02d9f46e1e2a69bb8c17b07055dbfd812bce",
+      "744dfe8a976ec98a0029a9ba2ba87f6e33e9cef9b56f8d29d89365118d462251",
+      "0ac6406b7a1090a7f8b23df3febacf9edcc4187fd3d249f726ab028adbdea24a",
+      "15bf727d0ab853f70087181da67a5a0dd4c1dd40371c84b8065e16af7beec4e8",
+      "a7cc31f23dc25a4ce94f0342b67b47644331a709921fd71f424f233f07e806f1",
+      "77f4ba4b18f1e56cc57d712e998ab772603164e871ed0d6a09ca611b1fa34b16",
+      "ad7fdf7accaa8b507c664f4d78e2b2789121881432db27ea55d2d4f05af90846",
+      "bb84fa2d69e57b69e9d541b543f9f5ebfb4b28f213fcc025885b6a8cbb478c2d",
+      "4ed0bc404a5b95a7e485c97d24ae583b7e50021564965e47056e8a90af917e64",
+      "e2d6b5483fdddce86dd3ebbbbe2e69f164c6524110446344cabe4df6af272e93",
+      "0dfe767cdf36dd665628698a30af18fbb8da30c825e0792e86bfae774d20d17b",
+      "e62f3130f4f92f4d3ebbb1b35b1738c11a991ea39aefdb9ffd15c6dd04b4e60c",
+      "21ced7aa98c204a0b921f57c68759fec37482c75f07fd45e25e05ea31a3cf481",
+      "73eebae0b9b529bf0ca977a00bf0b08ff80f55da9282ab7334898460641aee60",
+      "faa5f2bca00bbc936d44719cb018ab1c1ecaed41e206fb988199da5650a43dc7"
+    ],
+    "publicDefaultChanged": false
+  }
 }

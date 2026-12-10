@@ -1,0 +1,66 @@
+{
+  "format": "lumiere-example-provenance",
+  "version": 1,
+  "example": "agent-workbench",
+  "files": [
+    {
+      "path": "demos/agent-workbench/designer-project.lumiere",
+      "sourceArtifact": "agent-workbench-demo/designer-project.lumiere",
+      "sourceSha256": "acbabed062317df5ef904bb17ebe351be48d8cb1727d44c6cd3a4b7fe1862f4a",
+      "sha256": "acbabed062317df5ef904bb17ebe351be48d8cb1727d44c6cd3a4b7fe1862f4a",
+      "bytes": 311879
+    },
+    {
+      "path": "demos/agent-workbench/capture.json",
+      "sourceArtifact": "agent-workbench-demo/capture.json",
+      "sourceSha256": "57bcdd20fd66f73fb6f057ee9f37fba4d18210844f1070df80337ed6227d7b48",
+      "sha256": "57bcdd20fd66f73fb6f057ee9f37fba4d18210844f1070df80337ed6227d7b48",
+      "bytes": 251456
+    },
+    {
+      "path": "demos/agent-workbench/workspace.json",
+      "sourceArtifact": "agent-workbench-demo/workspace.json",
+      "sourceSha256": "74c032c6b5c1a5a07ca45063200357b0518ed2ba2456ae2cddacd4c1b7ff722a",
+      "sha256": "74c032c6b5c1a5a07ca45063200357b0518ed2ba2456ae2cddacd4c1b7ff722a",
+      "bytes": 360095
+    },
+    {
+      "path": "demos/agent-workbench/command-template.json",
+      "sourceArtifact": "agent-workbench-demo/command-template.json",
+      "sourceSha256": "cac6c79b9ec7a58db07361ce34e1d0d99cf8da0f6d088fd43d49dec4582ef95a",
+      "sha256": "cac6c79b9ec7a58db07361ce34e1d0d99cf8da0f6d088fd43d49dec4582ef95a",
+      "bytes": 941
+    },
+    {
+      "path": "demos/agent-workbench/review-template.json",
+      "sourceArtifact": "agent-workbench-demo/review-template.json",
+      "sourceSha256": "9d07539e29cf79ed2fedaa65efef67e5040ed4cd198b963fe302df027bd4df3e",
+      "sha256": "9d07539e29cf79ed2fedaa65efef67e5040ed4cd198b963fe302df027bd4df3e",
+      "bytes": 468
+    },
+    {
+      "path": "demos/agent-workbench/fixed-view-job.json",
+      "sourceArtifact": "agent-workbench-demo/fixed-view-job.json",
+      "sourceSha256": "b15f0d2b4eb6f303c063a5136fba7a5ca133c614c6969591b076b0b87d6e6627",
+      "sha256": "b15f0d2b4eb6f303c063a5136fba7a5ca133c614c6969591b076b0b87d6e6627",
+      "bytes": 1406
+    },
+    {
+      "path": "demos/agent-workbench/building.json",
+      "sourceArtifact": "agent-workbench-demo/designer-project.lumiere#building",
+      "sourceSha256": "acbabed062317df5ef904bb17ebe351be48d8cb1727d44c6cd3a4b7fe1862f4a",
+      "sha256": "f3b1a6ce333119927859f2fee07b5e0f9b86c0b4b74f662e01c018d62c82584d",
+      "bytes": 177132,
+      "extraction": "Exact building data serialized as readable JSON; no geometry reconstruction"
+    }
+  ],
+  "originalFloorplanIncluded": false,
+  "referencePhoto": {
+    "kind": "room photograph",
+    "bytes": 68612,
+    "sha256": "449907ae50dc95f215805d774133cedadb753c33524400181d265f2a1964ab19",
+    "visualInspection": "Interior room photograph, not a floorplan",
+    "embeddedInProject": true
+  },
+  "sourcePolicy": "Generated case geometry/materials and non-floorplan photo references are included. Original floorplan source files, raster images, PDFs, and crops are excluded. Existing source-photo provenance is preserved; no new license grant is asserted."
+}

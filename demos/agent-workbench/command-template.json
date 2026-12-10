@@ -1,0 +1,45 @@
+{
+  "format": "lumiere-capture-report",
+  "version": 1,
+  "id": "report-3",
+  "captureId": "capture-agent-workbench-demo",
+  "baseRevision": 2,
+  "summary": "命令介面示範：建立後以別名調整尺寸（不套用於客廳範例）",
+  "sourceIds": [
+    "source-1"
+  ],
+  "tasks": [],
+  "resolutions": [],
+  "operations": [
+    {
+      "levelId": "floor-1",
+      "sourceIds": [
+        "source-1"
+      ],
+      "basis": "inferred",
+      "bind": "sample",
+      "command": {
+        "type": "addObject",
+        "assetId": "placeholder-box",
+        "x": 10,
+        "z": 10
+      }
+    },
+    {
+      "levelId": "floor-1",
+      "sourceIds": [
+        "source-1"
+      ],
+      "basis": "inferred",
+      "command": {
+        "type": "prop.configure",
+        "id": "$sample.id",
+        "width": 0.6,
+        "height": 0.4,
+        "depth": 0.5,
+        "color": "#8899aa",
+        "label": "示範占位物"
+      }
+    }
+  ]
+}

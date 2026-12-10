@@ -12,4 +12,10 @@ Load [`apartment-1a.json`](apartment-1a.json) through the designer's **Open JSON
 
 The source labels informed a single-unit interpretation: 8 floor regions, 25 walls/rails, 10 openings, and 11 equipment/storage objects. Height, sill/door dimensions, surface finishes, and unsized details are assumptions. The marketing plan is not a construction/as-built survey. Its PDF and cropped image are not included.
 
-The editable model is provided without source images. Original photographs, Street View screenshots, map images, PDF/floorplan crops, capture/review attachments, caches, and bundled HTML runtimes are omitted. Source links identify the modeling evidence and do not grant a license to redistribute external imagery. Numeric geometry is an illustrative reconstruction, not a current survey or an assertion of access rights.
+The editable model is provided without source images. The plain building JSON contains no image attachments. The optional saved project described below retains its original non-floorplan references. Original floorplan source images/PDF/crops are omitted; generated geometry and materials remain included. Source links identify the modeling evidence and do not grant a license to redistribute external imagery. Numeric geometry is an illustrative reconstruction, not a current survey or an assertion of access rights.
+
+## Complete editable project
+
+[apartment-1a.lumiere](apartment-1a.lumiere) is a `lumiere-project` version 2 with building version 10; load it through **Open complete project** or **Load scene**. Original artifact: `web-apartment-20261112/apartment-1a.lumiere`.
+
+Only the original marketing floorplan image at `underlays[0].data` was removed (`underlays` is empty). Every other project field, generated model/component, material, frame, and setting is preserved. The plain building and this cleaned project retain the same generated geometry.
